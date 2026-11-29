@@ -11,11 +11,17 @@ import hashlib
 import io
 import json
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
-SIM_DIR_WSL = "/mnt/c/Users/yhata/AppData/Local/Temp/tai-ci-sim"
-OUT_WSL = "/tmp/yic-sim-receipt.json"
+def to_wsl_path(path):
+    """Translate a Windows path into the WSL mount form without naming any host path."""
+    text = str(path).replace("\\", "/")
+    if len(text) > 1 and text[1] == ":":
+        drive = text[0].lower()
+        return "/mnt/" + drive + text[2:]
+    return text
 
 
 def digest(path):
@@ -26,12 +32,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--sim-dir", required=True,
+                        help="a copy of the tracked tree with no sibling checkouts")
     args = parser.parse_args()
-
     root = Path(__file__).resolve().parents[2]
-
-    # Stage the current aggregate and its dependency declaration into the simulation copy.
-    sim = Path(r"C:\Users\yhata\AppData\Local\Temp\tai-ci-sim")
+    sim = Path(args.sim_dir).resolve()
     (sim / "integrations/tools").mkdir(parents=True, exist_ok=True)
     (sim / "evaluations/records").mkdir(parents=True, exist_ok=True)
     for source in (
@@ -40,17 +45,20 @@ def main():
     ):
         (sim / source).write_bytes((root / source).read_bytes())
 
-    script = Path(r"D:\GIT\hat47x\sim-analysis.sh")
+    scratch = Path(tempfile.mkdtemp(prefix="yic-notrun-"))
+    script = scratch / "sim-analysis.sh"
+    simWsl = to_wsl_path(sim)
+    receiptWsl = "/tmp/yic-sim-receipt.json"
     script.write_text(
         "set -eu\n"
-        f"cd {SIM_DIR_WSL}\n"
+        f"cd {simWsl}\n"
         "python3 integrations/tools/yic_analysis_gates.py "
         "--artifact evaluations/artifacts/scn-003-document.json "
-        f"--out {OUT_WSL} > /tmp/yic-sim-out.txt 2>&1 || true\n"
-        f"cp {OUT_WSL} " + SIM_DIR_WSL + "/sim-receipt.json\n",
-        encoding="utf-8",
+        f"--out {receiptWsl} > /tmp/yic-sim-out.txt 2>&1 || true\n"
+        f"cp {receiptWsl} {simWsl}/sim-receipt.json\n",
+        encoding="utf-8", newline="\n",
     )
-    subprocess.run(["wsl", "-e", "bash", "/mnt/d/GIT/hat47x/sim-analysis.sh"], timeout=1800)
+    subprocess.run(["wsl", "-e", "bash", to_wsl_path(script)], timeout=1800)
 
     simReceipt = sim / "sim-receipt.json"
     observed = {}
