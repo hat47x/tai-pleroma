@@ -33,7 +33,7 @@
         "question": "every relative link resolves",
         "exit": 0,
         "passed": true,
-        "tail": "{\"directories\": [\"docs\", \"analysis\", \"evaluations\", \"scenarios\", \"integrations\"], \"documents\": 199, \"linksChecked\": 2216, \"broken\": [], \"brokenCount\": 0, \"crossRepoCount\": 4, \"passed\": true}"
+        "tail": "{\"directories\": [\"docs\", \"analysis\", \"evaluations\", \"scenarios\", \"integrations\"], \"documents\": 199, \"linksChecked\": 2219, \"broken\": [], \"brokenCount\": 0, \"crossRepoCount\": 4, \"passed\": true}"
       },
       "sectionSequence": {
         "ran": true,
@@ -68,7 +68,7 @@
         "question": "every gate is cited and non-PASS citations are caveated",
         "exit": 0,
         "passed": true,
-        "tail": "{\"citations\": 58, \"distinct\": 50, \"nonPass\": 0, \"uncaveated\": [], \"uncoveredGates\": [], \"passed\": true}"
+        "tail": "{\"citations\": 60, \"distinct\": 51, \"nonPass\": 0, \"uncaveated\": [], \"uncoveredGates\": [], \"passed\": true}"
       },
       "g1Packet": {
         "ran": true,
@@ -152,7 +152,7 @@
         "question": "a dated 'nothing further can be done' claim acknowledges later work",
         "exit": 0,
         "passed": true,
-        "tail": "{\"later\": 121, \"listed\": 39, \"notNamedIndividually\": 82, \"passed\": true}"
+        "tail": "{\"later\": 121, \"listed\": 40, \"notNamedIndividually\": 81, \"passed\": true}"
       },
       "harnessEvidence": {
         "ran": true,
@@ -173,7 +173,7 @@
         "question": "a document's numbered subsections ascend without gaps or letter suffixes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"headings\": 59, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
+        "tail": "{\"headings\": 63, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
       },
       "numberingSpan": {
         "ran": true,
