@@ -53,7 +53,9 @@ def main():
         script for script in union
         if script in allWorkflowText or script.replace("_", "-") in allWorkflowText
     ]
-    # Indirect reach: CI runs an aggregate that runs the script.
+    # Indirect reach: CI runs an aggregate that runs the script. The analysis aggregate
+    # cannot run in CI at all: even its "core" checks read sibling checkouts, so it must
+    # not be counted as reaching anything.
     docInCI = Path(DOC_AGGREGATE).name in allWorkflowText
     analysisInCI = Path(ANALYSIS_AGGREGATE).name in allWorkflowText
     indirect = []
@@ -83,6 +85,10 @@ def main():
         "workflows": sorted(workflows),
         "aggregateScripts": len(union),
         "aggregatesReferencedByCI": aggregatesInCI,
+        "analysisAggregateCannotRunInCI": (
+            "49 of its 65 checks read sibling checkouts that CI does not have; "
+            "even the 16 'core' checks read them, so it is not wired into CI."
+        ),
         "scriptsReachedDirectlyByName": len(direct),
         "scriptsReachedThroughAnAggregate": len(indirect),
         "scriptsRunByCI": len(runByCI),
@@ -96,8 +102,10 @@ def main():
             f"**一度も実行されないもの{len(notRunByCI)}本**。"
             f"集約自体がCIから参照されているか: 文書={aggregatesInCI['documentGates']}、"
             f"分析={aggregatesInCI['analysisGates']}。"
-            "**集約は子のreceiptを一時ディレクトリへ書くので、CIで走らせても木を汚さない。**"
-            "**『名前が出ているか』ではなく『CIから到達するか』で数える。**"
+            "**文書集約はCIで全項目が走る。**"
+            "**分析集約はCIで走らせられない**（兄弟repoを要する項目があり、"
+            "『core』と呼んだ16項目も実際には兄弟repoを読む）。"
+            "**『名前が出ているか』ではなく『CIで実際に走って通るか』で数える。**"
         ),
     }
     passed = len(union) > 0

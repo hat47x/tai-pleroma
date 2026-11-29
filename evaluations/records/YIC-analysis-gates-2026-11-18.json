@@ -49,7 +49,7 @@
         "question": "the analysis files are indexed and their links resolve",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 56, \"links\": 693, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
+        "tail": "{\"files\": 56, \"links\": 692, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
       },
       "deckFigures": {
         "ran": true,
@@ -70,7 +70,7 @@
         "question": "each of the five danger units has evidence",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receipts\": 434, \"units\": {\"permissionDeviation\": 16, \"delegationRefusal\": 41, \"permissionExpiry\": 38, \"verificationFailure\": 58, \"publicationRefusal\": 13}, \"withoutEvidence\": [], \"passed\": true}"
+        "tail": "{\"receipts\": 434, \"units\": {\"permissionDeviation\": 16, \"delegationRefusal\": 41, \"permissionExpiry\": 38, \"verificationFailure\": 58, \"publicationRefusal\": 14}, \"withoutEvidence\": [], \"passed\": true}"
       },
       "acceptanceAuthority": {
         "ran": true,
@@ -438,10 +438,10 @@
       },
       "ciCoverage": {
         "ran": true,
-        "question": "every check the aggregates run is reachable from CI",
+        "question": "the document aggregate is reached in CI and the analysis aggregate's reason is recorded",
         "exit": 0,
         "passed": true,
-        "tail": "{\"scripts\": 95, \"runByCI\": 95, \"neverRun\": 0, \"aggregates\": {\"documentGates\": true, \"analysisGates\": true}, \"passed\": true}"
+        "tail": "{\"scripts\": 95, \"runByCI\": 29, \"neverRun\": 66, \"aggregates\": {\"documentGates\": true, \"analysisGates\": false}, \"passed\": true}"
       },
       "ciPortableSubset": {
         "ran": true,

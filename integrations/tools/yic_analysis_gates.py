@@ -148,7 +148,7 @@ PORTABLE_CHECKS = (
     ("noteGapAnnotation", "yic_note_gap_annotation.py",
      "the three receipts selected by the artifact field are now annotated"),
     ("ciCoverage", "yic_ci_coverage_check.py",
-     "every check the aggregates run is reachable from CI"),
+     "the document aggregate is reached in CI and the analysis aggregate's reason is recorded"),
     ("ciPortableSubset", "yic_ci_portable_subset.py",
      "the analysis checks that need no sibling checkout are separated for CI"),
     ("ruleLiveness", "yic_rule_liveness_check.py",

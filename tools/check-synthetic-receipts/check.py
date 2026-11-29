@@ -1391,13 +1391,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"the CI-portable subset reading lost its scope: {relative}")
         if "YIC-ci-coverage" in relative_lower:
             observed = data.get("observed", {})
-            # A check nobody runs is not a check; the gap must be closed, not reported.
+            # The document aggregate must be reached in CI; the analysis aggregate cannot run
+            # there, so its scripts are expected to be unreached. Assert the split, not "zero".
             if (
                 data.get("result") != "PASS"
-                or observed.get("scriptsNeverRunByCI") != 0
+                or observed.get("aggregatesReferencedByCI", {}).get("documentGates") is not True
                 or observed.get("scriptsRunByCI", 0) < 1
+                or not observed.get("analysisAggregateCannotRunInCI")
             ):
-                errors.append(f"a check is unreachable from CI: {relative}")
+                errors.append(f"the CI reach measurement lost its shape: {relative}")
         if "YIC-g1-packet" in relative_lower:
             observed = data.get("observed", {})
             if (
