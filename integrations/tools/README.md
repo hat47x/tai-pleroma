@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（206件）。
+生成対象: `integrations/tools` の `*.py`（208件）。
 
-### YIC（分析・点検）（111件）
+### YIC（分析・点検）（113件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -115,6 +115,7 @@ python integrations/tools/run_suite.py \
 | `yic_note_coverage_gap.py` | The annotation covered a path in the *command*, not a path in `artifact.path`. |
 | `yic_note_gap_annotation.py` | Annotate the three receipts whose artifact path is gone but whose command names no repo. |
 | `yic_note_truthfulness_check.py` | Check whether the note I wrote tells the truth. |
+| `yic_notrun_ci_probe.py` | Run the analysis aggregate under CI's condition and record what it can and cannot run. |
 | `yic_notrun_refresh_check.py` | Check that the inventory's not-run list is still the current not-run list. |
 | `yic_nowhere_reason_check.py` | For each of the three assertions holding nowhere, name the reason it cannot hold. |
 | `yic_numbering_after_repair.py` | Install a section-numbering check that covers every YI document, not just two. |
@@ -144,6 +145,7 @@ python integrations/tools/run_suite.py \
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |
 | `yic_section_sequence_check.py` | Extend the section-order check to the whole YI document set. |
 | `yic_share_guard_probe.py` | Check what SUI does when the action is `share`: the closest thing it has to disclosure. |
+| `yic_sibling_dependency_check.py` | Find, per analysis check, which sibling repository it needs. |
 | `yic_skip_disclosure_check.py` | Check that receipts reporting test runs do not hide a skip behind a pass. |
 | `yic_status_line_check.py` | Check that every YI document states what it is, in a predictable place. |
 | `yic_step_review.py` | Ask Step 3.7 (architect role) whether the YI work has an honest stopping point. |

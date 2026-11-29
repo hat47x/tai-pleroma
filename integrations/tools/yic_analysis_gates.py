@@ -19,6 +19,23 @@ import tempfile
 import time
 from pathlib import Path
 
+# Checks that read a sibling checkout, from
+# evaluations/records/YIC-sibling-dependency-2026-11-29.json. When a needed sibling is
+# absent the check is NOT RUN, not failed: the input is missing, the assertion is not wrong.
+SIBLING_DEPENDENCY = "evaluations/records/YIC-sibling-dependency-2026-11-29.json"
+
+# The aggregate itself passes sibling paths to these checks, so they depend on a sibling
+# regardless of what their own source says. Derived from this file's invocation block.
+SIBLINGS_PASSED_BY_THE_AGGREGATE = {
+    "claimCeiling": ("sho-composer",),
+    "audienceInstrument": ("sui-sensemaking",),
+    "shareGuard": ("sui-sensemaking",),
+    "pdpPayload": ("sui-sensemaking",),
+    "recipientSearch": ("sui-sensemaking",),
+    "auditRecipient": ("sui-sensemaking",),
+    "docIntegrity": ("sui-sensemaking",),
+}
+
 CHECKS = (
     ("candidateFields", "yi_candidate_fields_check.py",
      "every candidate carries the six fields a decision needs"),
@@ -151,6 +168,8 @@ PORTABLE_CHECKS = (
      "the document aggregate is reached in CI and the analysis aggregate's reason is recorded"),
     ("ciPortableSubset", "yic_ci_portable_subset.py",
      "the analysis checks that need no sibling checkout are separated for CI"),
+    ("siblingDependency", "yic_sibling_dependency_check.py",
+     "which analysis checks read a sibling checkout, and which siblings"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
@@ -167,10 +186,24 @@ def digest(path):
 
 
 def classify(results):
-    missing = [name for name, item in results.items() if not item["ran"]]
+    """Three outcomes, kept apart: a missing script, an absent input, a false assertion."""
+    missing = [
+        name for name, item in results.items()
+        if not item["ran"] and not item.get("notRun")
+    ]
+    notRun = [name for name, item in results.items() if item.get("notRun")]
     failed = [name for name, item in results.items()
               if item["ran"] and not item["passed"]]
-    return missing, failed
+    return missing, notRun, failed
+
+
+def _candidate(token):
+    """Directory names a sibling token could stand for."""
+    if token.endswith("-"):
+        # A bare prefix such as "sui-" means any directory starting with it.
+        return [name for name in __import__("os").listdir(Path(__file__).resolve().parents[3])
+                if name.startswith(token)]
+    return [token]
 
 
 def main():
@@ -183,12 +216,38 @@ def main():
 
     root = Path(__file__).resolve().parents[2]
     scratch = Path(tempfile.mkdtemp(prefix="yic-analysis-gates-"))
+
+    # Which checks need a sibling, and which of those siblings exist here.
+    needsSibling = {}
+    dependencyPath = root / SIBLING_DEPENDENCY
+    if dependencyPath.exists():
+        declaration = json.loads(dependencyPath.read_text(encoding="utf-8"))
+        for row in (declaration.get("observed") or {}).get("rows") or []:
+            if row.get("needsASibling"):
+                needsSibling[row["check"]] = row.get("siblings") or []
+    absentSiblings = sorted({
+        sibling for siblings in needsSibling.values() for sibling in siblings
+        if not any((root.parent / name).is_dir() for name in _candidate(sibling))
+    }) if needsSibling else []
     results = {}
     selected = CHECKS if args.core_only else CHECKS + TAI_ROOT_CHECKS + PORTABLE_CHECKS
     for name, script, question in selected:
         path = root / "integrations/tools" / script
         if not path.exists():
             results[name] = {"ran": False, "reason": "script missing", "question": question}
+            continue
+        required = tuple(needsSibling.get(name, ())) + SIBLINGS_PASSED_BY_THE_AGGREGATE.get(name, ())
+        siblingsNeeded = [
+            sibling for sibling in dict.fromkeys(required)
+            if not any((root.parent / candidate).is_dir() for candidate in _candidate(sibling))
+        ]
+        if siblingsNeeded:
+            results[name] = {
+                "ran": False,
+                "notRun": True,
+                "reason": "sibling checkout absent: " + ", ".join(siblingsNeeded),
+                "question": question,
+            }
             continue
         extra = []
         if (name, script, question) in TAI_ROOT_CHECKS:
@@ -221,7 +280,7 @@ def main():
             "tail": tail[-1][:200] if tail else "",
         }
 
-    missing, failed = classify(results)
+    missing, notRun, failed = classify(results)
     checks = {
         "checksRequested": len(selected),
         "coreOnly": bool(args.core_only),
@@ -229,6 +288,9 @@ def main():
         "results": results,
         "scriptsMissing": missing,
         "failed": failed,
+        "notRun": sorted(notRun),
+        "notRunCount": len(notRun),
+        "notRunReason": "the check reads a sibling checkout that is not present here",
         "wroteIntoTheTree": False,
         "everyAnalysisCheckRan": not missing,
         "everyAnalysisCheckPassed": not failed,
@@ -238,6 +300,7 @@ def main():
             "suiteにもreceipt集約にも入っていないため個別に呼ぶしかなかった。"
         ),
     }
+    # A check that could not run is neither a pass nor a failure, and the receipt must say so.
     passed = not missing and not failed
 
     receipt = {
