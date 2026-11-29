@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（204件）。
+生成対象: `integrations/tools` の `*.py`（205件）。
 
-### YIC（分析・点検）（109件）
+### YIC（分析・点検）（110件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -106,6 +106,7 @@ python integrations/tools/run_suite.py \
 | `yic_harness_evidence_check.py` | Check that the harness-adapter's evidence files are honest about what they ran. |
 | `yic_inert_remainder_check.py` | Check whether the two remaining inert selectors name a receipt that exists elsewhere. |
 | `yic_inert_selector_check.py` | Check that the seven selectors that reach nothing are dead, or missing a receipt. |
+| `yic_link_classification_check.py` | Prove the reordering works when the sibling checkouts are absent. |
 | `yic_missing_digest_classify.py` | Classify the 29 receipts whose recorded digest exists nowhere in this repository. |
 | `yic_note_aptness_check.py` | The 29 unreproducible receipts are almost all already annotated — check the note is apt. |
 | `yic_note_correction.py` | Correct the note I wrote: 65 of the 82 receipts record no commit. |
