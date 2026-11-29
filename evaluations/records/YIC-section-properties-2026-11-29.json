@@ -1,0 +1,663 @@
+{
+  "schema": "tai.reference.yic-section-properties/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 parsing doc 53's appended subsections",
+  "command": "python integrations/tools/yic_section_properties_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-section-properties-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "subsections": 73,
+    "citingAReceipt": 31,
+    "withoutAReceiptCitation": [
+      "6.1.4",
+      "6.1.8",
+      "6.1.10",
+      "6.1.13",
+      "6.1.14.1",
+      "6.1.15",
+      "6.1.17.1",
+      "6.1.18.1",
+      "6.1.18.2",
+      "6.1.19.1",
+      "6.1.19.2",
+      "6.1.20.1",
+      "6.1.20.2",
+      "6.1.21.1",
+      "6.1.21.2",
+      "6.1.22.1",
+      "6.1.22.2",
+      "6.1.22.3",
+      "6.1.23.1",
+      "6.1.23.2",
+      "6.1.23.3",
+      "6.1.25.1",
+      "6.1.25.2",
+      "6.1.25.4",
+      "6.1.25.5",
+      "6.1.26.1",
+      "6.1.26.2",
+      "6.1.27.1",
+      "6.1.27.3",
+      "6.1.28.0",
+      "6.1.28.1",
+      "6.1.28.2",
+      "6.1.29.1",
+      "6.1.29.2",
+      "6.1.30",
+      "6.1.30.1",
+      "6.1.30.3",
+      "6.1.30.4",
+      "6.1.31",
+      "6.1.31.1",
+      "6.1.32.1",
+      "6.1.32.2"
+    ],
+    "statingALimit": 22,
+    "withoutALimitStatement": [
+      "6.1.1",
+      "6.1.2",
+      "6.1.6",
+      "6.1.7",
+      "6.1.8",
+      "6.1.9",
+      "6.1.10",
+      "6.1.11",
+      "6.1.12",
+      "6.1.13",
+      "6.1.14.1",
+      "6.1.14.2",
+      "6.1.15",
+      "6.1.16",
+      "6.1.17",
+      "6.1.18.2",
+      "6.1.19",
+      "6.1.19.1",
+      "6.1.19.2",
+      "6.1.20",
+      "6.1.20.1",
+      "6.1.20.2",
+      "6.1.21",
+      "6.1.21.1",
+      "6.1.21.2",
+      "6.1.22",
+      "6.1.22.1",
+      "6.1.22.2",
+      "6.1.23.1",
+      "6.1.24.1",
+      "6.1.25",
+      "6.1.25.4",
+      "6.1.26.1",
+      "6.1.27",
+      "6.1.27.1",
+      "6.1.27.2",
+      "6.1.28",
+      "6.1.28.0",
+      "6.1.28.1",
+      "6.1.29",
+      "6.1.29.1",
+      "6.1.29.2",
+      "6.1.30",
+      "6.1.30.1",
+      "6.1.30.2",
+      "6.1.30.3",
+      "6.1.30.4",
+      "6.1.31",
+      "6.1.31.1",
+      "6.1.31.2",
+      "6.1.32.1"
+    ],
+    "missingBoth": [
+      "6.1.8",
+      "6.1.10",
+      "6.1.13",
+      "6.1.14.1",
+      "6.1.15",
+      "6.1.18.2",
+      "6.1.19.1",
+      "6.1.19.2",
+      "6.1.20.1",
+      "6.1.20.2",
+      "6.1.21.1",
+      "6.1.21.2",
+      "6.1.22.1",
+      "6.1.22.2",
+      "6.1.23.1",
+      "6.1.25.4",
+      "6.1.26.1",
+      "6.1.27.1",
+      "6.1.28.0",
+      "6.1.28.1",
+      "6.1.29.1",
+      "6.1.29.2",
+      "6.1.30",
+      "6.1.30.1",
+      "6.1.30.3",
+      "6.1.30.4",
+      "6.1.31",
+      "6.1.31.1",
+      "6.1.32.1"
+    ],
+    "rows": [
+      {
+        "number": "6.1.1",
+        "title": "点検それ自体の対象漏れが見つかった",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 357
+      },
+      {
+        "number": "6.1.2",
+        "title": "点検の数を、手で保っていた",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 530
+      },
+      {
+        "number": "6.1.3",
+        "title": "検査の40件が、大小文字の違いで一度も動いていない",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 794
+      },
+      {
+        "number": "6.1.4",
+        "title": "これは「receiptが嘘」ではない",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 275
+      },
+      {
+        "number": "6.1.5",
+        "title": "記録に足すべきこと",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 538
+      },
+      {
+        "number": "6.1.6",
+        "title": "解決しない引用は、すべて過去のもの",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 654
+      },
+      {
+        "number": "6.1.7",
+        "title": "82件への注記は「安全に足せる」か",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 428
+      },
+      {
+        "number": "6.1.8",
+        "title": "最初の測定は「全体で拒否」と誤った",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 243
+      },
+      {
+        "number": "6.1.9",
+        "title": "82件を書き換えた。他の記録を壊していないか",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 398
+      },
+      {
+        "number": "6.1.10",
+        "title": "`artifact.path`だけを見ると、0件と出る",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 215
+      },
+      {
+        "number": "6.1.11",
+        "title": "私が書いた注記の末尾が、根拠を持っていなかった",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 406
+      },
+      {
+        "number": "6.1.12",
+        "title": "書き換えた結果",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 352
+      },
+      {
+        "number": "6.1.13",
+        "title": "これは何の誤りか",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 132
+      },
+      {
+        "number": "6.1.14",
+        "title": "残る2件は、名前の不一致ではなく「対象が無い」",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 334
+      },
+      {
+        "number": "6.1.14.1",
+        "title": "`tei-text-selection` は「狭めれば当たる」が、当ててはいけない",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 475
+      },
+      {
+        "number": "6.1.14.2",
+        "title": "3つの原因を区別する",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 789
+      },
+      {
+        "number": "6.1.15",
+        "title": "この実験で2回、自分の改変が結果を汚した",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 280
+      },
+      {
+        "number": "6.1.16",
+        "title": "落ちた22件を1件ずつ読んだ：8種類は欄が無い、1種類は値が違う",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 1246
+      },
+      {
+        "number": "6.1.17",
+        "title": "同じファイルに現在の数と過去の数が並んでいた",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 350
+      },
+      {
+        "number": "6.1.17.1",
+        "title": "直したのは書かれた文ではなく、「現在」と読む測り方",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 278
+      },
+      {
+        "number": "6.1.18",
+        "title": "receiptのファイル名の日付と、中身の`date`が合わない",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 565
+      },
+      {
+        "number": "6.1.18.1",
+        "title": "どちらを正とするかは決めていない",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 184
+      },
+      {
+        "number": "6.1.18.2",
+        "title": "入れ子の集約が数を隠していた",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 199
+      },
+      {
+        "number": "6.1.19",
+        "title": "道具の索引が、道具の数を載せていなかった",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 371
+      },
+      {
+        "number": "6.1.19.1",
+        "title": "docstringから生成し、完全性を検査する",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 363
+      },
+      {
+        "number": "6.1.19.2",
+        "title": "孤立した行も消した",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 156
+      },
+      {
+        "number": "6.1.20",
+        "title": "機械が読む文書が、人間の索引に載っていなかった",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 419
+      },
+      {
+        "number": "6.1.20.1",
+        "title": "docstringならぬ「見出し」から生成した",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 214
+      },
+      {
+        "number": "6.1.20.2",
+        "title": "索引の生成そのものを検査する",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 183
+      },
+      {
+        "number": "6.1.21",
+        "title": "索引の欠落は1つの型であり、6つのディレクトリに同じ形で在った",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 495
+      },
+      {
+        "number": "6.1.21.1",
+        "title": "生成を汎用化し、検査を1箇所に置いた",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 305
+      },
+      {
+        "number": "6.1.21.2",
+        "title": "「ディレクトリごとに直す」をやめた",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 125
+      },
+      {
+        "number": "6.1.22",
+        "title": "既知の失敗29件を、2種類に分けた",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 401
+      },
+      {
+        "number": "6.1.22.1",
+        "title": "「他所で成立」の判定を強くした",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 187
+      },
+      {
+        "number": "6.1.22.2",
+        "title": "分類そのものを検証したら、自分の欄名表が間違っていた",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 340
+      },
+      {
+        "number": "6.1.22.3",
+        "title": "決めていないこと",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 147
+      },
+      {
+        "number": "6.1.23",
+        "title": "分類の粒度をassertionまで下げ、ガード条件を評価して12種類を分けた",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 681
+      },
+      {
+        "number": "6.1.23.1",
+        "title": "粒度を下げる過程で、3つの読み取り誤りを直した",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 308
+      },
+      {
+        "number": "6.1.23.2",
+        "title": "前の版の「9件・3件」は、私の読み取りが壊れていた",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 485
+      },
+      {
+        "number": "6.1.23.3",
+        "title": "決めていないこと",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 134
+      },
+      {
+        "number": "6.1.24",
+        "title": "「どこでも成立しない」の1件は、このホストで確かめられないだけだった",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 717
+      },
+      {
+        "number": "6.1.24.1",
+        "title": "評価が規則と一致するかを、checkerの出力で確かめた",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 371
+      },
+      {
+        "number": "6.1.25",
+        "title": "消えた引用先を、同名ファイルで辿ろうとした",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 348
+      },
+      {
+        "number": "6.1.25.1",
+        "title": "一致は「複製が在る」ことしか言えない",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 210
+      },
+      {
+        "number": "6.1.25.2",
+        "title": "一致しない29件は、さらに区別できない",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 313
+      },
+      {
+        "number": "6.1.25.3",
+        "title": "名前ではなくdigestで探すと、29件はどこにも無い",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 528
+      },
+      {
+        "number": "6.1.25.4",
+        "title": "途中で自分の道具が標本を母集団として読んだ",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 253
+      },
+      {
+        "number": "6.1.25.5",
+        "title": "消えた引用先の扱いは、決めていない",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 185
+      },
+      {
+        "number": "6.1.26",
+        "title": "「再現できない29件」は、すべてリポジトリの外を指していた",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 460
+      },
+      {
+        "number": "6.1.26.1",
+        "title": "相対パスでも外に出るものがある",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 295
+      },
+      {
+        "number": "6.1.26.2",
+        "title": "処置は決めていない",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 113
+      },
+      {
+        "number": "6.1.27",
+        "title": "注記は82件に届いていたが、別の欄を見て選んでいた",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 366
+      },
+      {
+        "number": "6.1.27.1",
+        "title": "対象の選び方が別の欄に基づいていた",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 217
+      },
+      {
+        "number": "6.1.27.2",
+        "title": "選び方を`artifact`の欄に変え、理由も書いた",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 249
+      },
+      {
+        "number": "6.1.27.3",
+        "title": "これで「注記の無い消えたパス」は0件",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 199
+      },
+      {
+        "number": "6.1.28",
+        "title": "G1の材料が揃っていることを、判断せずに検査した",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 789
+      },
+      {
+        "number": "6.1.28.0",
+        "title": "私は既にある点検を、もう一度作った",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 240
+      },
+      {
+        "number": "6.1.28.1",
+        "title": "最初の検査は10件を「欠落」と誤った",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 232
+      },
+      {
+        "number": "6.1.28.2",
+        "title": "これでG1についてTAIができることは尽きた",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 149
+      },
+      {
+        "number": "6.1.29",
+        "title": "92項目の点検は、CIで一度も走っていなかった",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 445
+      },
+      {
+        "number": "6.1.29.1",
+        "title": "繋いだ",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 105
+      },
+      {
+        "number": "6.1.29.2",
+        "title": "「名前が出ているか」から「到達するか」へ",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 266
+      },
+      {
+        "number": "6.1.30",
+        "title": "CIへ繋いだら、集約の半分はCIで走れないことが分かった",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 117
+      },
+      {
+        "number": "6.1.30.1",
+        "title": "1つ目: 兄弟repoのリンクが「壊れている」と判定された",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 186
+      },
+      {
+        "number": "6.1.30.2",
+        "title": "2つ目: 分析集約の49項目が兄弟repoを読む",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 483
+      },
+      {
+        "number": "6.1.30.3",
+        "title": "「全部をCIへ」は正しくなかった",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 189
+      },
+      {
+        "number": "6.1.30.4",
+        "title": "もう1つ見つかった、私の誤り",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 197
+      },
+      {
+        "number": "6.1.31",
+        "title": "分析集約をCIで走らせようとして4回失敗した",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 525
+      },
+      {
+        "number": "6.1.31.1",
+        "title": "収穫は`notRun`という結果の種類",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 287
+      },
+      {
+        "number": "6.1.31.2",
+        "title": "CIで走るのは文書集約だけ、と確定した",
+        "citesAReceipt": true,
+        "statesALimit": false,
+        "chars": 576
+      },
+      {
+        "number": "6.1.32",
+        "title": "追記のたびに守るはずだった2つの性質は、検査されていなかった",
+        "citesAReceipt": true,
+        "statesALimit": true,
+        "chars": 619
+      },
+      {
+        "number": "6.1.32.1",
+        "title": "検査は「報告する」に留めた",
+        "citesAReceipt": false,
+        "statesALimit": false,
+        "chars": 195
+      },
+      {
+        "number": "6.1.32.2",
+        "title": "この節自身も、2つの性質を持つかを検査される",
+        "citesAReceipt": false,
+        "statesALimit": true,
+        "chars": 96
+      }
+    ],
+    "finding": "§6.1の追記73節を調べた。**実測への参照があるもの31節**、**無いもの42節**。**限界を述べているもの22節**、**述べていないもの51節**。**どちらも無いもの29節**。**この2つは各節が守るべき性質として意図されたが、検査されていなかった。**"
+  },
+  "scope": "Parses each §6.1 subsection and looks for a link into evaluations/records and for a wording that states a limit. It checks presence by text; it does not judge whether the citation is the right receipt or whether the stated limit is accurate."
+}

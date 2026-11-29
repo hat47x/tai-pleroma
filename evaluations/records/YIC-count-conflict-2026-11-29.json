@@ -1,0 +1,116 @@
+{
+  "schema": "tai.reference.yic-count-conflict-survey/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 scanning doc 53 for count statements",
+  "command": "python integrations/tools/yic_count_conflict_survey.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-count-conflict-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "countStatements": 165,
+    "units": [
+      "件",
+      "本",
+      "種類",
+      "行",
+      "項目"
+    ],
+    "unitsWithMoreThanOneValue": 3,
+    "conflicts": [
+      {
+        "unit": "件",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          20,
+          22,
+          25,
+          27,
+          28,
+          29,
+          30,
+          32,
+          37,
+          38,
+          40,
+          59,
+          65,
+          82,
+          92,
+          98,
+          141,
+          181,
+          183,
+          186,
+          306,
+          503
+        ],
+        "count": 135,
+        "sample": [
+          "`yi_scope_halves_check.py` は**`yi-`で始まる名前だけ**を走査していた。本分析の後のreceiptは`YIC-`で始まるため、**59件が対象外*",
+          "`yi_scope_halves_check.py` は**`yi-`で始まる名前だけ**を走査していた。本分析の後のreceiptは`YIC-`で始まるため、**59件が対象外*",
+          "両方の名前を走査した結果、92件すべてがscopeに2つの半分（測ったこと・測っていないこと）を書いている。"
+        ]
+      },
+      {
+        "unit": "種類",
+        "values": [
+          1,
+          2,
+          3,
+          8,
+          9,
+          12,
+          16
+        ],
+        "count": 13,
+        "sample": [
+          "既に存在しないパス: 82件（16種類）",
+          "### 6.1.16 落ちた22件を1件ずつ読んだ：8種類は欄が無い、1種類は値が違う",
+          "### 6.1.16 落ちた22件を1件ずつ読んだ：8種類は欄が無い、1種類は値が違う"
+        ]
+      },
+      {
+        "unit": "項目",
+        "values": [
+          7,
+          8,
+          16,
+          28,
+          49,
+          64,
+          66,
+          92
+        ],
+        "count": 14,
+        "sample": [
+          "### 6.1.29 92項目の点検は、CIで一度も走っていなかった",
+          "2つの点検集約（文書28項目・分析64項目）が呼ぶscriptの名前を、**workflowが持っているか**を測った（[到達性](../../../evaluations/rec",
+          "2つの点検集約（文書28項目・分析64項目）が呼ぶscriptの名前を、**workflowが持っているか**を測った（[到達性](../../../evaluations/rec"
+        ]
+      }
+    ],
+    "finding": "§6.1の本文から、数を述べる文を165件拾った。**同じ単位（件・項目など）で値が2つ以上あるもの3種類**。**追記を続けた文書では、前の節の数と後の節の数が並ぶ。**読者はどちらが現在か判断できない。**これは文章の問題であり、数え方の問題ではない。****単位だけでは対象が違う数を混ぜるので、この一覧は候補であって断定ではない。**"
+  },
+  "scope": "Collects sentences in §6.1 that state a count and lists the units with more than one value. It does not decide which value is current, and two counts of the same unit may refer to different subjects."
+}

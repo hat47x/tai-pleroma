@@ -170,6 +170,8 @@ PORTABLE_CHECKS = (
      "the analysis checks that need no sibling checkout are separated for CI"),
     ("siblingDependency", "yic_sibling_dependency_check.py",
      "which analysis checks read a sibling checkout, and which siblings"),
+    ("sectionProperties", "yic_section_properties_check.py",
+     "each appended doc section cites a receipt and states its limit"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
