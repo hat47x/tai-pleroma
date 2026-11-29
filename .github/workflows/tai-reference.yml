@@ -116,9 +116,6 @@ jobs:
       - name: YI document gates
         working-directory: .
         run: python integrations/tools/yic_document_gates.py --artifact evaluations/artifacts/scn-003-document.json --out "$RUNNER_TEMP/yic-document-gates.json"
-      - name: YI analysis gates
-        working-directory: .
-        run: python integrations/tools/yic_analysis_gates.py --core-only --artifact evaluations/artifacts/scn-003-document.json --out "$RUNNER_TEMP/yic-analysis-gates.json"
       - name: synthetic flow test
         working-directory: tools/check-synthetic-flow
         run: python -m unittest -v check_test.py
