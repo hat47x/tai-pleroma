@@ -1,0 +1,45 @@
+{
+  "schema": "tai.reference.yic-notrun-under-ci/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "WSL Linux, a copy of the tracked tree with no sibling checkouts",
+  "command": "python integrations/tools/yic_notrun_ci_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-notrun-under-ci-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "condition": "Linux, a copy of the tracked tree, no sibling checkouts",
+    "checksRequested": 67,
+    "checksRun": 50,
+    "notRun": 17,
+    "failedCount": 9,
+    "failedNames": [
+      "cswReturn",
+      "centreKeyOptions",
+      "ekiMeasurement",
+      "contextHandoffProbe",
+      "foldWithDissentProbe",
+      "publicationRefusalProbe",
+      "stateClassification",
+      "ekiRecipient",
+      "countAgreement"
+    ],
+    "failureReasons": {
+      "cswReturn": "{\"edits\": 9, \"missing\": [1, 2, 3, 4, 5, 6, 7, 8, 9], \"passed\": false}",
+      "centreKeyOptions": "needs the Go toolchain (reference CLI) or a sibling checkout",
+      "ekiMeasurement": "reads an absolute path recorded on this machine",
+      "contextHandoffProbe": "needs the Go toolchain (reference CLI) or a sibling checkout",
+      "foldWithDissentProbe": "needs the Go toolchain (reference CLI) or a sibling checkout",
+      "publicationRefusalProbe": "needs the Go toolchain (reference CLI) or a sibling checkout",
+      "stateClassification": "needs the Go toolchain (reference CLI) or a sibling checkout",
+      "ekiRecipient": "needs the Go toolchain (reference CLI) or a sibling checkout",
+      "countAgreement": "{\"rows\": 3, \"disagreements\": [\"yic_analysis_gates.py\"], \"each\": [[\"yic_document_"
+    },
+    "finding": "CIの条件（Linux・兄弟repo無し）で分析集約を走らせた。**要求67項目のうち実行50項目**、**実行できず`notRun`として記録17項目**、**実行して失敗9項目**。失敗したものは、**Goツールチェーン**または**この機械に固有の絶対パス**を要する。**入力の欠落（`notRun`）と、環境依存による失敗は区別されている。****それでもCIでは全項目を走らせられないので、分析集約はローカルのゲートとして残す。**"
+  },
+  "scope": "Runs the analysis aggregate in a copy of the tracked tree under Linux without sibling checkouts and records how many checks ran, were skipped for absent input, or failed on environment dependencies. It does not run the skipped checks, and a Windows-only dependency may appear differently on Linux."
+}
