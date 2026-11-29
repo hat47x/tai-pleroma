@@ -404,6 +404,9 @@ REAL_RECORDS = (
     "evaluations/records/YIC-digest-search-2026-11-28.json",
     "evaluations/records/YIC-digest-search-wide-2026-11-28.json",
     "evaluations/records/YIC-missing-digest-classify-2026-11-28.json",
+    "evaluations/records/YIC-note-aptness-2026-11-28.json",
+    "evaluations/records/YIC-note-coverage-gap-2026-11-28.json",
+    "evaluations/records/YIC-note-gap-annotation-2026-11-28.json",
     "evaluations/records/YIC-baseline-classify-effect-2026-11-28.json",
     "evaluations/records/YIC-h-conditions-parser-2026-11-18.json",
     "evaluations/records/YIC-step-review-2026-11-18.json",
@@ -822,7 +825,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 61
+                or observed.get("checksRun") != 64
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -937,6 +940,29 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or len(observed.get("rows") or []) < 1
             ):
                 errors.append(f"the digest search stored no rows: {relative}")
+        if "YIC-note-aptness" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("unannotated") is None
+            ):
+                errors.append(f"the note aptness reading lost its scope: {relative}")
+        if "YIC-note-coverage-gap" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("receiptsWithAGoneArtifactPath", 0) < 1
+                or observed.get("notNoted") is None
+            ):
+                errors.append(f"the note coverage gap lost its scope: {relative}")
+        if "YIC-note-gap-annotation" in relative_lower:
+            observed = data.get("observed", {})
+            # Selecting from a different field is what left the gap; the repair must close it.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("annotated", 0) < 1
+            ):
+                errors.append(f"the gap annotation wrote nothing: {relative}")
         if "YIC-missing-digest-classify" in relative_lower:
             observed = data.get("observed", {})
             # Every missing digest must be accounted for: inside-path change or outside path.

@@ -16,5 +16,6 @@
     "mismatches": [],
     "allMatch": true
   },
-  "scope": "Compares each contract digest recorded in the artifact with the contract file, normalizing line endings. It does not verify the generator binaries or the TEI repository revision."
+  "scope": "Compares each contract digest recorded in the artifact with the contract file, normalizing line endings. It does not verify the generator binaries or the TEI repository revision.",
+  "note": "The command above cites a check-out path that no longer exists: D:\\GIT\\hat47x\\tai-wt-cd\\evaluations\\artifacts\\documentv1-projection.json. The path belonged to a temporary worktree that no longer exists, so the command cannot be re-run here; this receipt records no commit, so it carries no durable reference of its own."
 }
