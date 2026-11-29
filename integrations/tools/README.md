@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（210件）。
+生成対象: `integrations/tools` の `*.py`（212件）。
 
-### YIC（分析・点検）（115件）
+### YIC（分析・点検）（117件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -82,6 +82,7 @@ python integrations/tools/run_suite.py \
 | `yic_count_agreement_check.py` | Check that a checker's expected count is derived, not hard-coded. |
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
+| `yic_date_field_batch.py` | When did the `date` field become its current value? A bulk edit and a re-run differ here. |
 | `yic_dead_rule_fields_check.py` | Check whether the 22 rules that never fire are stale, or reject receipts correctly. |
 | `yic_dead_rule_impact_probe.py` | Replace the dead-rule experiment with the question that remains after the fix. |
 | `yic_deck_counts_check.py` | Check the deck slide counts that the indexes state against the actual files. |
@@ -110,6 +111,7 @@ python integrations/tools/run_suite.py \
 | `yic_inert_selector_check.py` | Check that the seven selectors that reach nothing are dead, or missing a receipt. |
 | `yic_link_classification_check.py` | Prove the reordering works when the sibling checkouts are absent. |
 | `yic_missing_digest_classify.py` | Classify the 29 receipts whose recorded digest exists nowhere in this repository. |
+| `yic_name_date_verdict.py` | Settle which side of the name/date mismatch is right, using git history. |
 | `yic_note_aptness_check.py` | The 29 unreproducible receipts are almost all already annotated — check the note is apt. |
 | `yic_note_correction.py` | Correct the note I wrote: 65 of the 82 receipts record no commit. |
 | `yic_note_correction_effect_check.py` | Check the correction took effect: how many notes still claim a commit that does not exist. |
