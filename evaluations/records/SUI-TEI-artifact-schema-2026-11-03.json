@@ -19,5 +19,6 @@
     "errors": [],
     "valid": true
   },
-  "scope": "Validates the artifact envelope and element shapes against the JSON Schema. It does not validate semantic references or DocumentV1."
+  "scope": "Validates the artifact envelope and element shapes against the JSON Schema. It does not validate semantic references or DocumentV1.",
+  "note": "The command above cites a check-out path that no longer exists: D:\\GIT\\hat47x\\tai-wt-sch\\evaluations\\artifacts\\documentv1-projection.json. The path belonged to a temporary worktree that no longer exists, so the command cannot be re-run here; this receipt records no commit, so it carries no durable reference of its own."
 }

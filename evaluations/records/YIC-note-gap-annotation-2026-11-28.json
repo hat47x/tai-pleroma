@@ -1,0 +1,24 @@
+{
+  "schema": "tai.reference.yic-note-gap-annotation/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 annotating the three receipts the first sweep missed",
+  "command": "python integrations/tools/yic_note_gap_annotation.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-note-gap-annotation-2026-11-28.json --apply",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "selectedByTheArtifactField": 0,
+    "annotated": 0,
+    "alreadyAnnotated": 0,
+    "gapClosed": true,
+    "annotatedRows": [],
+    "applied": false,
+    "finding": "`artifact.path`が消えていて、コマンドにリポジトリのパスを持たない0件を選び、**0件**に注記を（既に注記済み0件）書く用意をした。**注記の対象を、コマンドの欄ではなく`artifact`の欄から選び直した。**注記の文面には**理由（一時的なworktreeが無くなった）**を入れた。**前の注記は結果だけを述べており、理由を述べていなかった。**"
+  },
+  "scope": "Adds a top-level note to receipts whose artifact path is gone and whose command names no repository. It changes no measured value and no inner field; it does not re-run any command, and it selects from the artifact field rather than from the command."
+}
