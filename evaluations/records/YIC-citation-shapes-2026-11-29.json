@@ -1,0 +1,30 @@
+{
+  "schema": "tai.reference.yic-citation-shapes/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 classifying each citing file's form of citation",
+  "command": "python integrations/tools/yic_citation_shapes_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-citation-shapes-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "verdictReceipt": "evaluations/records/YIC-name-date-verdict-2026-11-29.json",
+    "filesCitingAnyName": 186,
+    "citesByALink": 159,
+    "citesInAGeneratedIndexBlock": 0,
+    "citesInProseOnly": 1,
+    "proseSample": [
+      "integrations/tools/yic_tei_selfbuild_observations.py"
+    ],
+    "citesFromAnotherReceipt": 23,
+    "unreadable": 3,
+    "classified": 186,
+    "indexSample": [],
+    "finding": "141件の名前を含む**他のファイル186件**を、**引用の形で分けた**。**リンクとして引くもの159件**、**生成索引の中に現れるもの0件**、**本文の中に現れるもの1件**、**他のreceiptの中に現れるもの23件**。**生成索引は再生成すれば追従するので、改名の費用は小さい。****本文とリンクは書き換えが要る。****『引用されている』を1つの数で扱うと、費用を過大に見積もる。**"
+  },
+  "scope": "Classifies the files that contain one of the 141 names into link, generated-index and prose forms. It classifies by file, so a file with both forms counts once; it does not measure how many edits a rename would need."
+}

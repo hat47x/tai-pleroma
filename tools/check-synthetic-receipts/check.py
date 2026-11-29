@@ -386,6 +386,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-date-field-batch-2026-11-29.json",
     "evaluations/records/YIC-rename-citation-shape-2026-11-29.json",
     "evaluations/records/YIC-name-date-direction-2026-11-29.json",
+    "evaluations/records/YIC-citation-shapes-2026-11-29.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -834,7 +835,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 72
+                or observed.get("checksRun") != 73
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1401,6 +1402,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("namesExamined", 0) < 1
             ):
                 errors.append(f"the citation shape reading lost its scope: {relative}")
+        if "YIC-citation-shapes" in relative_lower:
+            observed = data.get("observed", {})
+            # The buckets must add up: a dropped file hides a rename cost.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("classified") != observed.get("filesCitingAnyName")
+            ):
+                errors.append(f"the citation classification does not add up: {relative}")
         if "YIC-name-date-direction" in relative_lower:
             observed = data.get("observed", {})
             # The verdict rests on the direction holding for every row.
