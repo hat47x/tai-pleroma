@@ -1,0 +1,35 @@
+{
+  "schema": "tai.reference.yic-rename-citation-shape/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 classifying citations of the mismatched receipts",
+  "command": "python integrations/tools/yic_rename_citation_shape.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-rename-citation-shape-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "verdictReceipt": "evaluations/records/YIC-name-date-verdict-2026-11-29.json",
+    "namesExamined": 141,
+    "otherFilesCitingAnyName": 186,
+    "citingFileSample": [
+      "analysis/product-side-decisions-2026-11-06.md",
+      "analysis/product-side-decisions-issue-drafts-2026-11-06.md",
+      "analysis/sui-saas-prerequisites-2026-11-03.md",
+      "analysis/tei-pilot-conclusion-2026-11-06.md",
+      "analysis/tei-side-gaps-issue-drafts-2026-11-06.md",
+      "analysis/tei-stage4-decision-2026-11-06.md",
+      "analysis/tei-sui-integration-2026-11-03.md",
+      "docs/meaning-change-runbook.md",
+      "docs/re-observation-plan.md",
+      "docs/reproduction-runbook.md"
+    ],
+    "sampleMentioningItself": 4,
+    "sampleLinkingToItself": 0,
+    "finding": "名前と`date`が食い違う141件について、**その名前を含む他のファイル**を1回の`git grep`で探した。**他のファイルは186件**。標本30件を調べると、**自分のreceiptの中で自分の名前が現れるもの4件**、**自分へリンクしているもの0件**。**『引用されている』には、自分の記録の中の自己言及も含まれていた。****改名の費用を測るときは、自己言及と外部参照を分ける必要がある。**"
+  },
+  "scope": "Searches all tracked files once for any of the 141 names and, for thirty receipts, checks whether the name appears in its own body or as a link. It does not resolve which citations are semantically required, and substrings can match unrelated text."
+}

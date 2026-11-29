@@ -384,6 +384,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-section-properties-2026-11-29.json",
     "evaluations/records/YIC-name-date-verdict-2026-11-29.json",
     "evaluations/records/YIC-date-field-batch-2026-11-29.json",
+    "evaluations/records/YIC-rename-citation-shape-2026-11-29.json",
+    "evaluations/records/YIC-name-date-direction-2026-11-29.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -832,7 +834,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 70
+                or observed.get("checksRun") != 72
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1392,6 +1394,21 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("rows", 0) < 1
             ):
                 errors.append(f"the name-date verdict lost its scope: {relative}")
+        if "YIC-rename-citation-shape" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("namesExamined", 0) < 1
+            ):
+                errors.append(f"the citation shape reading lost its scope: {relative}")
+        if "YIC-name-date-direction" in relative_lower:
+            observed = data.get("observed", {})
+            # The verdict rests on the direction holding for every row.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("directionIsConsistent") is not True
+            ):
+                errors.append(f"the name-date direction is inconsistent: {relative}")
         if "YIC-date-field-batch" in relative_lower:
             observed = data.get("observed", {})
             if (

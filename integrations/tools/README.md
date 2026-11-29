@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（212件）。
+生成対象: `integrations/tools` の `*.py`（214件）。
 
-### YIC（分析・点検）（117件）
+### YIC（分析・点検）（119件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -111,6 +111,7 @@ python integrations/tools/run_suite.py \
 | `yic_inert_selector_check.py` | Check that the seven selectors that reach nothing are dead, or missing a receipt. |
 | `yic_link_classification_check.py` | Prove the reordering works when the sibling checkouts are absent. |
 | `yic_missing_digest_classify.py` | Classify the 29 receipts whose recorded digest exists nowhere in this repository. |
+| `yic_name_date_direction.py` | Check that no receipt's `date` predates its file-name date. |
 | `yic_name_date_verdict.py` | Settle which side of the name/date mismatch is right, using git history. |
 | `yic_note_aptness_check.py` | The 29 unreproducible receipts are almost all already annotated — check the note is apt. |
 | `yic_note_correction.py` | Correct the note I wrote: 65 of the 82 receipts record no commit. |
@@ -140,6 +141,7 @@ python integrations/tools/run_suite.py \
 | `yic_receipt_review_probe.py` | Ask whether the Producer's receipt review looks at the audience at all. |
 | `yic_recipient_search_probe.py` | Check the independent review's objection: is the "no recipient field" claim supported? |
 | `yic_registration_parity_check.py` | Check that every receipt the checker registers also has a rule, and vice versa. |
+| `yic_rename_citation_shape.py` | Check every citation of the 141 receipts, split by whether it is a link or plain text. |
 | `yic_rename_cost_check.py` | Measure what a `date`-wins policy would cost before renaming anything. |
 | `yic_reversed_selector_probe.py` | Measure the reordered selectors correctly: five of them point at real receipts. |
 | `yic_rule_liveness_check.py` | Point the liveness reading at the selector that now exists, and at both loops. |
