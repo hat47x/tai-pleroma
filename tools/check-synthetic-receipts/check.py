@@ -379,6 +379,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-citation-form-2026-11-28.json",
     "evaluations/records/YIC-ci-coverage-2026-11-29.json",
     "evaluations/records/YIC-ci-portable-subset-2026-11-29.json",
+    "evaluations/records/YIC-sibling-dependency-2026-11-29.json",
+    "evaluations/records/YIC-notrun-under-ci-2026-11-29.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -827,7 +829,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 66
+                or observed.get("checksRun") != 67
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1380,6 +1382,13 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("nonPassWithoutAnyCaveat")
             ):
                 errors.append(f"a gate citation is broken or uncaveated: {relative}")
+        if "YIC-sibling-dependency" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("checksParsed", 0) < 1
+            ):
+                errors.append(f"the sibling dependency reading lost its scope: {relative}")
         if "YIC-ci-portable-subset" in relative_lower:
             observed = data.get("observed", {})
             # The CI run must cover only what needs nothing outside the checkout.
