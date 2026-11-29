@@ -1,0 +1,23 @@
+{
+  "schema": "tai.reference.yic-note-coverage-gap/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 comparing the annotated set with gone artifact paths",
+  "command": "python integrations/tools/yic_note_coverage_gap.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-note-coverage-gap-2026-11-28.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "receiptsWithAGoneArtifactPath": 37,
+    "alreadyNoted": 37,
+    "notNoted": 0,
+    "notNotedAndNoRepositoryInTheCommand": 0,
+    "unnotedRows": [],
+    "finding": "`artifact.path`が消えているreceiptは37件。**注記があるもの37件**、**無いもの0件**。注記の無いもののうち**0件は、コマンドにリポジトリのパスを含まない**。**注記の対象は『コマンドが引用したパス』であり、『artifactが引用したパス』ではない。**前者は82件、後者は37件で、**集合が違う。****注記が行き届いていないのは、注記の判断が誤っていたからではなく、対象の選び方が別の欄に基づいていたからである。**"
+  },
+  "scope": "Compares receipts whose artifact path is gone against the receipts that carry the annotation. It measures the gap between two sets; it does not annotate anything, and a receipt with no repository flag in its command may still cite a path elsewhere."
+}
