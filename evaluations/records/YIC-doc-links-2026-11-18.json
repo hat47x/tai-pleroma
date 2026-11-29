@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-11-18",
+  "date": "2026-11-29",
   "host": "Windows with Python 3.12 resolving relative links under docs/",
   "command": "python integrations/tools/yic_doc_links_check.py --strict --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-doc-links-2026-11-18.json",
   "result": "PASS",
@@ -19,8 +19,8 @@
       "scenarios",
       "integrations"
     ],
-    "documentsScanned": 197,
-    "linksChecked": 2098,
+    "documentsScanned": 199,
+    "linksChecked": 2220,
     "brokenLinks": [],
     "brokenCount": 0,
     "crossRepoLinks": [
@@ -52,15 +52,20 @@
         "target": "product-side-decisions-2026-11-06.md"
       },
       {
+        "source": "analysis/README.md",
+        "line": 21,
+        "target": "tei-stage4-decision-2026-11-06.md"
+      },
+      {
         "source": "analysis/tei-side-gaps-issue-drafts-2026-11-06.md",
         "line": 5,
         "target": "tei-stage4-decision-2026-11-06.md"
       }
     ],
     "crossRepoCount": 4,
-    "declaredExternalCount": 2,
+    "declaredExternalCount": 3,
     "everyRelativeLinkResolves": true,
-    "note": "crossRepoLinks are references into sibling checkouts. They resolve only when those repositories are present in the same workspace, so they are reported separately rather than counted as broken.",
+    "note": "crossRepoLinks are references into sibling checkouts. They are classified by location, not by whether the sibling happens to be present: a target outside this checkout cannot be verified here, so it is reported separately rather than counted as broken.",
     "finding": "docs配下の相対Markdownリンクを、そのリンクを含むファイルの位置から解決し、実在するファイルに着地するかを点検する。リンク先が存在していても、基準ディレクトリを誤ると壊れる。"
   },
   "scope": "Resolves every relative .md link under docs/ against the file that contains it and reports links that do not land on an existing file, plus links pointing outside the checkout when --strict is given. It checks resolution only: a link to the wrong but existing document is not detected, and anchors after # are not validated."

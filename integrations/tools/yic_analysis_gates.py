@@ -147,6 +147,10 @@ PORTABLE_CHECKS = (
      "whether every gone artifact path carries a note"),
     ("noteGapAnnotation", "yic_note_gap_annotation.py",
      "the three receipts selected by the artifact field are now annotated"),
+    ("ciCoverage", "yic_ci_coverage_check.py",
+     "the document aggregate is reached in CI and the analysis aggregate's reason is recorded"),
+    ("ciPortableSubset", "yic_ci_portable_subset.py",
+     "the analysis checks that need no sibling checkout are separated for CI"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
@@ -173,12 +177,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--core-only", action="store_true",
+                        help="run only the checks that need nothing outside this checkout")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[2]
     scratch = Path(tempfile.mkdtemp(prefix="yic-analysis-gates-"))
     results = {}
-    for name, script, question in CHECKS + TAI_ROOT_CHECKS + PORTABLE_CHECKS:
+    selected = CHECKS if args.core_only else CHECKS + TAI_ROOT_CHECKS + PORTABLE_CHECKS
+    for name, script, question in selected:
         path = root / "integrations/tools" / script
         if not path.exists():
             results[name] = {"ran": False, "reason": "script missing", "question": question}
@@ -216,7 +223,8 @@ def main():
 
     missing, failed = classify(results)
     checks = {
-        "checksRequested": len(CHECKS) + len(TAI_ROOT_CHECKS) + len(PORTABLE_CHECKS),
+        "checksRequested": len(selected),
+        "coreOnly": bool(args.core_only),
         "checksRun": len([item for item in results.values() if item["ran"]]),
         "results": results,
         "scriptsMissing": missing,
