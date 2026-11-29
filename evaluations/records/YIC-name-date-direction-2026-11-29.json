@@ -1,0 +1,25 @@
+{
+  "schema": "tai.reference.yic-name-date-direction/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 comparing the two dates' order across all 141",
+  "command": "python integrations/tools/yic_name_date_direction.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-name-date-direction-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "verdictReceipt": "evaluations/records/YIC-name-date-verdict-2026-11-29.json",
+    "rows": 141,
+    "dateLaterThanName": 141,
+    "dateEarlierThanName": 0,
+    "equalDates": 0,
+    "earlierRows": [],
+    "directionIsConsistent": true,
+    "finding": "名前と`date`が食い違う141件で、**`date`が名前より後のもの141件**、**前のもの0件**、同じ0件。**方向が揃っている。** 名前が古く、`date`が新しい。**『名前が古い』という結論を全件で裏づけている。**"
+  },
+  "scope": "Compares the order of the name date and the date field for every mismatch and asserts the field is never earlier. It tests the direction the verdict rests on; it does not re-derive the verdict, and equal dates cannot occur in a mismatch by definition."
+}
