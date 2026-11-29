@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（208件）。
+生成対象: `integrations/tools` の `*.py`（210件）。
 
-### YIC（分析・点検）（113件）
+### YIC（分析・点検）（115件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -81,6 +81,7 @@ python integrations/tools/run_suite.py \
 | `yic_commit_field_check.py` | Check the proposal the document now makes: receipts should cite a commit, not a path. |
 | `yic_count_agreement_check.py` | Check that a checker's expected count is derived, not hard-coded. |
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
+| `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
 | `yic_dead_rule_fields_check.py` | Check whether the 22 rules that never fire are stale, or reject receipts correctly. |
 | `yic_dead_rule_impact_probe.py` | Replace the dead-rule experiment with the question that remains after the fix. |
 | `yic_deck_counts_check.py` | Check the deck slide counts that the indexes state against the actual files. |
@@ -143,6 +144,7 @@ python integrations/tools/run_suite.py \
 | `yic_runbook_expectation_check.py` | Check that the runbook's expected-output block matches what the gates report. |
 | `yic_scope_coverage_check.py` | Check that the scope-halves rule covers every YI receipt, not only the yi- prefixed ones. |
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |
+| `yic_section_properties_check.py` | Check that each appended subsection keeps the two properties the session relies on. |
 | `yic_section_sequence_check.py` | Extend the section-order check to the whole YI document set. |
 | `yic_share_guard_probe.py` | Check what SUI does when the action is `share`: the closest thing it has to disclosure. |
 | `yic_sibling_dependency_check.py` | Find, per analysis check, which sibling repository it needs. |
