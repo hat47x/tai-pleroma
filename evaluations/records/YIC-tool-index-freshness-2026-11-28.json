@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "host": "Windows with Python 3.12 comparing the README's generated block with the folder",
   "command": "python integrations/tools/yic_tool_index_freshness.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-tool-index-freshness-2026-11-28.json",
   "result": "PASS",
@@ -14,13 +14,13 @@
   "observed": {
     "readme": "integrations/tools/README.md",
     "generatorExit": 0,
-    "toolsOnDisk": 193,
-    "listedInBlock": 193,
+    "toolsOnDisk": 205,
+    "listedInBlock": 205,
     "missingFromBlock": [],
-    "declaredCountInBlock": 193,
-    "actualCount": 193,
+    "declaredCountInBlock": 205,
+    "actualCount": 205,
     "countAgrees": true,
-    "finding": "READMEの生成索引を検査した。ディスク上のツール193件のうち索引に載っているもの193件、載っていないもの0件。**索引は生成されるが、生成を実行しない限り腐る。**ここで毎回突き合わせることで、道具を足して再生成を忘れた場合に検出できる。"
+    "finding": "READMEの生成索引を検査した。ディスク上のツール205件のうち索引に載っているもの205件、載っていないもの0件。**索引は生成されるが、生成を実行しない限り腐る。**ここで毎回突き合わせることで、道具を足して再生成を忘れた場合に検出できる。"
   },
   "scope": "Reads the generated index block and checks every tool on disk appears and the declared count matches. It checks completeness and counts; it does not check that each purpose line is accurate."
 }

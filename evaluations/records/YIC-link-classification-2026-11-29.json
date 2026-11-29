@@ -1,0 +1,39 @@
+{
+  "schema": "tai.reference.yic-link-classification-order/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 checking the link classifier's order and its cross-repo set",
+  "command": "python integrations/tools/yic_link_classification_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-link-classification-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "checker": "integrations/tools/yic_doc_links_check.py",
+    "classifiesLocationBeforeExistence": true,
+    "linksLeavingTheCheckout": 4,
+    "rows": [
+      {
+        "source": "docs/yi-constellation/cross-product-handoff-context-v1-2026-11-11.md",
+        "target": "../../../sui-sensemaking/01_Plans/adr/ADR-0117-cross-product-handoff-context-envelope.md"
+      },
+      {
+        "source": "docs/yi-constellation/cross-product-handoff-context-v1-2026-11-11.md",
+        "target": "../../../sho-composer/docs/handoff-cross-product-trial-2026-11-11.md"
+      },
+      {
+        "source": "docs/yi-constellation/cross-product-handoff-context-v1-2026-11-11.md",
+        "target": "../../../sho-composer/docs/handoff-cross-product-trial-receipt-2026-11-11.json"
+      },
+      {
+        "source": "docs/yi-constellation/analysis/55-受信者の欄.md",
+        "target": "../../../../sui-sensemaking/THREAT_MODEL.md"
+      }
+    ],
+    "finding": "リンク点検の分類順を確かめた。**位置を先に見て、存在を後に見る**。checkoutの外を指すリンクは4件。**CIには兄弟のcheckoutが無いので、これらのリンクは『存在しない』と判定されていた。****『このリポジトリに無い』と『壊れている』は別である。**順序を直したことで、**兄弟の有無に関わらず同じ分類になる。**"
+  },
+  "scope": "Confirms the link checker tests location before existence and lists the links that leave the checkout. It checks the classifier's order and set; it does not execute the checker under a CI checkout with siblings absent."
+}

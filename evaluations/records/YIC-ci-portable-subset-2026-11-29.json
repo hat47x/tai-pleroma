@@ -1,0 +1,34 @@
+{
+  "schema": "tai.reference.yic-ci-portable-subset/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 reading the aggregates' check groups",
+  "command": "python integrations/tools/yic_ci_portable_subset.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-ci-portable-subset-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "analysisAggregate": "integrations/tools/yic_analysis_gates.py",
+    "coreChecks": 16,
+    "checksNeedingSiblingCheckouts": 49,
+    "siblingDependentSample": [
+      "yi_context_handoff_probe.py",
+      "yi_fold_with_dissent_probe.py",
+      "yi_publication_refusal_probe.py",
+      "yi_state_classification.py",
+      "yic_annotation_digest_impact.py",
+      "yic_annotation_readiness_check.py",
+      "yic_artifact_path_portability.py",
+      "yic_assertion_agreement_check.py",
+      "yic_assertion_locate.py",
+      "yic_assertion_sibling_check.py"
+    ],
+    "documentAggregateChecks": 29,
+    "finding": "分析集約の65項目のうち、**兄弟repoを読むのは49項目**（TAI_ROOT_CHECKS 4件＋PORTABLE_CHECKS 45件）、**このcheckoutだけで走るのは16項目**。**CIには兄弟repoが無いので、兄弟を読む項目は入力不在で落ちる。****落ちたのは点検の欠陥ではなく、CIの入力の欠落である。**文書集約は外部入力を要さず、CIで全項目が走る。"
+  },
+  "scope": "Classifies the analysis aggregate's checks by whether they take a sibling checkout argument. It reads the aggregate's own tuples; it does not execute the checks, and a check could read a sibling without being declared here."
+}
