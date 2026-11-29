@@ -377,6 +377,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-commit-field-2026-11-28.json",
     "evaluations/records/YIC-citation-dates-2026-11-28.json",
     "evaluations/records/YIC-citation-form-2026-11-28.json",
+    "evaluations/records/YIC-ci-coverage-2026-11-29.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -825,7 +826,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 64
+                or observed.get("checksRun") != 65
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1378,6 +1379,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("nonPassWithoutAnyCaveat")
             ):
                 errors.append(f"a gate citation is broken or uncaveated: {relative}")
+        if "YIC-ci-coverage" in relative_lower:
+            observed = data.get("observed", {})
+            # A check nobody runs is not a check; the gap must be closed, not reported.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("scriptsNeverRunByCI") != 0
+                or observed.get("scriptsRunByCI", 0) < 1
+            ):
+                errors.append(f"a check is unreachable from CI: {relative}")
         if "YIC-g1-packet" in relative_lower:
             observed = data.get("observed", {})
             if (

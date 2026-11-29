@@ -147,6 +147,8 @@ PORTABLE_CHECKS = (
      "whether every gone artifact path carries a note"),
     ("noteGapAnnotation", "yic_note_gap_annotation.py",
      "the three receipts selected by the artifact field are now annotated"),
+    ("ciCoverage", "yic_ci_coverage_check.py",
+     "every check the aggregates run is reachable from CI"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
