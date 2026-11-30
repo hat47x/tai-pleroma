@@ -180,6 +180,8 @@ PORTABLE_CHECKS = (
      "how many other files cite the mismatched receipts, separating self-mention"),
     ("nameDateDirection", "yic_name_date_direction.py",
      "the date field is later than the file name in every mismatched receipt"),
+    ("citationShapes", "yic_citation_shapes_check.py",
+     "each citing file is classified as link, another receipt, or prose"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
