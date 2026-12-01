@@ -15,11 +15,11 @@
     "patchedExit": 1,
     "patchedPassed": false,
     "knownBefore": 21,
-    "knownAfter": 13,
+    "knownAfter": 7,
     "resolvedAfter": 0,
     "resolvedNames": [],
     "unrelatedBlocking": [],
-    "finding": "target・assemblerの4規則を**『その欄を記録しているreceiptだけに課す』**よう狭めた複製でcheckerを走らせた。**既知失敗13件（21→）・解決済み0件**。解決したのは[]。**save-planで解いたのと同じ形である。**",
+    "finding": "target・assemblerの4規則を**『その欄を記録しているreceiptだけに課す』**よう狭めた複製でcheckerを走らせた。**既知失敗7件（21→）・解決済み0件**。解決したのは[]。**save-planで解いたのと同じ形である。**",
     "narrowingIsApplied": true,
     "baselineBelowTwentyOne": true
   },

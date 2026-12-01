@@ -16,15 +16,13 @@
     "patchedExit": 1,
     "patchedPassed": false,
     "knownBefore": 29,
-    "knownAfter": 13,
+    "knownAfter": 7,
     "resolvedAfter": 0,
-    "blockingAfter": 1,
-    "stillNoProjectionSchema": [
-      "TEI artifact receipt has no projection schema: evaluations/records/SUI-TEI-artifact-validation-2026-11-02.json"
-    ],
-    "finding": "単一artifactの3検査（schema・path・digest）を、**`artifact`オブジェクトを持つreceiptだけに課す**よう変えた複製でcheckerを走らせた。**既知失敗13件（29→）・解決済み0件・阻止1件**。**集約receiptは単一のartifactを持たないので、この3検査の対象ではない。****規則の対象をreceiptの形に合わせると、基準から項目が消える**ので、**規則の変更と基準の更新は同時に行う必要がある。**",
+    "blockingAfter": 2,
+    "stillNoProjectionSchema": [],
+    "finding": "単一artifactの3検査（schema・path・digest）を、**`artifact`オブジェクトを持つreceiptだけに課す**よう変えた複製でcheckerを走らせた。**既知失敗7件（29→）・解決済み0件・阻止2件**。**集約receiptは単一のartifactを持たないので、この3検査の対象ではない。****規則の対象をreceiptの形に合わせると、基準から項目が消える**ので、**規則の変更と基準の更新は同時に行う必要がある。**",
     "unrelatedBlocking": [],
-    "baselineSizeAfter": 13
+    "baselineSizeAfter": 7
   },
   "scope": "Patches a copy so the three single-artifact assertions apply only when the receipt has an artifact object, then runs the checker and reads its baseline counts. It does not modify the repository, and a pass means the narrowed rules hold for the receipts they still cover."
 }

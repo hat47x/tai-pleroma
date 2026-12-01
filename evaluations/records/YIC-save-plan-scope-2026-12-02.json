@@ -15,11 +15,11 @@
     "patchedExit": 1,
     "patchedPassed": false,
     "knownBefore": 26,
-    "knownAfter": 13,
+    "knownAfter": 7,
     "resolvedAfter": 0,
     "resolvedNames": [],
     "unrelatedBlocking": [],
-    "finding": "save-planの2規則を**『その欄を記録しているreceiptだけに課す』**よう狭めた複製でcheckerを走らせた。**既知失敗13件（26→）・解決済み0件**。解決したのは[]。**欄を記録していないreceiptは、その性質を主張していない。**",
+    "finding": "save-planの2規則を**『その欄を記録しているreceiptだけに課す』**よう狭めた複製でcheckerを走らせた。**既知失敗7件（26→）・解決済み0件**。解決したのは[]。**欄を記録していないreceiptは、その性質を主張していない。**",
     "narrowingIsApplied": true,
     "baselineBelowTwentySix": true
   },

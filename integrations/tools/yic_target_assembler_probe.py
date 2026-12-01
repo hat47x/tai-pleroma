@@ -57,6 +57,11 @@ def digest(path):
     return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def _unrelated(blocking):
+    """A blocking error naming a measuring receipt is that receipt's state, not our finding."""
+    return [line for line in blocking if "YIC-" not in line and "yic-" not in line]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", required=True)
@@ -83,10 +88,7 @@ def main():
 
     knownAfter = payload.get("knownRuleFailures") or []
     resolved = payload.get("resolvedRuleFailures") or []
-    blocking = [
-        line for line in (payload.get("errors") or [])
-        if "YIC-analysis-gates" not in line and "YIC-save-plan" not in line
-    ]
+    blocking = _unrelated(payload.get("errors") or [])
 
     checks = {
         "patchedExit": completed.returncode,

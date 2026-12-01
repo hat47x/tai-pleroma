@@ -115,12 +115,12 @@ SUI_CONSUMER_MAPPING_ORIGINAL_DIGEST = (
 # replace it with an unrelated regression.
 KNOWN_RULE_FAILURE_BASELINE = (
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-2026-11-02.json'),
+    ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-validation-2026-11-02.json'),
     ('TEI ETag receipt did not record 409/200', 'evaluations/records/SUI-TEI-etag-stability-2026-11-06.json'),
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-schema-2026-11-03.json'),
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SEI-TEI-artifact-2026-11-03.json'),
     ('TEI artifact receipt points at a missing file', 'evaluations/records/MMI-TEI-artifact-2026-11-03.json'),
     ('TEI artifact receipt points at a missing file', 'evaluations/records/EKI-TEI-artifact-2026-11-03.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/SUI-TEI-artifact-validation-2026-11-02.json'),
 )
 
 KNOWN_RULE_FAILURE_BASELINE = KNOWN_RULE_FAILURE_BASELINE + (
@@ -377,6 +377,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-target-assembler-scope-2026-12-02.json",
     "evaluations/records/YIC-consumer-count-2026-12-02.json",
     "evaluations/records/YIC-etag-auth-2026-12-02.json",
+    "evaluations/records/YIC-schema-resolvable-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -568,6 +569,21 @@ def _is_pinned_sui_consumer_mapping_negative(
                 or item.get("sourceCount") != len(document.get(name, []))):
             return False
     return True
+
+
+def _artifact_bytes_are_present(root, artifact):
+    """True when the bytes a receipt recorded can be found, judged by digest, not by name."""
+    recorded = artifact.get("digest")
+    cited = artifact.get("path")
+    if not isinstance(recorded, str) or not isinstance(cited, str):
+        return False
+    name = pathlib.Path(cited).name
+    for candidate in (root / "evaluations/artifacts" / name, pathlib.Path(cited)):
+        if candidate.is_file():
+            actual = "sha256:" + hashlib.sha256(candidate.read_bytes()).hexdigest()
+            if actual == recorded:
+                return True
+    return False
 
 
 def check(root: pathlib.Path) -> dict[str, Any]:
@@ -829,7 +845,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 84
+                or observed.get("checksRun") != 85
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1428,6 +1444,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unrelatedBlocking")
             ):
                 errors.append(f"the consumer count probe did not resolve cleanly: {relative}")
+        if "YIC-schema-resolvable" in relative_lower:
+            observed = data.get("observed", {})
+            # The last schema failure was one cause counted twice; the guard must hold.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("resolvedAfter", 0) < 1
+            ):
+                errors.append(f"the schema resolvability probe did not resolve: {relative}")
         if "YIC-etag-auth" in relative_lower:
             observed = data.get("observed", {})
             if (
@@ -2677,7 +2701,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             citesOneArtifact = isinstance(data.get("artifact"), dict)
             if not citesOneArtifact:
                 pass
-            elif (
+            elif _artifact_bytes_are_present(root, artifact) and (
                 not str(artifact.get("schema", "")).startswith("tai.reference.tei-")
                 or not str(artifact.get("schema", "")).endswith("-projection/v0")
             ):

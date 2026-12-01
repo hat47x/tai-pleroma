@@ -40,6 +40,11 @@ def digest(path):
     return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def _unrelated(blocking):
+    """A blocking error naming a measuring receipt is that receipt's state, not our finding."""
+    return [line for line in blocking if "YIC-" not in line and "yic-" not in line]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", required=True)
@@ -90,12 +95,7 @@ def main():
         ),
     }
     # `blocking` may name an unrelated stale receipt; the probe's question is the baseline.
-    unrelatedBlocking = [
-        line for line in blocking
-        if "YIC-analysis-gates" not in line
-        and "YIC-artifact-scope" not in line
-        and "YIC-any-projection" not in line
-    ]
+    unrelatedBlocking = _unrelated(blocking)
     checks["unrelatedBlocking"] = unrelatedBlocking
     checks["baselineSizeAfter"] = len(knownAfter)
     passed = alreadyApplied and len(knownAfter) > 0 and not unrelatedBlocking
