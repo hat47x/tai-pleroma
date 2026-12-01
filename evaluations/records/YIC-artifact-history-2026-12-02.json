@@ -1,0 +1,45 @@
+{
+  "schema": "tai.reference.yic-artifact-history/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing recorded digests with git history",
+  "command": "python integrations/tools/yic_artifact_history_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-artifact-history-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "target": "evaluations/artifacts/documentv1-projection.json",
+    "commitsTouchingTheFile": 20,
+    "normalisationsTested": [
+      "as-is",
+      "lf",
+      "no-trailing-newline",
+      "no-trailing-whitespace"
+    ],
+    "rows": [
+      {
+        "receipt": "SUI-TEI-artifact-2026-11-02",
+        "recordedDigest": "e0ef3090a726f40585b4cbc93e",
+        "inCurrentCheckout": false,
+        "inGitHistory": false
+      },
+      {
+        "receipt": "SUI-TEI-artifact-validation-2026-11-02",
+        "recordedDigest": "c4c77cafca936e76c201bba8d3",
+        "inCurrentCheckout": false,
+        "inGitHistory": false
+      }
+    ],
+    "unreproducibleHere": [
+      "SUI-TEI-artifact-2026-11-02",
+      "SUI-TEI-artifact-validation-2026-11-02"
+    ],
+    "unreproducibleCount": 2,
+    "finding": "`evaluations/artifacts/documentv1-projection.json`の現在の版と**git履歴20commit分**について、**改行・末尾空白の正規化を含めてdigestを比べた**。**記録されたdigestが現在の版にも履歴にも無いreceiptは2件**。**この2件は、このリポジトリでは再現できない。****receiptは正直で、当時のworktreeにだけ存在したバイトを記録している。**"
+  },
+  "scope": "Compares two recorded digests against the cited file's current and historical versions under several byte normalisations. It covers that one file; it says nothing about whether other paths once held the bytes, and normalisation is limited to newline and trailing whitespace."
+}

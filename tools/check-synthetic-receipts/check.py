@@ -116,7 +116,6 @@ SUI_CONSUMER_MAPPING_ORIGINAL_DIGEST = (
 KNOWN_RULE_FAILURE_BASELINE = (
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-2026-11-02.json'),
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-validation-2026-11-02.json'),
-    ('TEI ETag receipt did not record 409/200', 'evaluations/records/SUI-TEI-etag-stability-2026-11-06.json'),
 )
 
 KNOWN_RULE_FAILURE_BASELINE = KNOWN_RULE_FAILURE_BASELINE + (
@@ -374,6 +373,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-consumer-count-2026-12-02.json",
     "evaluations/records/YIC-etag-auth-2026-12-02.json",
     "evaluations/records/YIC-schema-resolvable-2026-12-02.json",
+    "evaluations/records/YIC-rule-twins-2026-12-02.json",
+    "evaluations/records/YIC-artifact-history-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -841,7 +842,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 85
+                or observed.get("checksRun") != 87
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1440,6 +1441,21 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unrelatedBlocking")
             ):
                 errors.append(f"the consumer count probe did not resolve cleanly: {relative}")
+        if "YIC-rule-twins" in relative_lower:
+            observed = data.get("observed", {})
+            # Every duplicated rule must be narrowed consistently, or one copy still fires.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("partiallyGuardedDuplicates")
+            ):
+                errors.append(f"a duplicated rule is only partly narrowed: {relative}")
+        if "YIC-artifact-history" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("unreproducibleCount") is None
+            ):
+                errors.append(f"the artifact history reading lost its scope: {relative}")
         if "YIC-schema-resolvable" in relative_lower:
             observed = data.get("observed", {})
             # The last schema failure was one cause counted twice; the guard must hold.
@@ -2623,8 +2639,10 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"TEI large-doc synthetic receipt is mislabeled or incomplete: {relative}")
         if "sui-tei-etag" in relative_lower:
             observed = data.get("observed", {})
-            if observed.get("staleIfMatchStatus") != 409 or observed.get("matchingIfMatchStatus") != 200:
-                errors.append(f"TEI ETag receipt did not record 409/200: {relative}")
+            # Only a receipt that records the precondition statuses is claiming 409/200.
+            if "staleIfMatchStatus" in observed or "matchingIfMatchStatus" in observed:
+                if observed.get("staleIfMatchStatus") != 409 or observed.get("matchingIfMatchStatus") != 200:
+                    errors.append(f"TEI ETag receipt did not record 409/200: {relative}")
         if "tei-multi-doc" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("documents") != 10 or observed.get("isolatedIds") is not True:

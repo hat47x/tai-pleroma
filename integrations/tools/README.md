@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（227件）。
+生成対象: `integrations/tools` の `*.py`（229件）。
 
-### YIC（分析・点検）（132件）
+### YIC（分析・点検）（134件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -59,6 +59,7 @@ python integrations/tools/run_suite.py \
 | `yic_annotation_digest_impact.py` | Check whether the annotation left any recorded digest pointing at changed bytes. |
 | `yic_annotation_readiness_check.py` | Correct the annotation-readiness detector: the checker has no global field allow-list. |
 | `yic_any_projection_probe.py` | Probe: accept any TEI projection schema, not only the SUI document one. |
+| `yic_artifact_history_check.py` | Was the recorded digest ever present in git history under any normalisation? |
 | `yic_artifact_path_portability.py` | Why the artifact-path assertion holds nowhere: every cited path is host-specific. |
 | `yic_artifact_schema_baseline.py` | Examine the largest baseline group: eight receipts with "no projection schema". |
 | `yic_artifact_scope_probe.py` | Probe: narrow the single-artifact rules to receipts that actually have an artifact object. |
@@ -153,6 +154,7 @@ python integrations/tools/run_suite.py \
 | `yic_rename_cost_check.py` | Measure what a `date`-wins policy would cost before renaming anything. |
 | `yic_reversed_selector_probe.py` | Measure the reordered selectors correctly: five of them point at real receipts. |
 | `yic_rule_liveness_check.py` | Point the liveness reading at the selector that now exists, and at both loops. |
+| `yic_rule_twins_check.py` | Measure the duplicated per-file rules: which selectors appear twice. |
 | `yic_runbook_expectation_check.py` | Check that the runbook's expected-output block matches what the gates report. |
 | `yic_save_plan_fields.py` | Show why the save-plan rules fail: the family is heterogeneous. |
 | `yic_save_plan_scope_probe.py` | Probe: apply each save-plan rule only to receipts that carry the fields it asserts. |
