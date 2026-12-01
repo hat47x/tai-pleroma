@@ -194,6 +194,8 @@ PORTABLE_CHECKS = (
      "narrowing the single-artifact rules resolves the three aggregate receipts"),
     ("anyProjectionProbe", "yic_any_projection_probe.py",
      "widening the accepted schema to any TEI projection changes which failures remain"),
+    ("savePlanFields", "yic_save_plan_fields.py",
+     "the save-plan family holds receipts written for two different questions"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（221件）。
+生成対象: `integrations/tools` の `*.py`（222件）。
 
-### YIC（分析・点検）（126件）
+### YIC（分析・点検）（127件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -152,6 +152,7 @@ python integrations/tools/run_suite.py \
 | `yic_reversed_selector_probe.py` | Measure the reordered selectors correctly: five of them point at real receipts. |
 | `yic_rule_liveness_check.py` | Point the liveness reading at the selector that now exists, and at both loops. |
 | `yic_runbook_expectation_check.py` | Check that the runbook's expected-output block matches what the gates report. |
+| `yic_save_plan_fields.py` | Show why the save-plan rules fail: the family is heterogeneous. |
 | `yic_schema_field_evidence.py` | Decide the schema-rule group by looking at what the artifact files actually contain. |
 | `yic_scope_coverage_check.py` | Check that the scope-halves rule covers every YI receipt, not only the yi- prefixed ones. |
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |

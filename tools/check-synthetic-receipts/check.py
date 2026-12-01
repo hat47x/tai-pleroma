@@ -390,6 +390,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-schema-field-evidence-2026-12-01.json",
     "evaluations/records/YIC-artifact-scope-2026-12-01.json",
     "evaluations/records/YIC-any-projection-2026-12-01.json",
+    "evaluations/records/YIC-save-plan-fields-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -838,7 +839,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 79
+                or observed.get("checksRun") != 80
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1421,6 +1422,13 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("failingReceipts", 0) < 1
             ):
                 errors.append(f"the artifact schema baseline lost its scope: {relative}")
+        if "YIC-save-plan-fields" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("receiptsInFamily", 0) < 1
+            ):
+                errors.append(f"the save-plan field reading lost its scope: {relative}")
         if "YIC-any-projection" in relative_lower:
             observed = data.get("observed", {})
             if (
