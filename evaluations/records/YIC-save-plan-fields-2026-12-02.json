@@ -1,0 +1,100 @@
+{
+  "schema": "tai.reference.yic-save-plan-fields/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 reading the three save-plan receipts' fields",
+  "command": "python integrations/tools/yic_save_plan_fields.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-save-plan-fields-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "receiptsInFamily": 3,
+    "rulesThatSelectThem": [
+      "four non-writing tests",
+      "idempotent update"
+    ],
+    "receiptsCarryingTheNonWritingFields": 1,
+    "receiptsCarryingTheIdempotencyFields": 1,
+    "rows": [
+      {
+        "receipt": "SUI-TEI-save-plan-2026-11-03.json",
+        "observedKeys": [
+          "apiKey",
+          "cards",
+          "createReadStatus",
+          "createStatus",
+          "database",
+          "documentId",
+          "finalReadStatus",
+          "planAction",
+          "planCardsAdded",
+          "planCardsChanged",
+          "planPreservedCards",
+          "planWarnings",
+          "roundTrip",
+          "roundTripChecks",
+          "runtimeProfile",
+          "unauthorizedStatus",
+          "updateStatus",
+          "writes"
+        ],
+        "hasPassed": false,
+        "passed": null,
+        "hasWrites": true,
+        "writes": true,
+        "hasPlanAction": true,
+        "planAction": "update",
+        "hasRoundTrip": true,
+        "roundTrip": true
+      },
+      {
+        "receipt": "SUI-TEI-save-plan-merge-2026-11-03.json",
+        "observedKeys": [
+          "passed",
+          "preserveOption",
+          "preservedCardsReported",
+          "tests",
+          "writes"
+        ],
+        "hasPassed": true,
+        "passed": 6,
+        "hasWrites": true,
+        "writes": false,
+        "hasPlanAction": false,
+        "planAction": null,
+        "hasRoundTrip": false,
+        "roundTrip": null
+      },
+      {
+        "receipt": "SUI-TEI-save-plan-cli-2026-11-03.json",
+        "observedKeys": [
+          "action",
+          "cardsAdded",
+          "cardsChanged",
+          "cardsRemoved",
+          "contractCards",
+          "contractValid",
+          "islandsAdded",
+          "preservedCards",
+          "preservedIslands",
+          "warnings",
+          "writes"
+        ],
+        "hasPassed": false,
+        "passed": null,
+        "hasWrites": true,
+        "writes": false,
+        "hasPlanAction": false,
+        "planAction": null,
+        "hasRoundTrip": false,
+        "roundTrip": null
+      }
+    ],
+    "finding": "`sui-tei-save-plan`を選ぶreceiptは3件で、**2つの規則が同じ3件に当たる**。**非書き込みの欄（`passed`・`writes`）を持つもの1件**、**冪等更新の欄（`planAction`・`roundTrip`）を持つもの1件**。**`passed`の値も揃っていない**（1件は6、2件は持たない）。**同じ名前の族に、別の問いのために書かれたreceiptが混ざっている。****規則を1つに保つか、receiptごとに分けるかは決めていない。**"
+  },
+  "scope": "Reads the three receipts the save-plan selectors match and records which of the two rules' fields each carries. It shows the family is heterogeneous; it does not decide whether to split the selector or to add the missing fields."
+}
