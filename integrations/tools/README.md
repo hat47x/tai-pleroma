@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（219件）。
+生成対象: `integrations/tools` の `*.py`（220件）。
 
-### YIC（分析・点検）（124件）
+### YIC（分析・点検）（125件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -60,6 +60,7 @@ python integrations/tools/run_suite.py \
 | `yic_annotation_readiness_check.py` | Correct the annotation-readiness detector: the checker has no global field allow-list. |
 | `yic_artifact_path_portability.py` | Why the artifact-path assertion holds nowhere: every cited path is host-specific. |
 | `yic_artifact_schema_baseline.py` | Examine the largest baseline group: eight receipts with "no projection schema". |
+| `yic_artifact_scope_probe.py` | Probe: narrow the single-artifact rules to receipts that actually have an artifact object. |
 | `yic_assertion_agreement_check.py` | Check whether the worked-around evaluation produced the same answer as the rule. |
 | `yic_assertion_locate.py` | Classify by the specific assertion, not by the whole selector block. |
 | `yic_assertion_sibling_check.py` | Evaluate each assertion's guard as a predicate against sibling receipts. |

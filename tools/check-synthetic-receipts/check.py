@@ -129,13 +129,10 @@ KNOWN_RULE_FAILURE_BASELINE = (
     ('TEI assembler receipt did not bind the card record', 'evaluations/records/SUI-TEI-assembler-kinds-2026-11-06.json'),
     ('TEI assembler receipt did not pass 6 tests', 'evaluations/records/SUI-TEI-assembler-tests-2026-11-06.json'),
     ('TEI assembler receipt did not bind the card record', 'evaluations/records/SUI-TEI-assembler-tests-2026-11-06.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/TEI-artifacts-crosscheck-2026-11-03.json'),
     ('TEI artifact receipt has no projection schema', 'evaluations/records/EKI-TEI-artifact-2026-11-03.json'),
     ('TEI consumer receipt did not record six read-only tests', 'evaluations/records/SEI-TEI-consumer-2026-11-03.json'),
     ('TEI consumer receipt did not record six read-only tests', 'evaluations/records/MMI-TEI-consumer-2026-11-03.json'),
     ('TEI consumer receipt did not record six read-only tests', 'evaluations/records/EKI-TEI-consumer-2026-11-03.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/TEI-artifact-digests-2026-11-03.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/TEI-artifacts-determinism-2026-11-03.json'),
 )
 
 KNOWN_RULE_FAILURE_BASELINE = KNOWN_RULE_FAILURE_BASELINE + (
@@ -391,6 +388,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-inert-selector-rename-2026-11-29.json",
     "evaluations/records/YIC-schema-baseline-2026-12-01.json",
     "evaluations/records/YIC-schema-field-evidence-2026-12-01.json",
+    "evaluations/records/YIC-artifact-scope-2026-12-01.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -839,7 +837,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 77
+                or observed.get("checksRun") != 78
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1422,6 +1420,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("failingReceipts", 0) < 1
             ):
                 errors.append(f"the artifact schema baseline lost its scope: {relative}")
+        if "YIC-artifact-scope" in relative_lower:
+            observed = data.get("observed", {})
+            # The narrowing must resolve the aggregate receipts and block nothing.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("resolvedAfter", 0) < 1
+                or observed.get("blockingAfter") != 0
+            ):
+                errors.append(f"the artifact scope probe did not resolve cleanly: {relative}")
         if "YIC-schema-field-evidence" in relative_lower:
             observed = data.get("observed", {})
             # A sibling of the same kind carries the field: that is the evidence.
@@ -2613,7 +2620,12 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"TEI artifact validation receipt did not pass: {relative}")
         if "tei-artifact" in relative_lower:
             artifact = data.get("artifact") or {}
-            if artifact.get("schema") != "tai.reference.tei-documentv1-projection/v0":
+            # A receipt whose `observed.artifacts` is a per-product mapping cites no single
+            # artifact, so its schema, path and digest are not this receipt's to assert.
+            citesOneArtifact = isinstance(data.get("artifact"), dict)
+            if not citesOneArtifact:
+                pass
+            elif artifact.get("schema") != "tai.reference.tei-documentv1-projection/v0":
                 errors.append(f"TEI artifact receipt has no projection schema: {relative}")
             else:
                 artifact_path = root / artifact["path"]
