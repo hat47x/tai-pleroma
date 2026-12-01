@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（217件）。
+生成対象: `integrations/tools` の `*.py`（219件）。
 
-### YIC（分析・点検）（122件）
+### YIC（分析・点検）（124件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -59,6 +59,7 @@ python integrations/tools/run_suite.py \
 | `yic_annotation_digest_impact.py` | Check whether the annotation left any recorded digest pointing at changed bytes. |
 | `yic_annotation_readiness_check.py` | Correct the annotation-readiness detector: the checker has no global field allow-list. |
 | `yic_artifact_path_portability.py` | Why the artifact-path assertion holds nowhere: every cited path is host-specific. |
+| `yic_artifact_schema_baseline.py` | Examine the largest baseline group: eight receipts with "no projection schema". |
 | `yic_assertion_agreement_check.py` | Check whether the worked-around evaluation produced the same answer as the rule. |
 | `yic_assertion_locate.py` | Classify by the specific assertion, not by the whole selector block. |
 | `yic_assertion_sibling_check.py` | Evaluate each assertion's guard as a predicate against sibling receipts. |
@@ -149,6 +150,7 @@ python integrations/tools/run_suite.py \
 | `yic_reversed_selector_probe.py` | Measure the reordered selectors correctly: five of them point at real receipts. |
 | `yic_rule_liveness_check.py` | Point the liveness reading at the selector that now exists, and at both loops. |
 | `yic_runbook_expectation_check.py` | Check that the runbook's expected-output block matches what the gates report. |
+| `yic_schema_field_evidence.py` | Decide the schema-rule group by looking at what the artifact files actually contain. |
 | `yic_scope_coverage_check.py` | Check that the scope-halves rule covers every YI receipt, not only the yi- prefixed ones. |
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |
 | `yic_section_properties_check.py` | Check that each appended subsection keeps the two properties the session relies on. |

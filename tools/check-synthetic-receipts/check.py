@@ -389,6 +389,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-citation-shapes-2026-11-29.json",
     "evaluations/records/YIC-inert-selector-shape-2026-11-29.json",
     "evaluations/records/YIC-inert-selector-rename-2026-11-29.json",
+    "evaluations/records/YIC-schema-baseline-2026-12-01.json",
+    "evaluations/records/YIC-schema-field-evidence-2026-12-01.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -837,7 +839,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 75
+                or observed.get("checksRun") != 77
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1413,6 +1415,22 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 + observed.get("receiptsMatchingTheSelectionShape", 0) < 1
             ):
                 errors.append(f"the inert selector shape reading lost its scope: {relative}")
+        if "YIC-schema-baseline" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("failingReceipts", 0) < 1
+            ):
+                errors.append(f"the artifact schema baseline lost its scope: {relative}")
+        if "YIC-schema-field-evidence" in relative_lower:
+            observed = data.get("observed", {})
+            # A sibling of the same kind carries the field: that is the evidence.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("receiptsThatIncludeTheSchema", 0) < 1
+                or observed.get("artifactFilesFound", 0) < 1
+            ):
+                errors.append(f"the schema field evidence lost its scope: {relative}")
         if "YIC-inert-selector-rename" in relative_lower:
             observed = data.get("observed", {})
             # The probe must show the renamed rules becoming live and passing.
