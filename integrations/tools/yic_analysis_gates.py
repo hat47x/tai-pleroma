@@ -192,6 +192,8 @@ PORTABLE_CHECKS = (
      "the cited artifact files carry schema values, including product-specific ones"),
     ("artifactScopeProbe", "yic_artifact_scope_probe.py",
      "narrowing the single-artifact rules resolves the three aggregate receipts"),
+    ("anyProjectionProbe", "yic_any_projection_probe.py",
+     "widening the accepted schema to any TEI projection changes which failures remain"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

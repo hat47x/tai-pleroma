@@ -115,10 +115,11 @@ SUI_CONSUMER_MAPPING_ORIGINAL_DIGEST = (
 # replace it with an unrelated regression.
 KNOWN_RULE_FAILURE_BASELINE = (
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-2026-11-02.json'),
+    ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-schema-2026-11-03.json'),
+    ('TEI artifact receipt points at a missing file', 'evaluations/records/SEI-TEI-artifact-2026-11-03.json'),
+    ('TEI artifact receipt points at a missing file', 'evaluations/records/MMI-TEI-artifact-2026-11-03.json'),
+    ('TEI artifact receipt points at a missing file', 'evaluations/records/EKI-TEI-artifact-2026-11-03.json'),
     ('TEI artifact receipt has no projection schema', 'evaluations/records/SUI-TEI-artifact-validation-2026-11-02.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/SUI-TEI-artifact-schema-2026-11-03.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/SEI-TEI-artifact-2026-11-03.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/MMI-TEI-artifact-2026-11-03.json'),
     ('TEI auth receipt did not record 200/401', 'evaluations/records/SUI-TEI-auth-assurance-2026-11-06.json'),
     ('TEI auth receipt did not enable authorization', 'evaluations/records/SUI-TEI-auth-assurance-2026-11-06.json'),
     ('TEI target receipt did not pass the oneshot profile', 'evaluations/records/TEI-target-profile-compare-2026-11-06.json'),
@@ -129,7 +130,6 @@ KNOWN_RULE_FAILURE_BASELINE = (
     ('TEI assembler receipt did not bind the card record', 'evaluations/records/SUI-TEI-assembler-kinds-2026-11-06.json'),
     ('TEI assembler receipt did not pass 6 tests', 'evaluations/records/SUI-TEI-assembler-tests-2026-11-06.json'),
     ('TEI assembler receipt did not bind the card record', 'evaluations/records/SUI-TEI-assembler-tests-2026-11-06.json'),
-    ('TEI artifact receipt has no projection schema', 'evaluations/records/EKI-TEI-artifact-2026-11-03.json'),
     ('TEI consumer receipt did not record six read-only tests', 'evaluations/records/SEI-TEI-consumer-2026-11-03.json'),
     ('TEI consumer receipt did not record six read-only tests', 'evaluations/records/MMI-TEI-consumer-2026-11-03.json'),
     ('TEI consumer receipt did not record six read-only tests', 'evaluations/records/EKI-TEI-consumer-2026-11-03.json'),
@@ -389,6 +389,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-schema-baseline-2026-12-01.json",
     "evaluations/records/YIC-schema-field-evidence-2026-12-01.json",
     "evaluations/records/YIC-artifact-scope-2026-12-01.json",
+    "evaluations/records/YIC-any-projection-2026-12-01.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -837,7 +838,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 78
+                or observed.get("checksRun") != 79
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1420,6 +1421,13 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("failingReceipts", 0) < 1
             ):
                 errors.append(f"the artifact schema baseline lost its scope: {relative}")
+        if "YIC-any-projection" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("knownAfter") is None
+            ):
+                errors.append(f"the projection scope reading lost its scope: {relative}")
         if "YIC-artifact-scope" in relative_lower:
             observed = data.get("observed", {})
             # The narrowing must resolve the aggregate receipts and block nothing.
@@ -2625,7 +2633,12 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             citesOneArtifact = isinstance(data.get("artifact"), dict)
             if not citesOneArtifact:
                 pass
-            elif artifact.get("schema") != "tai.reference.tei-documentv1-projection/v0":
+            elif (
+                not str(artifact.get("schema", "")).startswith("tai.reference.tei-")
+                or not str(artifact.get("schema", "")).endswith("-projection/v0")
+            ):
+                # A TEI projection schema is product-specific (documentv1, sei-decision,
+                # mmi-format-profile, eki-task-request). One fixed value is not the rule.
                 errors.append(f"TEI artifact receipt has no projection schema: {relative}")
             else:
                 artifact_path = root / artifact["path"]

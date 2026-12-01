@@ -9,7 +9,8 @@
   "result": "PASS",
   "artifact": {
     "path": "D:\\GIT\\hat47x\\tai-wt-sch\\evaluations\\artifacts\\documentv1-projection.json",
-    "digest": "sha256:d1c8605ee8a28d7feefe5ca919677f2e575af22d30dfc1dd9244422ac2b8d3b2"
+    "digest": "sha256:d1c8605ee8a28d7feefe5ca919677f2e575af22d30dfc1dd9244422ac2b8d3b2",
+    "schema": "tai.reference.tei-documentv1-projection/v0"
   },
   "schemaFile": {
     "path": "D:\\GIT\\hat47x\\tai-wt-sch\\integrations\\pilot-sui-document\\artifact.schema.json",

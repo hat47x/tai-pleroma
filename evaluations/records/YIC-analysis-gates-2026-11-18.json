@@ -12,9 +12,9 @@
     "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
   },
   "observed": {
-    "checksRequested": 78,
+    "checksRequested": 79,
     "coreOnly": false,
-    "checksRun": 78,
+    "checksRun": 79,
     "results": {
       "candidateFields": {
         "ran": true,
@@ -49,7 +49,7 @@
         "question": "the analysis files are indexed and their links resolve",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 56, \"links\": 704, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
+        "tail": "{\"files\": 56, \"links\": 705, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
       },
       "deckFigures": {
         "ran": true,
@@ -70,7 +70,7 @@
         "question": "each of the five danger units has evidence",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receipts\": 449, \"units\": {\"permissionDeviation\": 16, \"delegationRefusal\": 41, \"permissionExpiry\": 40, \"verificationFailure\": 60, \"publicationRefusal\": 16}, \"withoutEvidence\": [], \"passed\": true}"
+        "tail": "{\"receipts\": 450, \"units\": {\"permissionDeviation\": 16, \"delegationRefusal\": 41, \"permissionExpiry\": 40, \"verificationFailure\": 60, \"publicationRefusal\": 16}, \"withoutEvidence\": [], \"passed\": true}"
       },
       "acceptanceAuthority": {
         "ran": true,
@@ -161,7 +161,7 @@
         "question": "every receipt writer computes its verdict rather than asserting one",
         "exit": 0,
         "passed": true,
-        "tail": "{\"tools\": 156, \"writers\": 156, \"fixedVerdicts\": [], \"passed\": true}"
+        "tail": "{\"tools\": 157, \"writers\": 157, \"fixedVerdicts\": [], \"passed\": true}"
       },
       "claimCeiling": {
         "ran": true,
@@ -259,14 +259,14 @@
         "question": "both receipt naming families state a measured half and a limit half",
         "exit": 0,
         "passed": true,
-        "tail": "{\"yi\": 33, \"yic\": 129, \"withoutMeasured\": 0, \"withoutLimit\": 0, \"passed\": true}"
+        "tail": "{\"yi\": 33, \"yic\": 130, \"withoutMeasured\": 0, \"withoutLimit\": 0, \"passed\": true}"
       },
       "countAgreement": {
         "ran": true,
         "question": "each aggregate's check count matches what the checker expects",
         "exit": 0,
         "passed": true,
-        "tail": "{\"rows\": 3, \"disagreements\": [], \"each\": [[\"yic_document_gates.py\", 28, 28], [\"yic_analysis_gates.py\", 78, 78], [\"yi_receipt_quality.py\", 5, 5]], \"passed\": true}"
+        "tail": "{\"rows\": 3, \"disagreements\": [], \"each\": [[\"yic_document_gates.py\", 28, 28], [\"yic_analysis_gates.py\", 79, 79], [\"yi_receipt_quality.py\", 5, 5]], \"passed\": true}"
       },
       "inertRemainder": {
         "ran": true,
@@ -287,7 +287,7 @@
         "question": "how many real receipts carry a commit, against the proposal to require one",
         "exit": 0,
         "passed": true,
-        "tail": "{\"real\": 357, \"withCommit\": 59, \"withoutCommit\": 298, \"passed\": true}"
+        "tail": "{\"real\": 358, \"withCommit\": 59, \"withoutCommit\": 299, \"passed\": true}"
       },
       "citationDates": {
         "ran": true,
@@ -301,7 +301,7 @@
         "question": "whether receipts written now still cite a local checkout path",
         "exit": 0,
         "passed": true,
-        "tail": "{\"recent\": 76, \"citing\": 0, \"missing\": 0, \"passed\": true}"
+        "tail": "{\"recent\": 77, \"citing\": 0, \"missing\": 0, \"passed\": true}"
       },
       "annotationReadiness": {
         "ran": true,
@@ -350,7 +350,7 @@
         "question": "each known rule failure is either a stale receipt or a stale rule",
         "exit": 0,
         "passed": true,
-        "tail": "{\"baseline\": 25, \"ruleHoldsElsewhere\": 19, \"ruleHoldsNowhere\": 6, \"passed\": true}"
+        "tail": "{\"baseline\": 25, \"ruleHoldsElsewhere\": 14, \"ruleHoldsNowhere\": 11, \"passed\": true}"
       },
       "baselineClassifyEffect": {
         "ran": true,
@@ -364,7 +364,7 @@
         "question": "which assertion emits each baseline message",
         "exit": 0,
         "passed": true,
-        "tail": "{\"baseline\": 25, \"located\": 25, \"orphaned\": 0, \"passed\": true}"
+        "tail": "{\"baseline\": 25, \"located\": 20, \"orphaned\": 5, \"passed\": true}"
       },
       "assertionSiblings": {
         "ran": true,
@@ -378,7 +378,7 @@
         "question": "how many receipts cite an artifact path that no longer exists here",
         "exit": 0,
         "passed": true,
-        "tail": "{\"cited\": 290, \"inside\": 256, \"outside\": 34, \"exists\": 253, \"missing\": 37, \"passed\": true}"
+        "tail": "{\"cited\": 291, \"inside\": 257, \"outside\": 34, \"exists\": 254, \"missing\": 37, \"passed\": true}"
       },
       "assertionAgreement": {
         "ran": true,
@@ -441,28 +441,28 @@
         "question": "the document aggregate is reached in CI and the analysis aggregate's reason is recorded",
         "exit": 0,
         "passed": true,
-        "tail": "{\"scripts\": 107, \"runByCI\": 29, \"neverRun\": 78, \"aggregates\": {\"documentGates\": true, \"analysisGates\": false}, \"passed\": true}"
+        "tail": "{\"scripts\": 108, \"runByCI\": 29, \"neverRun\": 79, \"aggregates\": {\"documentGates\": true, \"analysisGates\": false}, \"passed\": true}"
       },
       "ciPortableSubset": {
         "ran": true,
         "question": "the analysis checks that need no sibling checkout are separated for CI",
         "exit": 0,
         "passed": true,
-        "tail": "{\"core\": 16, \"needSiblings\": 62, \"document\": 29, \"passed\": true}"
+        "tail": "{\"core\": 16, \"needSiblings\": 63, \"document\": 29, \"passed\": true}"
       },
       "siblingDependency": {
         "ran": true,
         "question": "which analysis checks read a sibling checkout, and which siblings",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checks\": 78, \"needSibling\": 17, \"siblings\": [\"eki-control\", \"mmi-format\", \"sei-knowledge\", \"sho-composer\", \"sui-\", \"sui-sensemaking\", \"tai-wer\", \"tei-platform\"], \"passed\": true}"
+        "tail": "{\"checks\": 79, \"needSibling\": 18, \"siblings\": [\"eki-control\", \"mmi-format\", \"sei-knowledge\", \"sho-composer\", \"sui-\", \"sui-sensemaking\", \"tai-wer\", \"tei-platform\"], \"passed\": true}"
       },
       "sectionProperties": {
         "ran": true,
         "question": "each appended doc section cites a receipt and states its limit",
         "exit": 0,
         "passed": true,
-        "tail": "{\"subsections\": 93, \"withoutReceipt\": 54, \"withoutLimit\": 66, \"bothMissing\": 36, \"passed\": true}"
+        "tail": "{\"subsections\": 97, \"withoutReceipt\": 57, \"withoutLimit\": 68, \"bothMissing\": 38, \"passed\": true}"
       },
       "nameDateVerdict": {
         "ran": true,
@@ -525,7 +525,7 @@
         "question": "the cited artifact files carry schema values, including product-specific ones",
         "exit": 0,
         "passed": true,
-        "tail": "{\"rows\": 6, \"receiptsWithSchema\": 1, \"filesWithSchema\": 6, \"passed\": true}"
+        "tail": "{\"rows\": 6, \"receiptsWithSchema\": 5, \"filesWithSchema\": 6, \"passed\": true}"
       },
       "artifactScopeProbe": {
         "ran": true,
@@ -534,12 +534,19 @@
         "passed": true,
         "tail": "{\"patchedPassed\": true, \"known\": 26, \"resolved\": 0, \"blocking\": 0, \"passed\": true}"
       },
+      "anyProjectionProbe": {
+        "ran": true,
+        "question": "widening the accepted schema to any TEI projection changes which failures remain",
+        "exit": 0,
+        "passed": true,
+        "tail": "{\"known\": 26, \"resolved\": 0, \"unrelatedBlocking\": 0, \"passed\": true}"
+      },
       "ruleLiveness": {
         "ran": true,
         "question": "which rules can never fire because of case",
         "exit": 0,
         "passed": true,
-        "tail": "{\"selectors\": 316, \"inert\": 0, \"passed\": true}"
+        "tail": "{\"selectors\": 317, \"inert\": 0, \"passed\": true}"
       },
       "deadRuleImpact": {
         "ran": true,

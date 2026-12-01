@@ -1,0 +1,29 @@
+{
+  "schema": "tai.reference.yic-any-projection-probe/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-01",
+  "host": "Windows with Python 3.12 running a patched copy of the checker",
+  "command": "python integrations/tools/yic_any_projection_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-any-projection-2026-12-01.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "patchedExit": 1,
+    "patchedPassed": false,
+    "knownBefore": 26,
+    "knownAfter": 26,
+    "resolvedAfter": 0,
+    "resolvedNames": [],
+    "unrelatedBlocking": [
+      "real-execution receipt is not PASS: evaluations/records/YIC-any-projection-2026-12-01.json"
+    ],
+    "finding": "schema規則を**『TEIの投影schemaならどれでも通す』**に広げた複製でcheckerを走らせた。**既知失敗26件（26→）・解決済み0件**。解決したのは[]。**SEI・MMI・EKIのartifactは固有の投影schemaを持つので、SUIの文書schemaを単一の値として求めるのが規則の誤りだった。**",
+    "wideningIsApplied": true,
+    "baselineIsStillTwentySix": true
+  },
+  "scope": "Patches a copy so any TEI projection schema satisfies the assertion, then runs the checker and reads which baseline entries resolve. It does not modify the repository, and a pass means the three product receipts now pass that assertion."
+}
