@@ -1,0 +1,36 @@
+{
+  "schema": "tai.reference.yic-rule-baseline-effect/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-01",
+  "host": "Windows with Python 3.12 running the checker with and without the baseline",
+  "command": "python integrations/tools/yic_dead_rule_impact_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-dead-rule-impact-2026-11-18.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "checker": "tools/check-synthetic-receipts/check.py",
+    "withBaseline": {
+      "exit": 0,
+      "passed": true,
+      "blocking": 0,
+      "knownRuleFailures": 29,
+      "resolvedRuleFailures": 0,
+      "inertRules": []
+    },
+    "withBaselineEmptied": {
+      "exit": 1,
+      "passed": false,
+      "blocking": 29
+    },
+    "baselineSize": 28,
+    "baselineIsStillExact": true,
+    "emptyingTheBaselineBlocks": true,
+    "finding": "49の規則を発火させた結果を、**名前つきの基準**としてcheckerに置いた。基準ありでは**阻止0件・既知28/28件**。基準を空にすると**28件が阻止**に変わる。**基準は飾りではなく、実効している。**発火しない規則は0件で、一覧として毎回報告される。",
+    "noInertRulesRemain": true
+  },
+  "scope": "Runs the checker as written and again with the known-failure baseline emptied, and records how many failures block in each case. It shows the baseline is load-bearing; it does not decide whether each baseline entry belongs there, which is the product owner's question."
+}
