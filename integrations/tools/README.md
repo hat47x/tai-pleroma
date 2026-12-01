@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（224件）。
+生成対象: `integrations/tools` の `*.py`（226件）。
 
-### YIC（分析・点検）（129件）
+### YIC（分析・点検）（131件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -83,6 +83,7 @@ python integrations/tools/run_suite.py \
 | `yic_claim_ceiling_check.py` | Separate claims this runner measures from claims it merely declares. |
 | `yic_codex_adapter_probe.py` | Check what the codex-exec adapter's tests establish, and whether it can ever run here. |
 | `yic_commit_field_check.py` | Check the proposal the document now makes: receipts should cite a commit, not a path. |
+| `yic_consumer_count_probe.py` | Probe: the consumer rule demands exactly six tests, but each product runs its own count. |
 | `yic_count_agreement_check.py` | Check that a checker's expected count is derived, not hard-coded. |
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
@@ -99,6 +100,7 @@ python integrations/tools/run_suite.py \
 | `yic_document_gates.py` | Run the document-level YI checks in one pass. |
 | `yic_eki_private_input.py` | Check that EKI refuses a public disclosure profile when private input is required. |
 | `yic_eki_recipient_check.py` | Check whether EKI verifies that a Lease goes to the intended recipient. |
+| `yic_etag_auth_probe.py` | Probe: apply the ETag and auth rules only to receipts that record their fields. |
 | `yic_exhaustion_claim_check.py` | Check whether doc 53's "nothing further can be done" claim is still true. |
 | `yic_folder_index.py` | Generate a directory index for any top-level folder, from each document's heading. |
 | `yic_folder_index_check.py` | Check every top-level folder whose documents should be indexed. |
