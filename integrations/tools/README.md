@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（229件）。
+生成対象: `integrations/tools` の `*.py`（230件）。
 
-### YIC（分析・点検）（134件）
+### YIC（分析・点検）（135件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -149,6 +149,7 @@ python integrations/tools/run_suite.py \
 | `yic_receipt_name_date_check.py` | Check whether a receipt's file-name date matches the `date` field inside it. |
 | `yic_receipt_review_probe.py` | Ask whether the Producer's receipt review looks at the audience at all. |
 | `yic_recipient_search_probe.py` | Check the independent review's objection: is the "no recipient field" claim supported? |
+| `yic_regeneration_probe.py` | Regenerate the projection artifact and compare its digest with the recorded one. |
 | `yic_registration_parity_check.py` | Check that every receipt the checker registers also has a rule, and vice versa. |
 | `yic_rename_citation_shape.py` | Check every citation of the 141 receipts, split by whether it is a link or plain text. |
 | `yic_rename_cost_check.py` | Measure what a `date`-wins policy would cost before renaming anything. |

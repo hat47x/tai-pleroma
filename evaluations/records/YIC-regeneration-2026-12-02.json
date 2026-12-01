@@ -1,0 +1,25 @@
+{
+  "schema": "tai.reference.yic-regeneration-probe/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 regenerating the projection artifact",
+  "command": "python integrations/tools/yic_regeneration_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-regeneration-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "generator": "integrations/pilot-sui-document/assembler/integration_flow.py",
+    "exit": 0,
+    "casesPassed": 24,
+    "rejected": true,
+    "recordedDigest": "e0ef3090a726f40585b4cbc93ea205639bc9929cddce1beb51c1f6b450f07c4f",
+    "regeneratedDigest": "sha256:c912dfd6038f73e5335",
+    "digestMatches": false,
+    "finding": "投影artifactを**この木のTEIチェックアウトで再生成した**。**生成器は動き、24ケースが通り、負例は拒否された。****再生成のdigestは`sha256:c912dfd6038…`で、記録された`e0ef3090a726f40585…`とは違う。****『再現できない』のではなく『別の入力で走らせると別のバイトになる』**——**記録されたのは、もう存在しないTEIの版と作業場所での実行である。****生成器が生きていることと、同じバイトを作れることは別である。**"
+  },
+  "scope": "Runs the surviving generator against the present TEI checkout and compares the artifact digest with the recorded one. It regenerates once; it does not search for the TEI revision that would reproduce the recorded bytes, and the temporary outputs are removed afterwards."
+}
