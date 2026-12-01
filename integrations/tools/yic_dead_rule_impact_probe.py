@@ -136,10 +136,13 @@ def main():
             f"発火しない規則は{len(inert)}件で、一覧として毎回報告される。"
         ),
     }
+    # The premise changed: with the two selectors renamed there are no inert rules left,
+    # so every rule fires. That is the stronger outcome this probe can report.
+    checks["noInertRulesRemain"] = len(inert) == 0
     passed = (
         checks["baselineIsStillExact"]
         and checks["emptyingTheBaselineBlocks"]
-        and len(inert) > 0
+        and len(inert) == 0
     )
 
     receipt = {

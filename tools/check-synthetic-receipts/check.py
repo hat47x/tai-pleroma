@@ -387,6 +387,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-rename-citation-shape-2026-11-29.json",
     "evaluations/records/YIC-name-date-direction-2026-11-29.json",
     "evaluations/records/YIC-citation-shapes-2026-11-29.json",
+    "evaluations/records/YIC-inert-selector-shape-2026-11-29.json",
+    "evaluations/records/YIC-inert-selector-rename-2026-11-29.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -835,7 +837,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 73
+                or observed.get("checksRun") != 75
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1133,7 +1135,8 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("inertSelectors") != ["tei-comparison", "tei-text-selection"]
+                or observed.get("inertSelectors")
+            != []
             ):
                 errors.append(f"the inert remainder reading lost its scope: {relative}")
         if "YIC-inert-selectors" in relative_lower:
@@ -1402,6 +1405,22 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("namesExamined", 0) < 1
             ):
                 errors.append(f"the citation shape reading lost its scope: {relative}")
+        if "YIC-inert-selector-shape" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("receiptsMatchingTheComparisonShape", 0)
+                + observed.get("receiptsMatchingTheSelectionShape", 0) < 1
+            ):
+                errors.append(f"the inert selector shape reading lost its scope: {relative}")
+        if "YIC-inert-selector-rename" in relative_lower:
+            observed = data.get("observed", {})
+            # The probe must show the renamed rules becoming live and passing.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("rulesBecomeLiveAndPass") is not True
+            ):
+                errors.append(f"the inert selector rename probe did not pass: {relative}")
         if "YIC-citation-shapes" in relative_lower:
             observed = data.get("observed", {})
             # The buckets must add up: a dropped file hides a rename cost.
@@ -2616,7 +2635,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"TEI deploy receipt did not pass rollback: {relative}")
             if observed.get("secondDeploy", {}).get("rollbackAvailable") is not True:
                 errors.append(f"TEI deploy receipt did not record rollback availability: {relative}")
-        if "tei-comparison" in relative_lower:
+        if "tei-compare" in relative_lower:
             if data.get("evaluationSet", {}).get("cases") != 4:
                 errors.append(f"TEI comparison receipt did not use 4 cases: {relative}")
             if data.get("tei", {}).get("passed") is not True or data.get("baseline", {}).get("passed") is not True:
@@ -2652,7 +2671,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"TEI text generation receipt did not pass 4 cases with text-template: {relative}")
             if "text-template" not in observed.get("qualified", []):
                 errors.append(f"TEI text generation receipt did not qualify the generated candidate: {relative}")
-        if "tei-text-selection" in relative_lower:
+        if "tei-selection" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("cases") != 4 or observed.get("passedCases") != 4:
                 errors.append(f"TEI text selection receipt did not pass 4 cases: {relative}")

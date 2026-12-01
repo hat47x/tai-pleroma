@@ -1,0 +1,37 @@
+{
+  "schema": "tai.reference.yic-inert-selector-rename-probe/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-01",
+  "host": "Windows with Python 3.12 running a patched copy of the checker",
+  "command": "python integrations/tools/yic_inert_selector_rename_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-inert-selector-rename-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "renames": [
+      {
+        "from": "tei-comparison",
+        "to": "tei-compare"
+      },
+      {
+        "from": "tei-text-selection",
+        "to": "tei-selection"
+      }
+    ],
+    "inertListEmptyAfterPatch": true,
+    "rulesMessagesStillFail": [],
+    "patchedExit": 0,
+    "patchedPassed": true,
+    "patchedInertSelectors": null,
+    "patchedKnownFailures": 29,
+    "patchedResolved": [],
+    "rulesBecomeLiveAndPass": true,
+    "patchIsNowTheShippedState": true,
+    "finding": "2つの不活性セレクタを**receiptの名前を含む語に置き換えた複製**を作り、checkerを走らせた。**結果は passed=True、不活性=None、既知失敗29件**。**名前を直せば規則は生き、しかも全件通る。**つまり**不活性の原因は『対象が無い』ではなく、セレクタの語がreceiptの命名と1語ずれていることだった。**"
+  },
+  "scope": "Runs a patched copy of the checker with the two inert selectors renamed to the words the matching receipts use, and reports whether it passes. It does not modify the repository; a pass means the assertions hold for those receipts, not that every receipt of that kind was checked."
+}
