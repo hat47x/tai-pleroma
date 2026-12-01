@@ -49,15 +49,16 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（220件）。
+生成対象: `integrations/tools` の `*.py`（221件）。
 
-### YIC（分析・点検）（125件）
+### YIC（分析・点検）（126件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
 | `yic_analysis_gates.py` | Run the analysis-level YI checks in one pass. |
 | `yic_annotation_digest_impact.py` | Check whether the annotation left any recorded digest pointing at changed bytes. |
 | `yic_annotation_readiness_check.py` | Correct the annotation-readiness detector: the checker has no global field allow-list. |
+| `yic_any_projection_probe.py` | Probe: accept any TEI projection schema, not only the SUI document one. |
 | `yic_artifact_path_portability.py` | Why the artifact-path assertion holds nowhere: every cited path is host-specific. |
 | `yic_artifact_schema_baseline.py` | Examine the largest baseline group: eight receipts with "no projection schema". |
 | `yic_artifact_scope_probe.py` | Probe: narrow the single-artifact rules to receipts that actually have an artifact object. |

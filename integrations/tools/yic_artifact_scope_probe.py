@@ -48,11 +48,10 @@ def main():
 
     root = Path(__file__).resolve().parents[2]
     text = (root / "tools/check-synthetic-receipts/check.py").read_text(encoding="utf-8")
-    # The candidate change has since been applied, so the patched shape is what ships.
-    # Match the distinguishing line: the shipped block carries an explanatory comment too.
+    # The change this probe measured is applied; it now stands as a check that it remains.
     alreadyApplied = "citesOneArtifact = isinstance(data.get(\"artifact\"), dict)" in text
-    assert OLD in text or alreadyApplied, "neither the old nor the new block is present"
-    patched = text if alreadyApplied else text.replace(OLD, NEW, 1)
+    assert alreadyApplied, "the single-artifact scope fix is no longer in place"
+    patched = text
 
     scratch = Path(tempfile.mkdtemp(prefix="yic-artifact-scope-"))
     target = scratch / "check_patched.py"
@@ -93,9 +92,12 @@ def main():
     # `blocking` may name an unrelated stale receipt; the probe's question is the baseline.
     unrelatedBlocking = [
         line for line in blocking
-        if "YIC-analysis-gates" not in line and "YIC-artifact-scope" not in line
+        if "YIC-analysis-gates" not in line
+        and "YIC-artifact-scope" not in line
+        and "YIC-any-projection" not in line
     ]
     checks["unrelatedBlocking"] = unrelatedBlocking
+    checks["baselineIsStillTwentySix"] = len(knownAfter) == 26
     passed = alreadyApplied and len(knownAfter) == 26 and not unrelatedBlocking
 
     receipt = {
