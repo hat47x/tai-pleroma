@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（222件）。
+生成対象: `integrations/tools` の `*.py`（224件）。
 
-### YIC（分析・点検）（127件）
+### YIC（分析・点検）（129件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -153,6 +153,7 @@ python integrations/tools/run_suite.py \
 | `yic_rule_liveness_check.py` | Point the liveness reading at the selector that now exists, and at both loops. |
 | `yic_runbook_expectation_check.py` | Check that the runbook's expected-output block matches what the gates report. |
 | `yic_save_plan_fields.py` | Show why the save-plan rules fail: the family is heterogeneous. |
+| `yic_save_plan_scope_probe.py` | Probe: apply each save-plan rule only to receipts that carry the fields it asserts. |
 | `yic_schema_field_evidence.py` | Decide the schema-rule group by looking at what the artifact files actually contain. |
 | `yic_scope_coverage_check.py` | Check that the scope-halves rule covers every YI receipt, not only the yi- prefixed ones. |
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |
@@ -170,6 +171,7 @@ python integrations/tools/run_suite.py \
 | `yic_sui_tenant_boundary.py` | Measure the one product decision that refuses before asking anyone else. |
 | `yic_suite_invocation_check.py` | Record the flags a suite run actually used, and refuse a receipt that loses them. |
 | `yic_suite_step_accounting.py` | Check that the suite's registered steps, its run_step calls and its record agree. |
+| `yic_target_assembler_probe.py` | Probe narrowing the target and assembler rules to receipts recording their fields. |
 | `yic_tei_host_skip_probe.py` | Record which TEI regressions cannot run on this host, and why. |
 | `yic_tei_knowledge_disclosure.py` | Measure whether TEI can answer "may this be disclosed" as a Product decision. |
 | `yic_tei_linux_regression.py` | Run the linux-pinned TEI regressions on an actual linux host via WSL. |
