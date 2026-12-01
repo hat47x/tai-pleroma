@@ -210,6 +210,8 @@ PORTABLE_CHECKS = (
      "every duplicated rule block is narrowed consistently"),
     ("artifactHistory", "yic_artifact_history_check.py",
      "the last two digests exist in neither the checkout nor git history"),
+    ("regenerationProbe", "yic_regeneration_probe.py",
+     "the generator still runs and produces a different artifact digest"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
