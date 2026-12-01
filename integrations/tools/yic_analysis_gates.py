@@ -212,6 +212,8 @@ PORTABLE_CHECKS = (
      "the last two digests exist in neither the checkout nor git history"),
     ("regenerationProbe", "yic_regeneration_probe.py",
      "the generator still runs and produces a different artifact digest"),
+    ("counterexampleRefresh", "yic_counterexample_refresh.py",
+     "the judgement record's counterexample numbers match the current tree"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
