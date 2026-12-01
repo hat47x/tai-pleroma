@@ -190,6 +190,8 @@ PORTABLE_CHECKS = (
      "the largest baseline group splits by receipt shape"),
     ("schemaFieldEvidence", "yic_schema_field_evidence.py",
      "the cited artifact files carry schema values, including product-specific ones"),
+    ("artifactScopeProbe", "yic_artifact_scope_probe.py",
+     "narrowing the single-artifact rules resolves the three aggregate receipts"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
