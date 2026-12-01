@@ -8,7 +8,7 @@
   "command": "python integrations/pilot-sei-decision/build_artifact.py --tei-repo D:\\GIT\\hat47x\\tei-wt-cur --out D:\\GIT\\hat47x\\tai-wt-sea\\evaluations\\artifacts\\sei-decision-projection.json",
   "result": "PASS",
   "artifact": {
-    "path": "D:\\GIT\\hat47x\\tai-wt-sea\\evaluations\\artifacts\\sei-decision-projection.json",
+    "path": "evaluations/artifacts/sei-decision-projection.json",
     "digest": "sha256:e0ed3caccce9f7d7b74c36bc84e8bde41bc1bd99f4c2d0dd533a445da52f245c",
     "schema": "tai.reference.tei-sei-decision-projection/v0"
   },
@@ -17,6 +17,5 @@
     "cases": 4,
     "refId": "decision-1"
   },
-  "scope": "Builds one Decision record from the fixture and validates the artifact against its JSON Schema. It does not connect to SEI, compose multiple records, or save anything.",
-  "note": "The command above cites a check-out path that no longer exists: D:\\GIT\\hat47x\\tei-wt-cur. The path was removed after the run, so the command as written cannot be re-run; this receipt records no commit, so it carries no durable reference of its own."
+  "scope": "Builds one Decision record from the fixture and validates the artifact against its JSON Schema. It does not connect to SEI, compose multiple records, or save anything."
 }

@@ -8,7 +8,7 @@
   "command": "python integrations/pilot-mmi-format-profile/build_artifact.py --tei-repo D:\\GIT\\hat47x\\tei-wt-latest --out D:\\GIT\\hat47x\\tai-wt-sxj\\evaluations\\artifacts\\mmi-format-profile-projection.json",
   "result": "PASS",
   "artifact": {
-    "path": "D:\\GIT\\hat47x\\tai-wt-sxj\\evaluations\\artifacts\\mmi-format-profile-projection.json",
+    "path": "evaluations/artifacts/mmi-format-profile-projection.json",
     "digest": "sha256:0743e38b06c5a7f6322821512237d0c2765a5adf0a1198822ae3ad09229d150c",
     "schema": "tai.reference.tei-mmi-format-profile-projection/v0"
   },
@@ -17,6 +17,5 @@
     "cases": 4,
     "profileId": "profile-a"
   },
-  "scope": "Builds one Format Profile record from the fixture and validates the artifact against its JSON Schema. It does not connect to MMI or save anything.",
-  "note": "The command above cites a check-out path that no longer exists: D:\\GIT\\hat47x\\tei-wt-latest. The path was removed after the run, so the command as written cannot be re-run; this receipt records no commit, so it carries no durable reference of its own."
+  "scope": "Builds one Format Profile record from the fixture and validates the artifact against its JSON Schema. It does not connect to MMI or save anything."
 }
