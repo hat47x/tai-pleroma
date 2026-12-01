@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-11-28",
+  "date": "2026-12-02",
   "host": "Windows with Python 3.12 re-running the span check over all YI documents",
   "command": "python integrations/tools/yic_numbering_after_repair.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-numbering-after-repair-2026-11-28.json",
   "result": "PASS",

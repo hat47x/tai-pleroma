@@ -117,10 +117,6 @@ KNOWN_RULE_FAILURE_BASELINE = (
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-2026-11-02.json'),
     ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-validation-2026-11-02.json'),
     ('TEI ETag receipt did not record 409/200', 'evaluations/records/SUI-TEI-etag-stability-2026-11-06.json'),
-    ('TEI artifact receipt points at a missing file', 'evaluations/records/SUI-TEI-artifact-schema-2026-11-03.json'),
-    ('TEI artifact receipt points at a missing file', 'evaluations/records/SEI-TEI-artifact-2026-11-03.json'),
-    ('TEI artifact receipt points at a missing file', 'evaluations/records/MMI-TEI-artifact-2026-11-03.json'),
-    ('TEI artifact receipt points at a missing file', 'evaluations/records/EKI-TEI-artifact-2026-11-03.json'),
 )
 
 KNOWN_RULE_FAILURE_BASELINE = KNOWN_RULE_FAILURE_BASELINE + (
