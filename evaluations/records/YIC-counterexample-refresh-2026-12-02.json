@@ -1,0 +1,26 @@
+{
+  "schema": "tai.reference.yic-counterexample-refresh/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 re-measuring doc 53's counterexamples",
+  "command": "python integrations/tools/yic_counterexample_refresh.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-counterexample-refresh-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "receiptFileCount": 459,
+    "unreadableReceipts": 0,
+    "declaringPublicationHeld": 439,
+    "observingARefusal": 21,
+    "documentStillClaims286": true,
+    "documentStillClaimsThreeRefusals": true,
+    "declaringCountIsStale": true,
+    "finding": "文書§5の反例は**2026-11-11の測定**を引用している。現在のreceiptは459件。**`publicationAllowed: false`を宣言するもの439件**、**拒否を観測しているもの21件**。文書は今も「286件」「拒否の観測は3件」と書いている: 286=True・3件=True。**判定記録の反例が古い数を持つと、反例そのものが根拠を失う。**"
+  },
+  "scope": "Re-counts receipts declaring publication held and receipts observing a refusal, and checks whether the document still quotes the older numbers. It measures refusal by key name only, so a receipt may observe a refusal under wording this does not match."
+}

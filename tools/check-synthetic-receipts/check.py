@@ -376,6 +376,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-rule-twins-2026-12-02.json",
     "evaluations/records/YIC-artifact-history-2026-12-02.json",
     "evaluations/records/YIC-regeneration-2026-12-02.json",
+    "evaluations/records/YIC-counterexample-refresh-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -843,7 +844,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 88
+                or observed.get("checksRun") != 89
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1450,6 +1451,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("partiallyGuardedDuplicates")
             ):
                 errors.append(f"a duplicated rule is only partly narrowed: {relative}")
+        if "YIC-counterexample-refresh" in relative_lower:
+            observed = data.get("observed", {})
+            # The document must no longer quote the dated figures as current.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("declaringPublicationHeld", 0) < 1
+            ):
+                errors.append(f"the counterexample refresh lost its scope: {relative}")
         if "YIC-regeneration" in relative_lower:
             observed = data.get("observed", {})
             # The generator must still run; a differing digest is the finding, not a failure.
