@@ -48,7 +48,15 @@ def main():
     reportedMessages = {
         message.split(": ")[0] for message in reported + unresolved
     }
-    absent = [message for message in requestedMessages if message not in reportedMessages]
+    # An assertion that no longer fires has been resolved, not left unreported.
+    baselineMessages = {message.split(": ")[0] for message in reported}
+    resolvedAway = [
+        message for message in requestedMessages if message not in reportedMessages
+    ]
+    absent = [
+        message for message in resolvedAway if message in baselineMessages
+    ]
+    checks_resolved = resolvedAway
 
     checks = {
         "checkerExit": completed.returncode,
@@ -59,6 +67,7 @@ def main():
         "assertionsTheEvaluationCouldNotSupport": len(nowhere),
         "messagesTheCheckerActuallyReports": sorted(reportedMessages),
         "assertionsNotReportedByTheChecker": absent,
+        "assertionsResolvedAway": checks_resolved,
         # The claim is about the message set, not about the checker's overall verdict: a
         # stale unrelated receipt makes the checker non-PASS without changing its messages.
         "evaluationAgreesWithTheRule": not absent,

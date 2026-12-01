@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-11-28",
+  "date": "2026-12-02",
   "host": "Windows with Python 3.12 evaluating each checker guard against sibling receipts",
   "command": "python integrations/tools/yic_assertion_sibling_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-assertion-siblings-2026-11-28.json",
   "result": "PASS",
@@ -45,18 +45,19 @@
           "evaluated",
           "evaluated"
         ],
-        "siblingCount": 8,
+        "siblingCount": 32,
         "satisfiedBy": [
-          "SUI-TEI-artifact-2026-11-02.json"
+          "SUI-TEI-artifact-2026-11-02.json",
+          "SUI-TEI-artifact-schema-2026-11-03.json"
         ]
       },
       {
         "message": "TEI artifact receipt points at a missing file",
         "holdsSomewhere": false,
         "states": [
-          "evaluated"
+          "allSiblingsAreThemselvesFailing"
         ],
-        "siblingCount": 4,
+        "siblingCount": 0,
         "satisfiedBy": []
       },
       {
@@ -66,7 +67,7 @@
           "evaluated",
           "evaluated"
         ],
-        "siblingCount": 2,
+        "siblingCount": 4,
         "satisfiedBy": [
           "SUI-TEI-assembler-2026-11-02.json"
         ]
@@ -78,7 +79,7 @@
           "evaluated",
           "evaluated"
         ],
-        "siblingCount": 2,
+        "siblingCount": 4,
         "satisfiedBy": [
           "SUI-TEI-assembler-2026-11-02.json"
         ]
@@ -125,7 +126,7 @@
           "evaluated",
           "evaluated"
         ],
-        "siblingCount": 2,
+        "siblingCount": 4,
         "satisfiedBy": [
           "SUI-TEI-save-plan-2026-11-03.json"
         ]
@@ -134,11 +135,11 @@
         "message": "TEI save plan receipt did not record four non-writing tests",
         "holdsSomewhere": false,
         "states": [
-          "allSiblingsAreThemselvesFailing",
-          "allSiblingsAreThemselvesFailing",
-          "allSiblingsAreThemselvesFailing"
+          "evaluated",
+          "evaluated",
+          "evaluated"
         ],
-        "siblingCount": 0,
+        "siblingCount": 6,
         "satisfiedBy": []
       },
       {
@@ -148,7 +149,7 @@
           "evaluated",
           "evaluated"
         ],
-        "siblingCount": 4,
+        "siblingCount": 6,
         "satisfiedBy": [
           "SUI-TEI-target-2026-11-01.json",
           "SUI-TEI-target-document-id-2026-11-02.json"
@@ -161,15 +162,15 @@
           "evaluated",
           "evaluated"
         ],
-        "siblingCount": 4,
+        "siblingCount": 6,
         "satisfiedBy": [
           "SUI-TEI-target-2026-11-01.json",
           "SUI-TEI-target-document-id-2026-11-02.json"
         ]
       }
     ],
-    "siblingsEvaluated": 32,
-    "siblingsSatisfying": 28,
+    "siblingsEvaluated": 68,
+    "siblingsSatisfying": 31,
     "rows": [
       {
         "message": "TEI ETag receipt did not record 409/200",
@@ -191,11 +192,26 @@
         "selector": "tei-artifact",
         "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
+            "receipt": "MMI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SEI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
             "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-artifact-schema-2026-11-03.json",
             "guardTrips": false,
             "satisfiesAssertion": true
           }
@@ -206,11 +222,26 @@
         "selector": "tei-artifact",
         "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
+            "receipt": "EKI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SEI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
             "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-artifact-schema-2026-11-03.json",
             "guardTrips": false,
             "satisfiesAssertion": true
           }
@@ -221,11 +252,26 @@
         "selector": "tei-artifact",
         "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
+            "receipt": "EKI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "MMI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
             "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-artifact-schema-2026-11-03.json",
             "guardTrips": false,
             "satisfiesAssertion": true
           }
@@ -235,81 +281,6 @@
         "message": "TEI artifact receipt has no projection schema",
         "selector": "tei-artifact",
         "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
-        "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
-        "unevaluable": [],
-        "siblings": [
-          {
-            "receipt": "SUI-TEI-artifact-2026-11-02.json",
-            "guardTrips": false,
-            "satisfiesAssertion": true
-          }
-        ]
-      },
-      {
-        "message": "TEI artifact receipt has no projection schema",
-        "selector": "tei-artifact",
-        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
-        "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
-        "unevaluable": [],
-        "siblings": [
-          {
-            "receipt": "SUI-TEI-artifact-2026-11-02.json",
-            "guardTrips": false,
-            "satisfiesAssertion": true
-          }
-        ]
-      },
-      {
-        "message": "TEI artifact receipt has no projection schema",
-        "selector": "tei-artifact",
-        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
-        "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
-        "unevaluable": [],
-        "siblings": [
-          {
-            "receipt": "SUI-TEI-artifact-2026-11-02.json",
-            "guardTrips": false,
-            "satisfiesAssertion": true
-          }
-        ]
-      },
-      {
-        "message": "TEI artifact receipt has no projection schema",
-        "selector": "tei-artifact",
-        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
-        "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
-        "unevaluable": [],
-        "siblings": [
-          {
-            "receipt": "SUI-TEI-artifact-2026-11-02.json",
-            "guardTrips": false,
-            "satisfiesAssertion": true
-          }
-        ]
-      },
-      {
-        "message": "TEI artifact receipt has no projection schema",
-        "selector": "tei-artifact",
-        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
-        "state": "evaluated",
-        "excludedAsFailingThisAssertion": 3,
-        "unevaluable": [],
-        "siblings": [
-          {
-            "receipt": "SUI-TEI-artifact-2026-11-02.json",
-            "guardTrips": false,
-            "satisfiesAssertion": true
-          }
-        ]
-      },
-      {
-        "message": "TEI artifact receipt points at a missing file",
-        "selector": "tei-artifact",
-        "condition": "if not artifact_path.is_file():",
         "state": "evaluated",
         "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
@@ -330,7 +301,156 @@
             "satisfiesAssertion": false
           },
           {
-            "receipt": "SUI-TEI-artifact-schema-2026-11-03.json",
+            "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          }
+        ]
+      },
+      {
+        "message": "TEI artifact receipt has no projection schema",
+        "selector": "tei-artifact",
+        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
+        "unevaluable": [],
+        "siblings": [
+          {
+            "receipt": "EKI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "MMI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SEI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          }
+        ]
+      },
+      {
+        "message": "TEI artifact receipt has no projection schema",
+        "selector": "tei-artifact",
+        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
+        "unevaluable": [],
+        "siblings": [
+          {
+            "receipt": "EKI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "MMI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SEI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          }
+        ]
+      },
+      {
+        "message": "TEI artifact receipt has no projection schema",
+        "selector": "tei-artifact",
+        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
+        "unevaluable": [],
+        "siblings": [
+          {
+            "receipt": "EKI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "MMI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SEI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          }
+        ]
+      },
+      {
+        "message": "TEI artifact receipt has no projection schema",
+        "selector": "tei-artifact",
+        "condition": "if artifact.get(\"schema\") != \"tai.reference.tei-documentv1-projection/v0\":",
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
+        "unevaluable": [],
+        "siblings": [
+          {
+            "receipt": "EKI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "MMI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SEI-TEI-artifact-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SUI-TEI-artifact-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          }
+        ]
+      },
+      {
+        "message": "TEI artifact receipt points at a missing file",
+        "selector": "tei-artifact",
+        "condition": "if not artifact_path.is_file():",
+        "state": "allSiblingsAreThemselvesFailing",
+        "excludedAsFailingThisAssertion": 4,
+        "unevaluable": [],
+        "siblings": []
+      },
+      {
+        "message": "TEI assembler receipt did not bind the card record",
+        "selector": "tei-assembler",
+        "condition": "if observed.get(\"cardCases\") != 4 or observed.get(\"cardQualified\") != \"text-record-template\":",
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
+        "unevaluable": [],
+        "siblings": [
+          {
+            "receipt": "SUI-TEI-assembler-2026-11-02.json",
+            "guardTrips": false,
+            "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-assembler-tests-2026-11-06.json",
             "guardTrips": true,
             "satisfiesAssertion": false
           }
@@ -341,28 +461,18 @@
         "selector": "tei-assembler",
         "condition": "if observed.get(\"cardCases\") != 4 or observed.get(\"cardQualified\") != \"text-record-template\":",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
             "receipt": "SUI-TEI-assembler-2026-11-02.json",
             "guardTrips": false,
             "satisfiesAssertion": true
-          }
-        ]
-      },
-      {
-        "message": "TEI assembler receipt did not bind the card record",
-        "selector": "tei-assembler",
-        "condition": "if observed.get(\"cardCases\") != 4 or observed.get(\"cardQualified\") != \"text-record-template\":",
-        "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
-        "unevaluable": [],
-        "siblings": [
+          },
           {
-            "receipt": "SUI-TEI-assembler-2026-11-02.json",
-            "guardTrips": false,
-            "satisfiesAssertion": true
+            "receipt": "SUI-TEI-assembler-kinds-2026-11-06.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -371,13 +481,18 @@
         "selector": "tei-assembler",
         "condition": "if observed.get(\"assemblerPassed\") != 6 or observed.get(\"assemblerTests\") != 6:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
             "receipt": "SUI-TEI-assembler-2026-11-02.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-assembler-tests-2026-11-06.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -386,13 +501,18 @@
         "selector": "tei-assembler",
         "condition": "if observed.get(\"assemblerPassed\") != 6 or observed.get(\"assemblerTests\") != 6:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
             "receipt": "SUI-TEI-assembler-2026-11-02.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-assembler-kinds-2026-11-06.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -476,13 +596,18 @@
         "selector": "sui-tei-save-plan",
         "condition": "if observed.get(\"planAction\") != \"update\" or observed.get(\"roundTrip\") is not True:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
             "receipt": "SUI-TEI-save-plan-2026-11-03.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-save-plan-merge-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -491,13 +616,18 @@
         "selector": "sui-tei-save-plan",
         "condition": "if observed.get(\"planAction\") != \"update\" or observed.get(\"roundTrip\") is not True:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
             "receipt": "SUI-TEI-save-plan-2026-11-03.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "SUI-TEI-save-plan-cli-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -505,35 +635,68 @@
         "message": "TEI save plan receipt did not record four non-writing tests",
         "selector": "sui-tei-save-plan",
         "condition": "if observed.get(\"passed\") != 5 or observed.get(\"writes\") is not False:",
-        "state": "allSiblingsAreThemselvesFailing",
-        "excludedAsFailingThisAssertion": 2,
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
-        "siblings": []
+        "siblings": [
+          {
+            "receipt": "SUI-TEI-save-plan-cli-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SUI-TEI-save-plan-merge-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          }
+        ]
       },
       {
         "message": "TEI save plan receipt did not record four non-writing tests",
         "selector": "sui-tei-save-plan",
         "condition": "if observed.get(\"passed\") != 5 or observed.get(\"writes\") is not False:",
-        "state": "allSiblingsAreThemselvesFailing",
-        "excludedAsFailingThisAssertion": 2,
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
-        "siblings": []
+        "siblings": [
+          {
+            "receipt": "SUI-TEI-save-plan-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SUI-TEI-save-plan-merge-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          }
+        ]
       },
       {
         "message": "TEI save plan receipt did not record four non-writing tests",
         "selector": "sui-tei-save-plan",
         "condition": "if observed.get(\"passed\") != 5 or observed.get(\"writes\") is not False:",
-        "state": "allSiblingsAreThemselvesFailing",
-        "excludedAsFailingThisAssertion": 2,
+        "state": "evaluated",
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
-        "siblings": []
+        "siblings": [
+          {
+            "receipt": "SUI-TEI-save-plan-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          },
+          {
+            "receipt": "SUI-TEI-save-plan-cli-2026-11-03.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
+          }
+        ]
       },
       {
         "message": "TEI target receipt did not pass 4 cases",
         "selector": "tei-target",
         "condition": "if observed.get(\"passedCases\") != 4:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
@@ -545,6 +708,11 @@
             "receipt": "SUI-TEI-target-document-id-2026-11-02.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "TEI-target-profile-compare-text-2026-11-06.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -553,7 +721,7 @@
         "selector": "tei-target",
         "condition": "if observed.get(\"passedCases\") != 4:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
@@ -565,6 +733,11 @@
             "receipt": "SUI-TEI-target-document-id-2026-11-02.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "TEI-target-profile-compare-2026-11-06.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -573,7 +746,7 @@
         "selector": "tei-target",
         "condition": "if observed.get(\"processModel\") != \"oneshot\" or observed.get(\"profilePassed\") is not True:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
@@ -585,6 +758,11 @@
             "receipt": "SUI-TEI-target-document-id-2026-11-02.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "TEI-target-profile-compare-text-2026-11-06.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       },
@@ -593,7 +771,7 @@
         "selector": "tei-target",
         "condition": "if observed.get(\"processModel\") != \"oneshot\" or observed.get(\"profilePassed\") is not True:",
         "state": "evaluated",
-        "excludedAsFailingThisAssertion": 1,
+        "excludedAsFailingThisAssertion": 0,
         "unevaluable": [],
         "siblings": [
           {
@@ -605,6 +783,11 @@
             "receipt": "SUI-TEI-target-document-id-2026-11-02.json",
             "guardTrips": false,
             "satisfiesAssertion": true
+          },
+          {
+            "receipt": "TEI-target-profile-compare-2026-11-06.json",
+            "guardTrips": true,
+            "satisfiesAssertion": false
           }
         ]
       }
