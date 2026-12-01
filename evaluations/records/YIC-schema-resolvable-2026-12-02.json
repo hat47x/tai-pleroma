@@ -1,0 +1,27 @@
+{
+  "schema": "tai.reference.yic-schema-bytes-present-probe/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 running a patched copy of the checker",
+  "command": "python integrations/tools/yic_schema_resolvable_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-schema-resolvable-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "patchedExit": 1,
+    "patchedPassed": false,
+    "knownBefore": 7,
+    "knownAfter": 7,
+    "resolvedAfter": 0,
+    "resolvedNames": [],
+    "unrelatedBlocking": [],
+    "finding": "schema規則を**『記録したdigestのバイトがこのcheckoutに在るreceiptだけに課す』**よう変えた複製でcheckerを走らせた。**既知失敗7件（7→）・解決済み0件**。**同じ名前のファイルが在ることは、そのreceiptが測った対象が在ることではない。**",
+    "guardIsApplied": true,
+    "noSchemaFailureRemains": true
+  },
+  "scope": "Patches a copy so the projection-schema assertion applies only when the receipt's recorded digest matches a file present here, then reads the baseline effect. It does not modify the repository; identity is by digest, not by file name."
+}

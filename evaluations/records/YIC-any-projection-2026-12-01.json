@@ -15,13 +15,13 @@
     "patchedExit": 1,
     "patchedPassed": false,
     "knownBefore": 26,
-    "knownAfter": 13,
+    "knownAfter": 7,
     "resolvedAfter": 0,
     "resolvedNames": [],
     "unrelatedBlocking": [],
-    "finding": "schema規則を**『TEIの投影schemaならどれでも通す』**に広げた複製でcheckerを走らせた。**既知失敗13件（26→）・解決済み0件**。解決したのは[]。**SEI・MMI・EKIのartifactは固有の投影schemaを持つので、SUIの文書schemaを単一の値として求めるのが規則の誤りだった。**",
+    "finding": "schema規則を**『TEIの投影schemaならどれでも通す』**に広げた複製でcheckerを走らせた。**既知失敗7件（26→）・解決済み0件**。解決したのは[]。**SEI・MMI・EKIのartifactは固有の投影schemaを持つので、SUIの文書schemaを単一の値として求めるのが規則の誤りだった。**",
     "wideningIsApplied": true,
-    "baselineSizeAfter": 13
+    "baselineSizeAfter": 7
   },
   "scope": "Patches a copy so any TEI projection schema satisfies the assertion, then runs the checker and reads which baseline entries resolve. It does not modify the repository, and a pass means the three product receipts now pass that assertion."
 }

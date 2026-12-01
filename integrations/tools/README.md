@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（226件）。
+生成対象: `integrations/tools` の `*.py`（227件）。
 
-### YIC（分析・点検）（131件）
+### YIC（分析・点検）（132件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -157,6 +157,7 @@ python integrations/tools/run_suite.py \
 | `yic_save_plan_fields.py` | Show why the save-plan rules fail: the family is heterogeneous. |
 | `yic_save_plan_scope_probe.py` | Probe: apply each save-plan rule only to receipts that carry the fields it asserts. |
 | `yic_schema_field_evidence.py` | Decide the schema-rule group by looking at what the artifact files actually contain. |
+| `yic_schema_resolvable_probe.py` | Identity is the digest, not the file name: resolve only when the bytes match. |
 | `yic_scope_coverage_check.py` | Check that the scope-halves rule covers every YI receipt, not only the yi- prefixed ones. |
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |
 | `yic_section_properties_check.py` | Check that each appended subsection keeps the two properties the session relies on. |

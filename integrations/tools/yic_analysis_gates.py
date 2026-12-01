@@ -204,6 +204,8 @@ PORTABLE_CHECKS = (
      "each product's consumer runs its own test count and writes nothing"),
     ("etagAuthScope", "yic_etag_auth_probe.py",
      "the ETag and auth rules apply only to receipts that record their fields"),
+    ("schemaResolvable", "yic_schema_resolvable_probe.py",
+     "the schema rule applies only to receipts whose recorded bytes are present"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
