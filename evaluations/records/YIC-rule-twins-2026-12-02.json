@@ -1,0 +1,23 @@
+{
+  "schema": "tai.reference.yic-rule-twins/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 scanning the checker for duplicated rule blocks",
+  "command": "python integrations/tools/yic_rule_twins_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-rule-twins-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "checker": "tools/check-synthetic-receipts/check.py",
+    "selectors": 320,
+    "duplicatedSelectors": 11,
+    "partiallyGuardedDuplicates": [],
+    "partiallyGuardedDetail": {},
+    "finding": "checkerの規則セレクタ320種のうち、**複数箇所に書かれているもの11種**。**片方だけが狭められているもの0種**。**規則はreceiptの集合ごとに複製されている。****片方を狭めると、もう片方が同じreceiptに当たる。**"
+  },
+  "scope": "Scans the checker's source for selector guards appearing in more than one block and records whether each copy carries a narrowing guard. It reads text structure only; it does not prove which loop reaches which receipt."
+}
