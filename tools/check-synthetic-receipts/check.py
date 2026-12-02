@@ -386,6 +386,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-citation-refresh-2026-12-02.json",
     "evaluations/records/YIC-no-new-evidence-2026-12-02.json",
     "evaluations/records/YIC-g1-recheck-2026-12-02.json",
+    "evaluations/records/YIC-procedure-executable-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -853,7 +854,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 98
+                or observed.get("checksRun") != 99
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1474,6 +1475,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("mismatchedReceipts", 0) < 1
             ):
                 errors.append(f"the rename dependency reading lost its scope: {relative}")
+        if "YIC-procedure-executable" in relative_lower:
+            observed = data.get("observed", {})
+            # The post-G1 procedure must stay runnable; a rotted one looks ready.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("executable") is not True
+            ):
+                errors.append(f"the post-G1 procedure no longer resolves: {relative}")
         if "YIC-g1-recheck" in relative_lower:
             observed = data.get("observed", {})
             # G1 blocks everything after it; its material must still be intact and undecided.
