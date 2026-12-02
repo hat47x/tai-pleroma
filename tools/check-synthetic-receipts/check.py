@@ -392,6 +392,10 @@ REAL_RECORDS = (
     "evaluations/records/YIC-section-index-2026-12-02.json",
     "evaluations/records/YIC-core-only-ci-2026-12-02.json",
     "evaluations/records/YIC-core-only-accuracy-2026-12-02.json",
+    "evaluations/records/YIC-core-six-inputs-2026-12-02.json",
+    "evaluations/records/YIC-dependency-disagreement-2026-12-02.json",
+    "evaluations/records/YIC-dependency-sources-2026-12-02.json",
+    "evaluations/records/YIC-wsl-host-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -859,7 +863,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 104
+                or observed.get("checksRun") != 108
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1487,6 +1491,22 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-wsl-host" in relative_lower:
+            observed = data.get("observed", {})
+            # The host condition must be recorded, not mistaken for a check defect.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("homeInsideWsl") is None
+            ):
+                errors.append(f"the WSL host reading lost its scope: {relative}")
+        if "YIC-dependency-sources" in relative_lower:
+            observed = data.get("observed", {})
+            # The two dependency sources must not disagree silently; the count is recorded.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("disagreementCount") is None
+            ):
+                errors.append(f"the dependency comparison lost its count: {relative}")
         if "YIC-core-only-accuracy" in relative_lower:
             observed = data.get("observed", {})
             # The help text must not claim the set is sibling-free.

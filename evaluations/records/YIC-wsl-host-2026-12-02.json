@@ -1,0 +1,26 @@
+{
+  "schema": "tai.reference.yic-wsl-host-condition/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows host probing WSL Ubuntu-24.04",
+  "command": "python integrations/tools/yic_wsl_host_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-wsl-host-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "distro": "Ubuntu-24.04",
+    "homeInsideWsl": "HOME=/home/hat47x",
+    "homeIsAWindowsPath": false,
+    "venvProbe": "/home/hat47x/suivenv",
+    "venvMissing": false,
+    "backendDirectoryPresent": true,
+    "systemdUserSessionFailing": false,
+    "hostCannotDriveTheShareAction": false,
+    "finding": "`shareGuard`が単独でも900秒で止まるので、WSLの中を調べた。**WSL内の`HOME`は`/home/hat47x`**で、**Windowsのパスがそのまま入っている**（`\\`が落ちて`C:Usersyhata`）。**`$HOME/suivenv`は存在しない: False**。**WSLはsystemdのユーザーセッション起動に失敗している: False**。**点検の欠陥ではなく、このホストでWSL経由のSUI操作を駆動できない状態である。****実行できなかった検証は、その制約とともに記録する。**"
+  },
+  "scope": "Probes WSL's HOME, the suivenv venv and the SUI backend directory from outside. It shows the share action cannot be driven here; it does not establish why WSL's session fails, and it does not run the share guard itself."
+}

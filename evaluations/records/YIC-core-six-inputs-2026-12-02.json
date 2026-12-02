@@ -1,0 +1,99 @@
+{
+  "schema": "tai.reference.yic-core-six-inputs/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 reading the six checks' inputs",
+  "command": "python integrations/tools/yic_core_six_inputs.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-core-six-inputs-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "checks": [
+      {
+        "check": "acceptanceAuthority",
+        "script": "yi_acceptance_authority_check.py",
+        "exists": true,
+        "siblingsMentioned": [
+          "sui-sensemaking",
+          "tei-platform",
+          "sho-composer"
+        ],
+        "takesAPathArgument": false,
+        "localReceiptsItReads": [
+          "YI-acceptance-authority-2026-11-11.json"
+        ]
+      },
+      {
+        "check": "citation",
+        "script": "yi_citation_check.py",
+        "exists": true,
+        "siblingsMentioned": [
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "takesAPathArgument": false,
+        "localReceiptsItReads": [
+          "YI-citation-check-2026-11-11.json"
+        ]
+      },
+      {
+        "check": "docIntegrity",
+        "script": "yi_doc_integrity_check.py",
+        "exists": true,
+        "siblingsMentioned": [],
+        "takesAPathArgument": false,
+        "localReceiptsItReads": [
+          "YI-doc-integrity-2026-11-11.json"
+        ]
+      },
+      {
+        "check": "g2Landing",
+        "script": "yi_g2_landing_check.py",
+        "exists": true,
+        "siblingsMentioned": [
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "takesAPathArgument": false,
+        "localReceiptsItReads": [
+          "YI-g2-landing-2026-11-11.json"
+        ]
+      },
+      {
+        "check": "landingPaths",
+        "script": "yi_landing_paths_check.py",
+        "exists": true,
+        "siblingsMentioned": [
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "takesAPathArgument": false,
+        "localReceiptsItReads": [
+          "YI-landing-paths-2026-11-11.json"
+        ]
+      },
+      {
+        "check": "shoActual",
+        "script": "yi_sho_actual_check.py",
+        "exists": true,
+        "siblingsMentioned": [
+          "sho-composer"
+        ],
+        "takesAPathArgument": false,
+        "localReceiptsItReads": [
+          "YI-sho-actual-2026-11-11.json"
+        ]
+      }
+    ],
+    "checksThatMentionASibling": 5,
+    "ofThoseThatAcceptAPathArgument": 0,
+    "ofThoseThatAlsoReadALocalReceipt": 5,
+    "finding": "coreの6項目のうち、**sourceが兄弟repoを名指しするもの5件**、**パス引数で差し替えできるもの0件**、**ローカルreceiptも併せて読むもの5件**。**「兄弟repoが要る」は一様ではない。****パス引数があるものは、CIでも別の場所を指定できる。****どの項目をcoreに残すかは設計判断であり、ここでは材料を測る。**"
+  },
+  "scope": "Reads each of the six checks' source for sibling names, path arguments and local receipt inputs. It reads text; it does not run them, so a check may reach a sibling through a helper this does not see."
+}

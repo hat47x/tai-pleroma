@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（247件）。
+生成対象: `integrations/tools` の `*.py`（251件）。
 
-### YIC（分析・点検）（152件）
+### YIC（分析・点検）（156件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -88,6 +88,7 @@ python integrations/tools/run_suite.py \
 | `yic_consumer_count_probe.py` | Probe: the consumer rule demands exactly six tests, but each product runs its own count. |
 | `yic_core_only_accuracy.py` | `--core-only` is documented as "needs nothing outside this checkout", but six of its 16 checks |
 | `yic_core_only_ci_probe.py` | Can the analysis aggregate's core subset run with no sibling checkouts? |
+| `yic_core_six_inputs.py` | What does each of the six sibling-dependent core checks actually need? |
 | `yic_count_agreement_check.py` | Check that a checker's expected count is derived, not hard-coded. |
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
@@ -98,6 +99,8 @@ python integrations/tools/run_suite.py \
 | `yic_dead_rule_fields_check.py` | Check whether the 22 rules that never fire are stale, or reject receipts correctly. |
 | `yic_dead_rule_impact_probe.py` | Replace the dead-rule experiment with the question that remains after the fix. |
 | `yic_deck_counts_check.py` | Check the deck slide counts that the indexes state against the actual files. |
+| `yic_dependency_disagreement.py` | The dependency declaration and the aggregate's hardcoded map disagree about docIntegrity. |
+| `yic_dependency_sources.py` | Do the declaration and the aggregate's hardcoded map disagree for other checks too? |
 | `yic_digest_search_check.py` | Search for the recorded digest itself, under any name, across the repository's artifacts. |
 | `yic_digest_search_wide.py` | The 29 missing digests were searched in artifacts/ only. |
 | `yic_doc55_renumber.py` | Renumber doc 55's §6.8 so the letter suffixes become numbers. |
@@ -207,6 +210,7 @@ python integrations/tools/run_suite.py \
 | `yic_universal_claim_check.py` | Check that a "every X is true" receipt also says how many X it examined. |
 | `yic_unreachable_disclosure_check.py` | Do the two remaining receipts disclose, in their scope, that their evidence is gone? |
 | `yic_verdict_computation_check.py` | Check that every YI receipt writer computes its verdict rather than asserting one. |
+| `yic_wsl_host_check.py` | Record why six checks cannot run here: WSL's user session is broken on this host. |
 
 ### YI（初期の点検）（31件）
 
