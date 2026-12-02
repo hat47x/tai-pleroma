@@ -246,6 +246,10 @@ PORTABLE_CHECKS = (
      "all five gates still cite receipts that exist and pass"),
     ("sectionIndex", "yic_section_index.py",
      "every heading in the judgement record has an index entry"),
+    ("coreOnlyCiProbe", "yic_core_only_ci_probe.py",
+     "the core subset runs with siblings absent, but six of its checks do not"),
+    ("coreOnlyAccuracy", "yic_core_only_accuracy.py",
+     "the --core-only help text no longer claims the set is sibling-free"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
@@ -286,8 +290,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", required=True)
     parser.add_argument("--out", required=True)
-    parser.add_argument("--core-only", action="store_true",
-                        help="run only the checks that need nothing outside this checkout")
+    parser.add_argument(
+        "--core-only", action="store_true",
+        help=(
+            "run the analysis-core group only. This group is smaller than the full set but is "
+            "not sibling-free: 6 of its 16 checks read a sibling checkout and are recorded as "
+            "notRun when that checkout is absent (see YIC-core-only-ci-2026-12-02)."
+        ),
+    )
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[2]
