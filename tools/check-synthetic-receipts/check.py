@@ -379,6 +379,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-counterexample-refresh-2026-12-02.json",
     "evaluations/records/YIC-dated-counts-2026-12-02.json",
     "evaluations/records/YIC-scope-claim-refresh-2026-12-02.json",
+    "evaluations/records/YIC-sibling-declaration-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -846,7 +847,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 91
+                or observed.get("checksRun") != 92
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1460,6 +1461,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("receiptFilesNow", 0) < 1
             ):
                 errors.append(f"the dated-counts survey lost its scope: {relative}")
+        if "YIC-sibling-declaration" in relative_lower:
+            observed = data.get("observed", {})
+            # An undeclared sibling dependency inflates the failure count on hosts without it.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("referencingButUndeclared")
+            ):
+                errors.append(f"a sibling dependency is undeclared: {relative}")
         if "YIC-scope-claim-refresh" in relative_lower:
             observed = data.get("observed", {})
             # The claim must still hold even though its denominator has aged.
