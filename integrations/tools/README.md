@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（239件）。
+生成対象: `integrations/tools` の `*.py`（240件）。
 
-### YIC（分析・点検）（144件）
+### YIC（分析・点検）（145件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -128,6 +128,7 @@ python integrations/tools/run_suite.py \
 | `yic_name_date_direction.py` | Check that no receipt's `date` predates its file-name date. |
 | `yic_name_date_verdict.py` | Settle which side of the name/date mismatch is right, using git history. |
 | `yic_name_first_commit_check.py` | Is the name's date the date the file was first committed? |
+| `yic_no_new_evidence_check.py` | Measure whether the claim "no new evidence can be added" was true. |
 | `yic_note_aptness_check.py` | The 29 unreproducible receipts are almost all already annotated — check the note is apt. |
 | `yic_note_correction.py` | Correct the note I wrote: 65 of the 82 receipts record no commit. |
 | `yic_note_correction_effect_check.py` | Check the correction took effect: how many notes still claim a commit that does not exist. |

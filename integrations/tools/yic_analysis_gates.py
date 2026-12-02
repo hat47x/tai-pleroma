@@ -234,6 +234,8 @@ PORTABLE_CHECKS = (
      "the name date never postdates the file's first commit"),
     ("citationRefresh", "yic_citation_refresh.py",
      "the rename cost is 290 files now, not the 186 measured earlier"),
+    ("noNewEvidence", "yic_no_new_evidence_check.py",
+     "the conclusion that no further evidence can be added is falsified"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
