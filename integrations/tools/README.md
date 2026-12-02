@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（245件）。
+生成対象: `integrations/tools` の `*.py`（247件）。
 
-### YIC（分析・点検）（150件）
+### YIC（分析・点検）（152件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -86,6 +86,8 @@ python integrations/tools/run_suite.py \
 | `yic_codex_adapter_probe.py` | Check what the codex-exec adapter's tests establish, and whether it can ever run here. |
 | `yic_commit_field_check.py` | Check the proposal the document now makes: receipts should cite a commit, not a path. |
 | `yic_consumer_count_probe.py` | Probe: the consumer rule demands exactly six tests, but each product runs its own count. |
+| `yic_core_only_accuracy.py` | `--core-only` is documented as "needs nothing outside this checkout", but six of its 16 checks |
+| `yic_core_only_ci_probe.py` | Can the analysis aggregate's core subset run with no sibling checkouts? |
 | `yic_count_agreement_check.py` | Check that a checker's expected count is derived, not hard-coded. |
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |

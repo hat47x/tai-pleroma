@@ -1,0 +1,35 @@
+{
+  "schema": "tai.reference.yic-core-only-accuracy/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing --core-only's help text with what runs",
+  "command": "python integrations/tools/yic_core_only_accuracy.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-core-only-accuracy-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "flagHelpText": "run the analysis-core group only. This group is smaller than the full set but is  not sibling-free: 6 of its 16 checks read a sibling checkout and are recorded as  notRun when that checkout is absent (see YIC-core-only-ci-2026-12-02). yic-analysis-gates- utf-8 observed",
+    "declaredCoreChecks": 16,
+    "ranWithSiblingsAbsent": 10,
+    "didNotRunWithSiblingsAbsent": [
+      "acceptanceAuthority",
+      "citation",
+      "docIntegrity",
+      "g2Landing",
+      "landingPaths",
+      "shoActual"
+    ],
+    "gap": 6,
+    "helpTextClaimsSiblingFreedom": false,
+    "helpTextDisclosesTheSiblingNeed": true,
+    "theSetIsSiblingFree": false,
+    "helpTextIsAccurate": true,
+    "finding": "`--core-only`の説明は**「run the analysis-core group only. This group is smaller than the full set but is  not sibling-free: 6 of its 16 checks read a sibling checkout and are recorded as  notRun when that checkout is absent (see YIC-core-only-ci-2026-12-02). yic-analysis-gates- utf-8 observed」**である。**宣言上のcoreは16項目**、**兄弟repoの無い環境で走るのは10項目**、**走らないのは6項目**。**説明は成り立っていない。****この説明を信じたCIは、core集合を点検していると誤解する。****説明は現在、兄弟repo依存を明記している: True。****旗の名前か、6項目の所属かを決めるのは集約の設計判断であり、ここでは測って記録する。**"
+  },
+  "scope": "Compares the flag's help text with which checks actually run when siblings are absent. It reads the flag's declaration and a prior probe; it does not change the flag and does not decide which checks belong to the core set."
+}
