@@ -242,6 +242,8 @@ PORTABLE_CHECKS = (
      "the post-G1 procedure's scripts, receipts and links all resolve"),
     ("unreachableDisclosure", "yic_unreachable_disclosure_check.py",
      "the two unreachable-artifact receipts disclose that they cannot be re-checked"),
+    ("gateEvidence", "yic_gate_evidence_check.py",
+     "all five gates still cite receipts that exist and pass"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
