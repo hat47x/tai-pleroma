@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（231件）。
+生成対象: `integrations/tools` の `*.py`（233件）。
 
-### YIC（分析・点検）（136件）
+### YIC（分析・点検）（138件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -90,6 +90,7 @@ python integrations/tools/run_suite.py \
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
 | `yic_counterexample_refresh.py` | Re-measure the counterexamples in doc 53 §5, which carry dated numbers. |
 | `yic_date_field_batch.py` | When did the `date` field become its current value? A bulk edit and a re-run differ here. |
+| `yic_dated_counts_check.py` | Find every remaining dated count claim in doc 53 that no longer matches the tree. |
 | `yic_dead_rule_fields_check.py` | Check whether the 22 rules that never fire are stale, or reject receipts correctly. |
 | `yic_dead_rule_impact_probe.py` | Replace the dead-rule experiment with the question that remains after the fix. |
 | `yic_deck_counts_check.py` | Check the deck slide counts that the indexes state against the actual files. |
@@ -162,6 +163,7 @@ python integrations/tools/run_suite.py \
 | `yic_save_plan_scope_probe.py` | Probe: apply each save-plan rule only to receipts that carry the fields it asserts. |
 | `yic_schema_field_evidence.py` | Decide the schema-rule group by looking at what the artifact files actually contain. |
 | `yic_schema_resolvable_probe.py` | Identity is the digest, not the file name: resolve only when the bytes match. |
+| `yic_scope_claim_refresh.py` | Re-measure the scope-half coverage claim, which cites 27 YI receipts. |
 | `yic_scope_coverage_check.py` | Check that the scope-halves rule covers every YI receipt, not only the yi- prefixed ones. |
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |
 | `yic_section_properties_check.py` | Check that each appended subsection keeps the two properties the session relies on. |

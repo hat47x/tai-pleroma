@@ -1,0 +1,34 @@
+{
+  "schema": "tai.reference.yic-dated-counts/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing doc 53's dated counts with the tree",
+  "command": "python integrations/tools/yic_dated_counts_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-dated-counts-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "receiptFilesNow": 462,
+    "realRecordCount": 357,
+    "analysisChecksNow": 91,
+    "claimsFound": [
+      {
+        "claim": "27 YI receipts",
+        "found": true,
+        "measuredNow": null
+      },
+      {
+        "claim": "286 declaring",
+        "found": true,
+        "measuredNow": 439
+      }
+    ],
+    "finding": "文書中の日付を持つ数の主張を拾った。現在の実測は**receiptファイル462件**、**実実行receipt357件**、**分析点検91項目**。**文書の数は書かれた時点の値であり、木が育つと古くなる。****§5は前節で直したが、他の節は未確認。**"
+  },
+  "scope": "Finds specific count phrases in the judgement record and prints the live counts they can be checked against. It does not rewrite the document, and a phrase may legitimately refer to a dated measurement rather than to the present."
+}
