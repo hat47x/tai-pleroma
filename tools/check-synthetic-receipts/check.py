@@ -381,6 +381,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-scope-claim-refresh-2026-12-02.json",
     "evaluations/records/YIC-sibling-declaration-2026-12-02.json",
     "evaluations/records/YIC-current-state-2026-12-02.json",
+    "evaluations/records/YIC-rename-dependency-2026-12-02.json",
+    "evaluations/records/YIC-name-commit-direction-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -848,7 +850,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 93
+                or observed.get("checksRun") != 95
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1462,6 +1464,22 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("receiptFilesNow", 0) < 1
             ):
                 errors.append(f"the dated-counts survey lost its scope: {relative}")
+        if "YIC-rename-dependency" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("mismatchedReceipts", 0) < 1
+            ):
+                errors.append(f"the rename dependency reading lost its scope: {relative}")
+        if "YIC-name-commit-direction" in relative_lower:
+            observed = data.get("observed", {})
+            # The name date must never postdate the first commit; if it does, the framing
+            # 'the name is merely stale' would be wrong.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("nameDateAfterFirstCommit") != 0
+            ):
+                errors.append(f"a name date postdates its first commit: {relative}")
         if "YIC-current-state" in relative_lower:
             observed = data.get("observed", {})
             # A document that grows by appending must state its present state first.

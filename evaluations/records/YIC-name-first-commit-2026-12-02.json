@@ -1,0 +1,125 @@
+{
+  "schema": "tai.reference.yic-name-is-first-commit/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing name dates with first-add commits",
+  "command": "python integrations/tools/yic_name_first_commit_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-name-first-commit-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "mismatchedReceipts": 141,
+    "checked": 141,
+    "nameDateEqualsFirstAddDate": 54,
+    "disagreements": [
+      {
+        "receipt": "EKI-TEI-budget-aligned-artifact-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-manual-execution-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-multi-worker-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-policy-execution-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-projection-execution-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-05"
+      },
+      {
+        "receipt": "EKI-TEI-revoked-agent-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-worker-revoke-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-06"
+      },
+      {
+        "receipt": "MMI-delivery-audit-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-05"
+      },
+      {
+        "receipt": "MMI-inspect-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-04"
+      },
+      {
+        "receipt": "MMI-inventory-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-05"
+      },
+      {
+        "receipt": "SEI-TEI-doctor-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-07"
+      },
+      {
+        "receipt": "SEI-TEI-gate-variants-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-05"
+      },
+      {
+        "receipt": "SEI-TEI-resume-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-07"
+      },
+      {
+        "receipt": "SUI-consumer-mapping-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-09"
+      },
+      {
+        "receipt": "SUI-readonly-enforcement-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-10"
+      },
+      {
+        "receipt": "SUI-TEI-admin-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "firstAdded": "2026-11-04"
+      },
+      {
+        "receipt": "SUI-TEI-agent-key-wiring-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-07"
+      },
+      {
+        "receipt": "SUI-TEI-agent-read-path-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-07"
+      },
+      {
+        "receipt": "SUI-TEI-archive-lifecycle-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-07"
+      },
+      {
+        "receipt": "SUI-TEI-assembler-kinds-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "firstAdded": "2026-11-07"
+      }
+    ],
+    "disagreementCount": 87,
+    "verdict": "theNameIsNotTheFirstCommitDate",
+    "finding": "名前と`date`が食い違う141件のうち、**名前の日付が、そのファイルを最初に追加したcommitの日付と一致するものは54件**（検査141件）。**一致しないもの87件**。**名前の日付が最初のcommit日なら、名前は「最初に作られた日」を、`date`は「最後に実行した日」を記録している。** **どちらも事実であり、改名は前者を失わせる。**"
+  },
+  "scope": "Compares each mismatched receipt's name date with the date of the commit that first added the file. It reads git history only; it does not establish that the name was intended as a creation date, only that it coincides with one."
+}
