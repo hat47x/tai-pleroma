@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（234件）。
+生成対象: `integrations/tools` の `*.py`（235件）。
 
-### YIC（分析・点検）（139件）
+### YIC（分析・点検）（140件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -89,6 +89,7 @@ python integrations/tools/run_suite.py \
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
 | `yic_counterexample_refresh.py` | Re-measure the counterexamples in doc 53 §5, which carry dated numbers. |
+| `yic_current_state_position.py` | Check that a document with a long appended history puts its current state first. |
 | `yic_date_field_batch.py` | When did the `date` field become its current value? A bulk edit and a re-run differ here. |
 | `yic_dated_counts_check.py` | Find every remaining dated count claim in doc 53 that no longer matches the tree. |
 | `yic_dead_rule_fields_check.py` | Check whether the 22 rules that never fire are stale, or reject receipts correctly. |
