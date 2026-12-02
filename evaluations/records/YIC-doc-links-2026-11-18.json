@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "host": "Windows with Python 3.12 resolving relative links under docs/",
   "command": "python integrations/tools/yic_doc_links_check.py --strict --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-doc-links-2026-11-18.json",
   "result": "PASS",

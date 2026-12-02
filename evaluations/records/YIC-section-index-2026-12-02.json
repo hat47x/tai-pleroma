@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "host": "Windows with Python 3.12 generating and checking the record's section index",
   "command": "python integrations/tools/yic_section_index.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-section-index-2026-12-02.json --apply",
   "result": "PASS",
@@ -14,12 +14,12 @@
   "observed": {
     "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
     "narrativeSections": 10,
-    "subsections": 180,
-    "indexEntries": 190,
+    "subsections": 184,
+    "indexEntries": 194,
     "unlistedHeadings": [],
     "staleEntries": [],
     "fresh": true,
-    "finding": "判定記録は**10の節と180の追記節**を持つ。**索引の項目は190件**。**索引に載っていない見出し0件**、**見出しに無い索引項目0件**。**追記を続けた文書は、目次を作らないと読者が目的の節に着けない。****索引を見出しから生成するので、腐る余地は生成漏れだけになる。**"
+    "finding": "判定記録は**10の節と184の追記節**を持つ。**索引の項目は194件**。**索引に載っていない見出し0件**、**見出しに無い索引項目0件**。**追記を続けた文書は、目次を作らないと読者が目的の節に着けない。****索引を見出しから生成するので、腐る余地は生成漏れだけになる。**"
   },
   "scope": "Generates the section index from the document's headings and checks every heading has an entry. It lists headings only; it does not summarise what each section concludes."
 }

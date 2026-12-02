@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "host": "Windows with Python 3.12 comparing the current-state block with live receipts",
   "command": "python integrations/tools/yic_current_state_position.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-current-state-2026-12-02.json",
   "result": "PASS",
@@ -24,7 +24,7 @@
         "2"
       ],
       "analysisChecks": [
-        "104"
+        "108"
       ],
       "documentChecks": [
         "28"
@@ -35,7 +35,7 @@
       ]
     },
     "liveNumbers": {
-      "analysisChecks": 104,
+      "analysisChecks": 108,
       "documentChecks": 28,
       "links": [
         199,
@@ -44,8 +44,8 @@
     },
     "comparisons": {
       "analysisChecks": {
-        "stated": 104,
-        "live": 104,
+        "stated": 108,
+        "live": 108,
         "agrees": true
       },
       "documentChecks": {

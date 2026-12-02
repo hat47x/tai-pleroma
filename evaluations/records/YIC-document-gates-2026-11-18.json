@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "host": "Windows with Python 3.12 running the document checks together",
   "command": "python integrations/tools/yic_document_gates.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-document-gates-2026-11-18.json",
   "result": "PASS",
@@ -173,7 +173,7 @@
         "question": "a document's numbered subsections ascend without gaps or letter suffixes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"headings\": 184, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
+        "tail": "{\"headings\": 188, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
       },
       "numberingSpan": {
         "ran": true,
