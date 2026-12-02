@@ -236,6 +236,8 @@ PORTABLE_CHECKS = (
      "the rename cost is 290 files now, not the 186 measured earlier"),
     ("noNewEvidence", "yic_no_new_evidence_check.py",
      "the conclusion that no further evidence can be added is falsified"),
+    ("g1Recheck", "yic_g1_recheck.py",
+     "the G1 packet still carries 25 undecided candidates"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
