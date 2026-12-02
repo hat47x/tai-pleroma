@@ -1,0 +1,28 @@
+{
+  "schema": "tai.reference.yic-citation-refresh/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 re-counting files that cite the mismatched names",
+  "command": "python integrations/tools/yic_citation_refresh.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-citation-refresh-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "mismatchedReceipts": 141,
+    "filesCitingAnyName": 290,
+    "inAnotherReceipt": 125,
+    "inMarkdown": 31,
+    "inOtherText": 134,
+    "unreadable": 0,
+    "documentedCount": 186,
+    "documentedLinks": 159,
+    "countHasGrown": true,
+    "growth": 104,
+    "finding": "141件の名前を含むファイルは**290件**（文書の記述は**186件**、測定は2026-11-29）。**差は104件**。内訳は**別のreceipt125件・markdown31件・その他134件**。**改名の費用は、測った時点の木の大きさに依存する。****文書の186件は、当時の木の値である。**"
+  },
+  "scope": "Counts text files whose content contains any of the 141 names and classifies them by kind. It scans a fixed set of text suffixes, so binary formats are not covered, and it does not distinguish self-reference inside the cited receipt."
+}
