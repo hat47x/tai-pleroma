@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（238件）。
+生成対象: `integrations/tools` の `*.py`（239件）。
 
-### YIC（分析・点検）（143件）
+### YIC（分析・点検）（144件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -79,6 +79,7 @@ python integrations/tools/run_suite.py \
 | `yic_ci_portable_subset.py` | The analysis aggregate needs sibling repositories; CI has none. |
 | `yic_citation_date_check.py` | Check whether the citations that no longer resolve are all historical. |
 | `yic_citation_form_check.py` | Extend the citation check: does the current writing habit still cite a worktree path? |
+| `yic_citation_refresh.py` | Re-measure how many files cite any of the 141 mismatched receipt names. |
 | `yic_citation_shapes_check.py` | Separate a real citation from a name that merely appears in a list of receipts. |
 | `yic_cited_path_check.py` | Check whether receipts cite a checkout path that still exists. |
 | `yic_claim_ceiling_check.py` | Separate claims this runner measures from claims it merely declares. |

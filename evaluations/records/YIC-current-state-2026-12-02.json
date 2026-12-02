@@ -15,7 +15,7 @@
     "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
     "statedNumbers": {
       "realReceipts": [
-        "361"
+        "362"
       ],
       "syntheticReceipts": [
         "61"
@@ -24,28 +24,28 @@
         "2"
       ],
       "analysisChecks": [
-        "95"
+        "96"
       ],
       "documentChecks": [
         "28"
       ],
       "links": [
         "199",
-        "2255"
+        "2256"
       ]
     },
     "liveNumbers": {
-      "analysisChecks": 95,
+      "analysisChecks": 96,
       "documentChecks": 28,
       "links": [
         199,
-        2255
+        2256
       ]
     },
     "comparisons": {
       "analysisChecks": {
-        "stated": 95,
-        "live": 95,
+        "stated": 96,
+        "live": 96,
         "agrees": true
       },
       "documentChecks": {
@@ -56,11 +56,11 @@
       "links": {
         "stated": [
           199,
-          2255
+          2256
         ],
         "live": [
           199,
-          2255
+          2256
         ],
         "agrees": true
       }

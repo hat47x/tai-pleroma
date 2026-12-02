@@ -232,6 +232,8 @@ PORTABLE_CHECKS = (
      "what depends on the 141 mismatched receipt names"),
     ("nameCommitDirection", "yic_name_commit_direction.py",
      "the name date never postdates the file's first commit"),
+    ("citationRefresh", "yic_citation_refresh.py",
+     "the rename cost is 290 files now, not the 186 measured earlier"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
