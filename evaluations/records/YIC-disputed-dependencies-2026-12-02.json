@@ -1,0 +1,116 @@
+{
+  "schema": "tai.reference.yic-disputed-dependencies-run/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-03",
+  "host": "Windows with Python 3.12 running each disputed check standalone",
+  "command": "python integrations/tools/yic_disputed_dependencies_run.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-disputed-dependencies-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "disputed": [
+      "claimCeiling",
+      "audienceInstrument",
+      "shareGuard",
+      "pdpPayload",
+      "recipientSearch",
+      "auditRecipient",
+      "docIntegrity",
+      "regenerationProbe"
+    ],
+    "rows": [
+      {
+        "check": "claimCeiling",
+        "script": "yic_claim_ceiling_check.py",
+        "exit": 2,
+        "seconds": 0.3,
+        "result": null,
+        "standsAlone": false,
+        "stderrTail": "fact ARTIFACT\n                                  --out OUT\nyic_claim_ceiling_check.py: error: the following arguments are required: --sho-repo, --artifact, --out"
+      },
+      {
+        "check": "audienceInstrument",
+        "script": "yic_audience_instrument_probe.py",
+        "exit": 0,
+        "seconds": 75.0,
+        "result": "PASS",
+        "standsAlone": true,
+        "stderrTail": ""
+      },
+      {
+        "check": "shareGuard",
+        "script": "yic_share_guard_probe.py",
+        "exit": 0,
+        "seconds": 7.1,
+        "result": "PASS",
+        "standsAlone": true,
+        "stderrTail": ""
+      },
+      {
+        "check": "pdpPayload",
+        "script": "yic_pdp_payload_probe.py",
+        "exit": 0,
+        "seconds": 117.5,
+        "result": "PASS",
+        "standsAlone": true,
+        "stderrTail": ""
+      },
+      {
+        "check": "recipientSearch",
+        "script": "yic_recipient_search_probe.py",
+        "exit": 0,
+        "seconds": 22.2,
+        "result": "PASS",
+        "standsAlone": true,
+        "stderrTail": ""
+      },
+      {
+        "check": "auditRecipient",
+        "script": "yic_audit_recipient_probe.py",
+        "exit": 0,
+        "seconds": 106.6,
+        "result": "PASS",
+        "standsAlone": true,
+        "stderrTail": ""
+      },
+      {
+        "check": "docIntegrity",
+        "script": "yi_doc_integrity_check.py",
+        "exit": 2,
+        "seconds": 0.2,
+        "result": null,
+        "standsAlone": false,
+        "stderrTail": "usage: yi_doc_integrity_check.py [-h] --artifact ARTIFACT --out OUT\nyi_doc_integrity_check.py: error: the following arguments are required: --artifact, --out"
+      },
+      {
+        "check": "regenerationProbe",
+        "script": "yic_regeneration_probe.py",
+        "exit": 2,
+        "seconds": 0.3,
+        "result": null,
+        "standsAlone": false,
+        "stderrTail": "usage: yic_regeneration_probe.py [-h] --artifact ARTIFACT --out OUT\nyic_regeneration_probe.py: error: the following arguments are required: --artifact, --out"
+      }
+    ],
+    "runStandaloneSuccessfully": [
+      "audienceInstrument",
+      "shareGuard",
+      "pdpPayload",
+      "recipientSearch",
+      "auditRecipient"
+    ],
+    "didNotRunStandalone": [
+      "claimCeiling",
+      "docIntegrity",
+      "regenerationProbe"
+    ],
+    "verdict": "someHardcodedEntriesOverBlock",
+    "finding": "食い違う8件を**兄弟repoのパスを渡さずに単独で走らせた**。**成功したもの5件**、**走らなかったもの3件**。成功したのは['audienceInstrument', 'shareGuard', 'pdpPayload', 'recipientSearch', 'auditRecipient']。**単独で成功する点検を『兄弟repoが要る』と記録すると、集約はその点検を走らせない。****ハードコードが過剰なのか、宣言が不足なのかは、この実測で件ごとに決まる。**"
+  },
+  "scope": "Runs each disputed check standalone without a sibling path argument and records exit and result. A success shows one invocation needs no sibling; it does not prove the check ignores siblings in all modes."
+}

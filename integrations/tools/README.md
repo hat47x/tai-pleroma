@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（251件）。
+生成対象: `integrations/tools` の `*.py`（253件）。
 
-### YIC（分析・点検）（156件）
+### YIC（分析・点検）（158件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -103,6 +103,8 @@ python integrations/tools/run_suite.py \
 | `yic_dependency_sources.py` | Do the declaration and the aggregate's hardcoded map disagree for other checks too? |
 | `yic_digest_search_check.py` | Search for the recorded digest itself, under any name, across the repository's artifacts. |
 | `yic_digest_search_wide.py` | The 29 missing digests were searched in artifacts/ only. |
+| `yic_disputed_dependencies_named.py` | Re-run the disputed checks with the argument shape each one declares. |
+| `yic_disputed_dependencies_run.py` | For each of the eight disputed dependencies, run the check standalone with no sibling argument. |
 | `yic_doc55_renumber.py` | Renumber doc 55's §6.8 so the letter suffixes become numbers. |
 | `yic_doc_links_check.py` | Check every relative Markdown link in docs/ resolves to a file that exists. |
 | `yic_docs_index.py` | Generate an index of docs/ from each document's own title and status line. |
@@ -210,7 +212,7 @@ python integrations/tools/run_suite.py \
 | `yic_universal_claim_check.py` | Check that a "every X is true" receipt also says how many X it examined. |
 | `yic_unreachable_disclosure_check.py` | Do the two remaining receipts disclose, in their scope, that their evidence is gone? |
 | `yic_verdict_computation_check.py` | Check that every YI receipt writer computes its verdict rather than asserting one. |
-| `yic_wsl_host_check.py` | Record why six checks cannot run here: WSL's user session is broken on this host. |
+| `yic_wsl_host_check.py` | Correct the conclusion again: the drive difference did not reproduce. |
 
 ### YI（初期の点検）（31件）
 

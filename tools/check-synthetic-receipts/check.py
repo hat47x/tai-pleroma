@@ -396,6 +396,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-dependency-disagreement-2026-12-02.json",
     "evaluations/records/YIC-dependency-sources-2026-12-02.json",
     "evaluations/records/YIC-wsl-host-2026-12-02.json",
+    "evaluations/records/YIC-disputed-dependencies-2026-12-02.json",
+    "evaluations/records/YIC-disputed-dependencies-named-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -863,7 +865,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 108
+                or observed.get("checksRun") != 110
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1491,6 +1493,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-disputed-dependencies-named" in relative_lower:
+            observed = data.get("observed", {})
+            # Seven of the eight disputed checks run without a sibling; one declares it.
+            if (
+                data.get("result") != "PASS"
+                or len(observed.get("runsWithoutASibling") or []) < 1
+            ):
+                errors.append(f"the disputed-dependency measurement lost its result: {relative}")
         if "YIC-wsl-host" in relative_lower:
             observed = data.get("observed", {})
             # The host condition must be recorded, not mistaken for a check defect.
