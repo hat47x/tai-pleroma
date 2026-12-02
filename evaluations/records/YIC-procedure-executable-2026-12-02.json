@@ -1,0 +1,86 @@
+{
+  "schema": "tai.reference.yic-procedure-executable/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 checking the post-G1 procedure's references resolve",
+  "command": "python integrations/tools/yic_procedure_executable_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-procedure-executable-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "procedure": "docs/yi-constellation/analysis/52-G1後の手順.md",
+    "namedScripts": [
+      {
+        "script": "yi_citation_check.py",
+        "exists": true
+      },
+      {
+        "script": "yi_g1_status_check.py",
+        "exists": true
+      },
+      {
+        "script": "yi_g2_landing_check.py",
+        "exists": true
+      }
+    ],
+    "namedReceipts": [
+      {
+        "receipt": "YI-acceptance-authority-2026-11-11.json",
+        "exists": true
+      },
+      {
+        "receipt": "YI-deck-figures-2026-11-11.json",
+        "exists": true
+      },
+      {
+        "receipt": "YI-g1-status-2026-11-11.json",
+        "exists": true
+      },
+      {
+        "receipt": "YI-g2-landing-2026-11-11.json",
+        "exists": true
+      },
+      {
+        "receipt": "YI-sho-actual-2026-11-11.json",
+        "exists": true
+      }
+    ],
+    "namedDocuments": [
+      {
+        "link": "../../../evaluations/records/YI-acceptance-authority-2026-11-11.json",
+        "exists": true,
+        "external": false
+      },
+      {
+        "link": "../../../evaluations/records/YI-deck-figures-2026-11-11.json",
+        "exists": true,
+        "external": false
+      },
+      {
+        "link": "../../../evaluations/records/YI-g2-landing-2026-11-11.json",
+        "exists": true,
+        "external": false
+      },
+      {
+        "link": "../../../evaluations/records/YI-sho-actual-2026-11-11.json",
+        "exists": true,
+        "external": false
+      },
+      {
+        "link": "18-G1レビューパケット.md",
+        "exists": true,
+        "external": false
+      }
+    ],
+    "missingCount": 0,
+    "missing": [],
+    "statusRuleStillInTheChecker": true,
+    "executable": true,
+    "finding": "G1後の手順書を**実行可能かどうかで点検した**。**道具3件・receipt5件・リンク5件を名指ししている**。**見つからないもの0件**。**checkerに`YI-g1-status`の規則がある: True**。**手順書は、判断が下りた瞬間に使われる。使えないと分かるのが最も遅いのは、その瞬間である。**"
+  },
+  "scope": "Checks that the scripts, receipts and documents named in the post-G1 procedure exist, and that the checker rule it relies on is still present. It does not execute the procedure, which requires the Owner's decisions."
+}
