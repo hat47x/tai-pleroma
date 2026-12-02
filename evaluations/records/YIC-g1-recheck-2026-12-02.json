@@ -1,0 +1,33 @@
+{
+  "schema": "tai.reference.yic-g1-recheck/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 re-checking the G1 packet against the current tree",
+  "command": "python integrations/tools/yic_g1_recheck.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g1-recheck-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "packet": "docs/yi-constellation/analysis/18-G1レビューパケット.md",
+    "packetExists": true,
+    "candidateRowsNow": 25,
+    "keptRowsNow": 15,
+    "movedRowsNow": 10,
+    "candidateRowsRecorded": 25,
+    "recordedKept": 15,
+    "recordedMoved": 10,
+    "rowCountsAgree": true,
+    "judgementCellsEmptyNow": true,
+    "recordedEveryJudgementCellIsEmpty": true,
+    "packetStillSaysTheOwnerDecides": true,
+    "recordedReadyForADecision": true,
+    "driftSinceTheReceipt": [],
+    "stillConsistent": true,
+    "finding": "G1パケットを**現在の木に対して再点検した**。**候補の行25件**（receiptの記録は25件）、**空の判断セル14箇所**、**Ownerが決めると書いてある: True**。**記録からのずれ0件**。**G1はすべての後続が待つゲートなので、材料が組み立て時点でなく現在も整合していなければならない。****TAIは判断しない。材料が保たれていることだけを確かめる。**"
+  },
+  "scope": "Re-checks that the G1 packet still carries 25 candidate rows with an unfilled decision column and still states the decision belongs to the Owner. It reads the document's structure; it does not verify the candidates' content and it decides nothing."
+}
