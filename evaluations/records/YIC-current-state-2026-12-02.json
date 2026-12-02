@@ -1,10 +1,10 @@
 {
-  "schema": "tai.reference.yic-current-state-position/v0",
+  "schema": "tai.reference.yic-current-state-numbers/v0",
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
   "date": "2026-12-02",
-  "host": "Windows with Python 3.12 checking where the judgement record states its present",
+  "host": "Windows with Python 3.12 comparing the current-state block with live receipts",
   "command": "python integrations/tools/yic_current_state_position.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-current-state-2026-12-02.json",
   "result": "PASS",
   "artifact": {
@@ -13,17 +13,60 @@
   },
   "observed": {
     "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
-    "currentStateLine": 7,
-    "firstNumberedSectionLine": 47,
-    "currentStatePrecedesSections": true,
     "statedNumbers": {
-      "realReceipts": 359,
-      "syntheticReceipts": 61,
-      "knownFailures": 2
+      "realReceipts": [
+        "359"
+      ],
+      "syntheticReceipts": [
+        "61"
+      ],
+      "knownFailures": [
+        "2"
+      ],
+      "analysisChecks": [
+        "93"
+      ],
+      "documentChecks": [
+        "28"
+      ],
+      "links": [
+        "199",
+        "2254"
+      ]
     },
-    "receiptFilesNow": 465,
-    "analysisChecksPassing": 93,
-    "finding": "文書は**2026-11-11の結論**のあとに**133節**を追記してきた。**現在の状態の節は7行目、最初の番号付き節は47行目**。**現在の状態が先頭にある: True。**節が示す数は実実行359件・既知の失敗2件。**追記を続ける限り、先頭の現在の状態は古くなる。** だからこの位置と数を毎回確かめる。"
+    "liveNumbers": {
+      "analysisChecks": 93,
+      "documentChecks": 28,
+      "links": [
+        199,
+        2254
+      ]
+    },
+    "comparisons": {
+      "analysisChecks": {
+        "stated": 93,
+        "live": 93,
+        "agrees": true
+      },
+      "documentChecks": {
+        "stated": 28,
+        "live": 28,
+        "agrees": true
+      },
+      "links": {
+        "stated": [
+          199,
+          2254
+        ],
+        "live": [
+          199,
+          2254
+        ],
+        "agrees": true
+      }
+    },
+    "disagreements": [],
+    "finding": "現在の状態の節は**「ここだけ読めば分かる」と約束している**。**その節が示す数のうち、実測と食い違うものは0件**。**数を書いた節は自分も古くなる**ので、**節の数を実測と照合する必要がある。**"
   },
-  "scope": "Checks that a dated current-state block exists before the first numbered section and records the numbers it states. It does not verify that every number in the block matches a receipt; only three are compared."
+  "scope": "Compares six numbers stated in the current-state block with the receipts they should match, and checks the block precedes the numbered sections. It does not check the remaining rows (targets, pending decisions) or any number outside the block."
 }

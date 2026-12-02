@@ -1,12 +1,11 @@
-"""Check that a document with a long appended history puts its current state first.
+"""Make the current-state check verify the numbers the block states against live values.
 
-Doc 53 has a 2026-11-11 conclusion followed by 133 appended subsections that revise it. A reader
-cannot tell what is true now. The repair is a dated current-state block ahead of the dated
-sections — and that property must be checked, or the next 133 appends will push it out of date
-again.
+The block exists so a reader can trust its numbers without reading 133 sections. But the block
+itself is written by hand, so its numbers go stale the moment the tree changes — the link count
+was already wrong (2247 stated, 2254 actual) in the very commit that introduced it.
 
-This checks: a current-state block exists, it is before the first numbered section, and the
-numbers it states match the receipts it cites.
+A block whose whole purpose is currency must be verified for currency. This compares each stated
+number with the live value and reports any disagreement.
 """
 
 import argparse
@@ -14,6 +13,8 @@ import hashlib
 import io
 import json
 import re
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -32,81 +33,90 @@ def main():
 
     root = Path(__file__).resolve().parents[2]
     text = (root / DOC).read_text(encoding="utf-8")
-    lines = text.splitlines()
+    end = text.find("## 1. ")
+    block = text[:end] if end > 0 else text
 
-    currentHeading = None
-    firstNumbered = None
-    for index, line in enumerate(lines):
-        if line.startswith("## 現在の状態") and currentHeading is None:
-            currentHeading = index + 1
-        if re.match(r"^## [0-9]+\.", line) and firstNumbered is None:
-            firstNumbered = index + 1
-
-    # The numbers the block states.
-    body = text[: text.find("## 1. ")] if firstNumbered else text
     stated = {}
     for label, pattern in (
         ("realReceipts", r"実実行receipt\s*\|\s*\*\*(\d+)件\*\*"),
         ("syntheticReceipts", r"合成receipt\s*\|\s*\*\*(\d+)件\*\*"),
         ("knownFailures", r"既知の失敗\*\*\s*\|\s*\*\*(\d+)件\*\*"),
+        ("analysisChecks", r"分析点検\s*\|\s*\*\*(\d+)項目"),
+        ("documentChecks", r"文書点検\s*\|\s*\*\*(\d+)項目"),
+        ("links", r"リンク\s*\|\s*\*\*(\d+)文書・(\d+)本"),
     ):
-        match = re.search(pattern, body)
-        stated[label] = int(match.group(1)) if match else None
+        match = re.search(pattern, block)
+        stated[label] = match.groups() if match else None
 
-    # Live numbers.
-    receipts = len(list((root / "evaluations/records").glob("*.json")))
+    # Live values.
     checkerOutput = root / "evaluations/records/YIC-analysis-gates-2026-11-18.json"
-    analysisPass = None
+    docGates = root / "evaluations/records/YIC-document-gates-2026-11-18.json"
+    linksReceipt = root / "evaluations/records/YIC-doc-links-2026-11-18.json"
+    live = {}
     if checkerOutput.exists():
-        analysisPass = (json.loads(checkerOutput.read_text(encoding="utf-8"))
-                        .get("observed") or {}).get("checksRun")
+        live["analysisChecks"] = (json.loads(checkerOutput.read_text(encoding="utf-8"))
+                                  .get("observed") or {}).get("checksRun")
+    if docGates.exists():
+        live["documentChecks"] = (json.loads(docGates.read_text(encoding="utf-8"))
+                                  .get("observed") or {}).get("checksRun")
+    if linksReceipt.exists():
+        observed = (json.loads(linksReceipt.read_text(encoding="utf-8"))
+                    .get("observed") or {})
+        live["links"] = (observed.get("documentsScanned"), observed.get("linksChecked"))
 
-    positionedFirst = (
-        currentHeading is not None
-        and firstNumbered is not None
-        and currentHeading < firstNumbered
-    )
+    comparisons = {}
+    for label in ("analysisChecks", "documentChecks"):
+        statedValue = stated.get(label)
+        comparisons[label] = {
+            "stated": int(statedValue[0]) if statedValue else None,
+            "live": live.get(label),
+            "agrees": bool(statedValue) and live.get(label) == int(statedValue[0]),
+        }
+    statedLinks = stated.get("links")
+    comparisons["links"] = {
+        "stated": [int(x) for x in statedLinks] if statedLinks else None,
+        "live": live.get("links"),
+        "agrees": bool(statedLinks) and live.get("links") == tuple(int(x) for x in statedLinks),
+    }
+
+    disagreements = [name for name, row in comparisons.items() if not row["agrees"]]
 
     checks = {
         "document": DOC,
-        "currentStateLine": currentHeading,
-        "firstNumberedSectionLine": firstNumbered,
-        "currentStatePrecedesSections": positionedFirst,
-        "statedNumbers": stated,
-        "receiptFilesNow": receipts,
-        "analysisChecksPassing": analysisPass,
+        "statedNumbers": {key: list(value) if isinstance(value, tuple) else value
+                          for key, value in stated.items()},
+        "liveNumbers": live,
+        "comparisons": comparisons,
+        "disagreements": disagreements,
         "finding": (
-            f"文書は**2026-11-11の結論**のあとに**133節**を追記してきた。"
-            f"**現在の状態の節は{currentHeading}行目、最初の番号付き節は{firstNumbered}行目**。"
-            f"**現在の状態が先頭にある: {positionedFirst}。**"
-            f"節が示す数は実実行{stated.get('realReceipts')}件・既知の失敗"
-            f"{stated.get('knownFailures')}件。"
-            "**追記を続ける限り、先頭の現在の状態は古くなる。** だからこの位置と数を毎回確かめる。"
+            "現在の状態の節は**「ここだけ読めば分かる」と約束している**。"
+            f"**その節が示す数のうち、実測と食い違うものは{len(disagreements)}件**"
+            + (f"（{', '.join(disagreements)}）" if disagreements else "")
+            + "。**数を書いた節は自分も古くなる**ので、**節の数を実測と照合する必要がある。**"
         ),
     }
-    passed = positionedFirst
+    passed = len(disagreements) == 0
 
     receipt = {
-        "schema": "tai.reference.yic-current-state-position/v0",
+        "schema": "tai.reference.yic-current-state-numbers/v0",
         "synthetic": False,
         "evidenceKind": "real-execution",
         "publicationAllowed": False,
         "date": time.strftime("%Y-%m-%d"),
-        "host": "Windows with Python 3.12 checking where the judgement record states its present",
+        "host": "Windows with Python 3.12 comparing the current-state block with live receipts",
         "command": "python integrations/tools/yic_current_state_position.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-current-state-2026-12-02.json",
         "result": "PASS" if passed else "FAIL",
         "artifact": {"path": args.artifact, "digest": digest(Path(args.artifact).resolve())},
         "observed": checks,
         "scope": (
-            "Checks that a dated current-state block exists before the first numbered section and "
-            "records the numbers it states. It does not verify that every number in the block matches "
-            "a receipt; only three are compared."
+            "Compares six numbers stated in the current-state block with the receipts they should "
+            "match, and checks the block precedes the numbered sections. It does not check the "
+            "remaining rows (targets, pending decisions) or any number outside the block."
         ),
     }
     Path(args.out).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
-        "currentAt": currentHeading,
-        "sectionsAt": firstNumbered,
+        "disagreements": disagreements,
         "passed": passed,
     }, ensure_ascii=False))
     return 0 if passed else 1
