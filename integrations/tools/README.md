@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（242件）。
+生成対象: `integrations/tools` の `*.py`（243件）。
 
-### YIC（分析・点検）（147件）
+### YIC（分析・点検）（148件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -201,6 +201,7 @@ python integrations/tools/run_suite.py \
 | `yic_tool_index_freshness.py` | Check that the generated block in the README matches the tools on disk. |
 | `yic_tool_routing_check.py` | Record which YI tools need a product checkout, so a reader knows what a suite run covers. |
 | `yic_universal_claim_check.py` | Check that a "every X is true" receipt also says how many X it examined. |
+| `yic_unreachable_disclosure_check.py` | Do the two remaining receipts disclose, in their scope, that their evidence is gone? |
 | `yic_verdict_computation_check.py` | Check that every YI receipt writer computes its verdict rather than asserting one. |
 
 ### YI（初期の点検）（31件）

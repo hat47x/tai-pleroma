@@ -52,5 +52,5 @@
     "schema": "tai.reference.tei-documentv1-projection/v0"
   },
   "scope": "Generated candidates are executed on this host and their present-case outputs are composed in-process. It does not generate SUI code, use a real target, or show human acceptance.",
-  "note": "The command above cites a check-out path that no longer exists: D:\\GIT\\hat47x\\tei-wt-main4. The path was removed after the run, so the command as written cannot be re-run; the commit the receipt records is the durable reference."
+  "note": "この実行の証拠は再検できない。artifactの記録digest（e0ef3090…）と一致するバイトが、現在の木にもgit履歴20commit分にも無い（YIC-artifact-history-2026-12-02）。生成器`integration_flow.py`は現存し、現在のTEIチェックアウトで実行すると24ケースが通るが、生成されるartifactのdigestはc912dfd6…で記録と一致しない（YIC-regeneration-2026-12-02）。したがってresult PASSは当時の実行に対する記録であり、いま再現できる範囲ではない。"
 }

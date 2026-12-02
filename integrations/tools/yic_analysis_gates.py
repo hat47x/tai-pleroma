@@ -240,6 +240,8 @@ PORTABLE_CHECKS = (
      "the G1 packet still carries 25 undecided candidates"),
     ("procedureExecutable", "yic_procedure_executable_check.py",
      "the post-G1 procedure's scripts, receipts and links all resolve"),
+    ("unreachableDisclosure", "yic_unreachable_disclosure_check.py",
+     "the two unreachable-artifact receipts disclose that they cannot be re-checked"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
