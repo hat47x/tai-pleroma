@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（235件）。
+生成対象: `integrations/tools` の `*.py`（238件）。
 
-### YIC（分析・点検）（140件）
+### YIC（分析・点検）（143件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -89,7 +89,7 @@ python integrations/tools/run_suite.py \
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
 | `yic_counterexample_refresh.py` | Re-measure the counterexamples in doc 53 §5, which carry dated numbers. |
-| `yic_current_state_position.py` | Check that a document with a long appended history puts its current state first. |
+| `yic_current_state_position.py` | Make the current-state check verify the numbers the block states against live values. |
 | `yic_date_field_batch.py` | When did the `date` field become its current value? A bulk edit and a re-run differ here. |
 | `yic_dated_counts_check.py` | Find every remaining dated count claim in doc 53 that no longer matches the tree. |
 | `yic_dead_rule_fields_check.py` | Check whether the 22 rules that never fire are stale, or reject receipts correctly. |
@@ -123,8 +123,10 @@ python integrations/tools/run_suite.py \
 | `yic_inert_selector_shape.py` | Test whether the two inert selectors are inert because the receipt names differ. |
 | `yic_link_classification_check.py` | Prove the reordering works when the sibling checkouts are absent. |
 | `yic_missing_digest_classify.py` | Classify the 29 receipts whose recorded digest exists nowhere in this repository. |
+| `yic_name_commit_direction.py` | Direction check: is the name's date always before the first commit that added the file? |
 | `yic_name_date_direction.py` | Check that no receipt's `date` predates its file-name date. |
 | `yic_name_date_verdict.py` | Settle which side of the name/date mismatch is right, using git history. |
+| `yic_name_first_commit_check.py` | Is the name's date the date the file was first committed? |
 | `yic_note_aptness_check.py` | The 29 unreproducible receipts are almost all already annotated — check the note is apt. |
 | `yic_note_correction.py` | Correct the note I wrote: 65 of the 82 receipts record no commit. |
 | `yic_note_correction_effect_check.py` | Check the correction took effect: how many notes still claim a commit that does not exist. |
@@ -156,6 +158,7 @@ python integrations/tools/run_suite.py \
 | `yic_registration_parity_check.py` | Check that every receipt the checker registers also has a rule, and vice versa. |
 | `yic_rename_citation_shape.py` | Check every citation of the 141 receipts, split by whether it is a link or plain text. |
 | `yic_rename_cost_check.py` | Measure what a `date`-wins policy would cost before renaming anything. |
+| `yic_rename_dependency_check.py` | Before renaming 141 receipts, measure what actually depends on their names. |
 | `yic_reversed_selector_probe.py` | Measure the reordered selectors correctly: five of them point at real receipts. |
 | `yic_rule_liveness_check.py` | Point the liveness reading at the selector that now exists, and at both loops. |
 | `yic_rule_twins_check.py` | Measure the duplicated per-file rules: which selectors appear twice. |
