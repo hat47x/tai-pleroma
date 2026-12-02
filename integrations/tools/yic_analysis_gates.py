@@ -244,6 +244,8 @@ PORTABLE_CHECKS = (
      "the two unreachable-artifact receipts disclose that they cannot be re-checked"),
     ("gateEvidence", "yic_gate_evidence_check.py",
      "all five gates still cite receipts that exist and pass"),
+    ("sectionIndex", "yic_section_index.py",
+     "every heading in the judgement record has an index entry"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

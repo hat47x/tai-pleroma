@@ -389,6 +389,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-procedure-executable-2026-12-02.json",
     "evaluations/records/YIC-unreachable-disclosure-2026-12-02.json",
     "evaluations/records/YIC-gate-evidence-2026-12-02.json",
+    "evaluations/records/YIC-section-index-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -856,7 +857,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 101
+                or observed.get("checksRun") != 102
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1477,6 +1478,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("mismatchedReceipts", 0) < 1
             ):
                 errors.append(f"the rename dependency reading lost its scope: {relative}")
+        if "YIC-section-index" in relative_lower:
+            observed = data.get("observed", {})
+            # A record that grows by appending must keep its index listing every heading.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("fresh") is not True
+            ):
+                errors.append(f"the judgement record's section index is stale: {relative}")
         if "YIC-gate-evidence" in relative_lower:
             observed = data.get("observed", {})
             # Every gate verdict must keep the evidence it rests on.

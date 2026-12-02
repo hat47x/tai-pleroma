@@ -14,6 +14,8 @@ import re
 import time
 from pathlib import Path
 
+SELF_RECEIPT = "YIC-document-gates-2026-11-18.json"
+
 DOCS = (
     "docs/yi-constellation/analysis/51-現在地とゲートの状態.md",
     "docs/yi-constellation/analysis/53-判定と残る前進.md",
@@ -42,6 +44,10 @@ def main():
         text = path.read_text(encoding="utf-8")
         for match in LINK.finditer(text):
             name = match.group("name")
+            # The aggregate receipt records this check's own outcome; citing it is not a gate
+            # claim, and reading it would make the aggregate depend on its previous run.
+            if name == SELF_RECEIPT:
+                continue
             receipt_path = root / RECORDS / name
             if not receipt_path.exists():
                 rows.append({

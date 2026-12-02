@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（244件）。
+生成対象: `integrations/tools` の `*.py`（245件）。
 
-### YIC（分析・点検）（149件）
+### YIC（分析・点検）（150件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -174,6 +174,7 @@ python integrations/tools/run_suite.py \
 | `yic_schema_resolvable_probe.py` | Identity is the digest, not the file name: resolve only when the bytes match. |
 | `yic_scope_claim_refresh.py` | Re-measure the scope-half coverage claim, which cites 27 YI receipts. |
 | `yic_scope_coverage_check.py` | Check that the scope-halves rule covers every YI receipt, not only the yi- prefixed ones. |
+| `yic_section_index.py` | Generate a section index for the judgement record and check it stays current. |
 | `yic_section_order_check.py` | Check that a document's numbered sections appear in order. |
 | `yic_section_properties_check.py` | Check that each appended subsection keeps the two properties the session relies on. |
 | `yic_section_sequence_check.py` | Extend the section-order check to the whole YI document set. |
