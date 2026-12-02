@@ -226,6 +226,8 @@ PORTABLE_CHECKS = (
      "the scope-half claim still holds though its denominator aged"),
     ("siblingDeclaration", "yic_sibling_declaration_check.py",
      "every check that needs a sibling declares that need"),
+    ("currentState", "yic_current_state_position.py",
+     "the judgement record states its present before its dated history"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

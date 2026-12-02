@@ -1,0 +1,29 @@
+{
+  "schema": "tai.reference.yic-current-state-position/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 checking where the judgement record states its present",
+  "command": "python integrations/tools/yic_current_state_position.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-current-state-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "currentStateLine": 7,
+    "firstNumberedSectionLine": 47,
+    "currentStatePrecedesSections": true,
+    "statedNumbers": {
+      "realReceipts": 359,
+      "syntheticReceipts": 61,
+      "knownFailures": 2
+    },
+    "receiptFilesNow": 465,
+    "analysisChecksPassing": 93,
+    "finding": "文書は**2026-11-11の結論**のあとに**133節**を追記してきた。**現在の状態の節は7行目、最初の番号付き節は47行目**。**現在の状態が先頭にある: True。**節が示す数は実実行359件・既知の失敗2件。**追記を続ける限り、先頭の現在の状態は古くなる。** だからこの位置と数を毎回確かめる。"
+  },
+  "scope": "Checks that a dated current-state block exists before the first numbered section and records the numbers it states. It does not verify that every number in the block matches a receipt; only three are compared."
+}
