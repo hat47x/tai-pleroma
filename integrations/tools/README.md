@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（233件）。
+生成対象: `integrations/tools` の `*.py`（234件）。
 
-### YIC（分析・点検）（138件）
+### YIC（分析・点検）（139件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -169,6 +169,7 @@ python integrations/tools/run_suite.py \
 | `yic_section_properties_check.py` | Check that each appended subsection keeps the two properties the session relies on. |
 | `yic_section_sequence_check.py` | Extend the section-order check to the whole YI document set. |
 | `yic_share_guard_probe.py` | Check what SUI does when the action is `share`: the closest thing it has to disclosure. |
+| `yic_sibling_declaration_check.py` | Which analysis checks can run on a host with no sibling checkouts, measured by running them. |
 | `yic_sibling_dependency_check.py` | Find, per analysis check, which sibling repository it needs. |
 | `yic_skip_disclosure_check.py` | Check that receipts reporting test runs do not hide a skip behind a pass. |
 | `yic_status_line_check.py` | Check that every YI document states what it is, in a predictable place. |

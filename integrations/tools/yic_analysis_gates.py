@@ -34,7 +34,13 @@ SIBLINGS_PASSED_BY_THE_AGGREGATE = {
     "recipientSearch": ("sui-sensemaking",),
     "auditRecipient": ("sui-sensemaking",),
     "docIntegrity": ("sui-sensemaking",),
+    # Runs the projection generator against a TEI checkout.
+    "regenerationProbe": ("tei-platform",),
 }
+
+# Checks that name a sibling only as data: they list repository names while reading a
+# receipt, and need none of them present.
+MENTIONS_SIBLINGS_WITHOUT_NEEDING_THEM = ("siblingDependency",)
 
 CHECKS = (
     ("candidateFields", "yi_candidate_fields_check.py",
@@ -218,6 +224,8 @@ PORTABLE_CHECKS = (
      "which counts in the judgement record no longer match the tree"),
     ("scopeClaimRefresh", "yic_scope_claim_refresh.py",
      "the scope-half claim still holds though its denominator aged"),
+    ("siblingDeclaration", "yic_sibling_declaration_check.py",
+     "every check that needs a sibling declares that need"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

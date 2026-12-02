@@ -1,0 +1,28 @@
+{
+  "schema": "tai.reference.yic-sibling-declaration-coverage/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing sibling references with declared dependencies",
+  "command": "python integrations/tools/yic_sibling_declaration_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-sibling-declaration-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "checksRun": 91,
+    "siblingsPresentHere": [
+      "sui-sensemaking",
+      "tei-platform",
+      "sho-composer"
+    ],
+    "checksReferencingASibling": 16,
+    "declaredSiblingDependent": 21,
+    "referencingButUndeclared": [],
+    "finding": "分析集約の91項目のうち、**sourceが兄弟repoを名指しするもの16件**。**依存を宣言しているもの21件**、**名指しするが未宣言のもの0件**。**宣言が漏れていれば、その項目はCIで『入力を置かないと走らない』と記録されず、失敗として数えられる。**"
+  },
+  "scope": "Compares which checks name a sibling repository in their source against which ones the aggregate declares as sibling-dependent. It reads text; a check could reach a sibling through a helper or a path that is not a literal directory name."
+}
