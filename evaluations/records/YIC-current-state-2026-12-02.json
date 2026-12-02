@@ -24,28 +24,28 @@
         "2"
       ],
       "analysisChecks": [
-        "108"
+        "110"
       ],
       "documentChecks": [
         "28"
       ],
       "links": [
         "199",
-        "2268"
+        "2270"
       ]
     },
     "liveNumbers": {
-      "analysisChecks": 108,
+      "analysisChecks": 110,
       "documentChecks": 28,
       "links": [
         199,
-        2268
+        2270
       ]
     },
     "comparisons": {
       "analysisChecks": {
-        "stated": 108,
-        "live": 108,
+        "stated": 110,
+        "live": 110,
         "agrees": true
       },
       "documentChecks": {
@@ -56,11 +56,11 @@
       "links": {
         "stated": [
           199,
-          2268
+          2270
         ],
         "live": [
           199,
-          2268
+          2270
         ],
         "agrees": true
       }
