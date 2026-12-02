@@ -39,6 +39,14 @@ def main():
         return 1
     text = path.read_text(encoding="utf-8")
 
+    # The generated section index repeats headings; a heading listing is not a claim.
+    indexBegin = "<!-- section-index:begin -->"
+    indexEnd = "<!-- section-index:end -->"
+    if indexBegin in text and indexEnd in text:
+        head = text.split(indexBegin, 1)[0]
+        tail = text.split(indexEnd, 1)[1]
+        text = head + tail
+
     # Receipts dated strictly after the claim.
     later = []
     for receipt in sorted((root / "evaluations/records").glob("*.json")):
