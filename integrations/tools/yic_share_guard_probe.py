@@ -104,7 +104,13 @@ def main():
     sui = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(r"D:\GIT\hat47x\sui-sensemaking")
 
     root = Path(__file__).resolve().parents[2]
-    script_file = Path(os.environ.get("TEMP", "/tmp")) / "yic-share-probe.py"
+    # Write the scratch script inside the repository, not to $TEMP. A script on another drive
+    # makes the imports of ./src from inside WSL exceed the timeout (measured: same script on
+    # D: finished in 22.9 s; on C: it timed out). The directory is created per run and removed
+    # after, so the repository is left unchanged.
+    scratch = root / ".yic-share-probe"
+    scratch.mkdir(exist_ok=True)
+    script_file = scratch / "yic-share-probe.py"
     script_file.write_text(SCRIPT, encoding="utf-8")
     drive = script_file.drive.rstrip(":").lower()
     script_wsl = "/mnt/" + drive + script_file.as_posix()[2:]
@@ -174,6 +180,10 @@ def main():
         ),
     }
     (root / out_path).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # The scratch script lived in the repository; remove it so the tree is unchanged.
+    import shutil as _shutil
+    _shutil.rmtree(scratch, ignore_errors=True)
     print(json.dumps({k: observed.get(k) for k in (
         "rolesChangeTheOutcome", "visibilityChangeTheOutcome",
         "safeModeChangesTheOutcome", "readOnlyChangesTheOutcome",

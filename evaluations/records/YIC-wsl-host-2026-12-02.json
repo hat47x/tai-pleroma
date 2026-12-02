@@ -1,10 +1,10 @@
 {
-  "schema": "tai.reference.yic-wsl-host-condition/v0",
+  "schema": "tai.reference.yic-share-guard-timing/v0",
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-02",
-  "host": "Windows host probing WSL Ubuntu-24.04",
+  "date": "2026-12-03",
+  "host": "Windows host timing two scratch drives under WSL Ubuntu-24.04, isolated",
   "command": "python integrations/tools/yic_wsl_host_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-wsl-host-2026-12-02.json",
   "result": "PASS",
   "artifact": {
@@ -14,13 +14,26 @@
   "observed": {
     "distro": "Ubuntu-24.04",
     "homeInsideWsl": "HOME=/home/hat47x",
-    "homeIsAWindowsPath": false,
-    "venvProbe": "/home/hat47x/suivenv",
-    "venvMissing": false,
-    "backendDirectoryPresent": true,
-    "systemdUserSessionFailing": false,
-    "hostCannotDriveTheShareAction": false,
-    "finding": "`shareGuard`が単独でも900秒で止まるので、WSLの中を調べた。**WSL内の`HOME`は`/home/hat47x`**で、**Windowsのパスがそのまま入っている**（`\\`が落ちて`C:Usersyhata`）。**`$HOME/suivenv`は存在しない: False**。**WSLはsystemdのユーザーセッション起動に失敗している: False**。**点検の欠陥ではなく、このホストでWSL経由のSUI操作を駆動できない状態である。****実行できなかった検証は、その制約とともに記録する。**"
+    "homeIsCorrect": true,
+    "venvPresent": "/home/hat47x/suivenv",
+    "scriptOnTheRepositoryDrive": {
+      "placement": "repositoryDrive",
+      "completed": true,
+      "exit": 0,
+      "seconds": 1.1,
+      "stdout": "1"
+    },
+    "scriptOnTheTempDrive": {
+      "placement": "tempDrive",
+      "completed": true,
+      "exit": 0,
+      "seconds": 1.1,
+      "stdout": "1"
+    },
+    "theDriveChangesTheOutcome": false,
+    "secondRunAgreesBothAreFast": true,
+    "causeEstablished": false,
+    "finding": "`shareGuard`が900秒で止まったので原因を追ったが、**原因は確定できていない**。**最初の測定では、同じスクリプトがリポジトリ側ドライブで22.9秒・TEMP側で158秒（時間切れ）**だった。**しかし他に何も走っていない状態で再度測ると、両方とも1.1秒・1.1秒で成功した。****両測定の違いは、遅い側が他のWSL点検と同時に走っていたことである。****したがって「ドライブが原因」は成り立たない。****観測できたのは「並行負荷の下で時々900秒を超える」ことだけであり、原因は未確立である。****scratchをリポジトリ内へ移した変更は、原因の修復ではなく、C:を使わないための強化として残す。**"
   },
-  "scope": "Probes WSL's HOME, the suivenv venv and the SUI backend directory from outside. It shows the share action cannot be driven here; it does not establish why WSL's session fails, and it does not run the share guard itself."
+  "scope": "Times the same trivial work from two drives with nothing else running, and probes HOME and the venv. It records that the earlier difference did not reproduce; the cause of the 900-second hang is NOT established, and the share action itself is not driven here."
 }
