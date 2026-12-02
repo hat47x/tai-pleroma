@@ -112,7 +112,7 @@
         "question": "SHO carries the commits and files the plan assumes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"commits\": 288, \"tracked\": 123, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-02\", \"doc21PremiseHolds\": false, \"passed\": true}"
+        "tail": "{\"commits\": 291, \"tracked\": 125, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-02\", \"doc21PremiseHolds\": false, \"passed\": true}"
       },
       "stage3Inventory": {
         "ran": true,
@@ -462,7 +462,7 @@
         "question": "each appended doc section cites a receipt and states its limit",
         "exit": 0,
         "passed": true,
-        "tail": "{\"subsections\": 134, \"withoutReceipt\": 80, \"withoutLimit\": 87, \"bothMissing\": 47, \"passed\": true}"
+        "tail": "{\"subsections\": 137, \"withoutReceipt\": 83, \"withoutLimit\": 90, \"bothMissing\": 50, \"passed\": true}"
       },
       "nameDateVerdict": {
         "ran": true,
@@ -483,7 +483,7 @@
         "question": "how many other files cite the mismatched receipts, separating self-mention",
         "exit": 0,
         "passed": true,
-        "tail": "{\"names\": 141, \"citingFiles\": 191, \"selfMention\": 4, \"selfLink\": 0, \"passed\": true}"
+        "tail": "{\"names\": 141, \"citingFiles\": 192, \"selfMention\": 4, \"selfLink\": 0, \"passed\": true}"
       },
       "nameDateDirection": {
         "ran": true,
@@ -497,7 +497,7 @@
         "question": "each citing file is classified as link, another receipt, or prose",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 191, \"link\": 160, \"index\": 0, \"prose\": 1, \"passed\": true}"
+        "tail": "{\"files\": 192, \"link\": 161, \"index\": 0, \"prose\": 1, \"passed\": true}"
       },
       "inertSelectorShape": {
         "ran": true,
@@ -637,7 +637,7 @@
         "question": "the judgement record states its present before its dated history",
         "exit": 0,
         "passed": true,
-        "tail": "{\"currentAt\": 7, \"sectionsAt\": 47, \"passed\": true}"
+        "tail": "{\"disagreements\": [], \"passed\": true}"
       },
       "ruleLiveness": {
         "ran": true,
