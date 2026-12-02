@@ -388,6 +388,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g1-recheck-2026-12-02.json",
     "evaluations/records/YIC-procedure-executable-2026-12-02.json",
     "evaluations/records/YIC-unreachable-disclosure-2026-12-02.json",
+    "evaluations/records/YIC-gate-evidence-2026-12-02.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -855,7 +856,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 100
+                or observed.get("checksRun") != 101
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1476,6 +1477,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("mismatchedReceipts", 0) < 1
             ):
                 errors.append(f"the rename dependency reading lost its scope: {relative}")
+        if "YIC-gate-evidence" in relative_lower:
+            observed = data.get("observed", {})
+            # Every gate verdict must keep the evidence it rests on.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("missingCited")
+                or observed.get("citedButNotPass")
+            ):
+                errors.append(f"a gate\'s cited evidence is gone or failing: {relative}")
         if "YIC-unreachable-disclosure" in relative_lower:
             observed = data.get("observed", {})
             # A receipt that cannot be re-checked must say so where a reader looks.

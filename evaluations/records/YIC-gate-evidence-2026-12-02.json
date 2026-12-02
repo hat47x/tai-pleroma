@@ -1,0 +1,30 @@
+{
+  "schema": "tai.reference.yic-gate-evidence-recheck/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 re-checking each gate's cited receipts",
+  "command": "python integrations/tools/yic_gate_evidence_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-gate-evidence-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "gatesFound": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5"
+    ],
+    "citedReceipts": 10,
+    "missingCited": [],
+    "citedButNotPass": [],
+    "allGatesHaveEvidence": true,
+    "finding": "§2のゲート表は**5ゲート**について、**計10件のreceipt**を根拠にしている。**見つからない根拠0件**、**PASSでない根拠0件**。**G1は前節で再点検したが、G2〜G5の根拠は2026-11-11以降確かめていない。****根拠のreceiptが消えていれば、判定は支持されているように見えたまま支持を失う。****TAIは判定をせず、根拠が在ることだけを確かめる。**"
+  },
+  "scope": "Checks that each gate row's cited receipts still exist and report PASS. It does not judge whether the verdict is correct, and it does not decide any gate."
+}
