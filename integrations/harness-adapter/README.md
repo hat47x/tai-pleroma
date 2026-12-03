@@ -361,6 +361,20 @@ go build -o /tmp/harness-adapter ./cmd/harness-adapter
 
 Task JSONは `Task` 型そのまま。Prompt・Pins・ContextRefs・Tools・Skills・Limitsを持つ。
 
+### 環境変数を明示する起動（任意）
+
+通常起動では従来どおり親の環境変数を継承する。親から不要な環境変数を渡したくない試行では、`-replace-env` と `-pass-env` を使う。後者には**変数名だけ**を指定する。値は起動元の環境から一度取得し、Task JSONや引数に書かない。
+
+```bash
+/tmp/harness-adapter -task task.json -real -adapters dsh-headless \
+  -replace-env -pass-env PATH,HOME,DEEPSEEK_API_KEY -out report.json
+```
+
+上の変数はLinuxでのDSH向けの例であり、実際に必要な変数はHarness・認証経路・OSごとに確認する。指定した変数が存在しない場合は起動前に停止する。空の集合も指定できる。明示環境モードは一つのAdapterだけを実行し、従来の自動追加されるdirect-control腕を含めない。対照腕は別起動にする。Version ProbeとTask起動に同じ環境を適用し、Runner単位とExecSpec単位の明示指定が競合した場合は拒否する。
+
+これは親環境の継承を抑える機能であり、実OS隔離、実行ファイルの探索経路、認証設定の読取り、子Tool、MCP、IPC、Networkやモデルへの実送出を保証しない。GoやOSが必須変数を補完する場合もある。実Harnessの資格化は #168 のG0/G1/G2で別途確認する。明示モードでもHarnessのstdout/stderrや応答本文に機密情報がないことを保証するものではない。実試験は合成値で行い、未確認のログを公開しない。
+
+
 ## 9. 変更するときの規則
 
 - `ContractVersion` を上げるのは、欄の**意味**が変わったときだけ。欄追加は上げない。
