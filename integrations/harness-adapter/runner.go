@@ -20,8 +20,13 @@ type ExecSpec struct {
 	Dir string `json:"dir,omitempty"`
 	// Stdin is the exact bytes fed to the process.
 	Stdin []byte `json:"-"`
-	// Env is the extra environment, as KEY=VALUE. Secrets are never recorded.
+	// Env contains KEY=VALUE entries. By default they extend the parent environment.
+	// When ReplaceEnv is true, only these entries are requested for the child.
+	// Do not serialize specs containing credentials or other protected values.
 	Env []string `json:"env,omitempty"`
+	// ReplaceEnv opts out of parent environment inheritance. OS-required entries
+	// may still be supplied by Go; this does not implement OS or network isolation.
+	ReplaceEnv bool `json:"replaceEnv,omitempty"`
 	// Timeout bounds the process.
 	Timeout time.Duration `json:"-"`
 }
@@ -62,7 +67,9 @@ func (ProcessRunner) Exec(ctx context.Context, spec ExecSpec) (ExecResult, error
 	if spec.Dir != "" {
 		cmd.Dir = spec.Dir
 	}
-	if len(spec.Env) > 0 {
+	if spec.ReplaceEnv {
+		cmd.Env = append([]string{}, spec.Env...)
+	} else if len(spec.Env) > 0 {
 		cmd.Env = append(os.Environ(), spec.Env...)
 	}
 	if spec.Stdin != nil {
