@@ -51,10 +51,22 @@ type Runner interface {
 }
 
 // ProcessRunner is the real runner.
-type ProcessRunner struct{}
+type ProcessRunner struct {
+	// Environment, when non-nil, is the caller's complete requested child
+	// environment for every Exec (including probes). An empty non-nil slice
+	// requests no inherited variables. It is not an OS isolation boundary.
+	Environment []string `json:"-"`
+}
 
 // Exec runs spec as a real child process.
-func (ProcessRunner) Exec(ctx context.Context, spec ExecSpec) (ExecResult, error) {
+func (r ProcessRunner) Exec(ctx context.Context, spec ExecSpec) (ExecResult, error) {
+	if r.Environment != nil {
+		if spec.ReplaceEnv || len(spec.Env) != 0 {
+			return ExecResult{}, errors.New("conflicting process environment specifications")
+		}
+		spec.ReplaceEnv = true
+		spec.Env = r.Environment
+	}
 	if len(spec.Argv) == 0 {
 		return ExecResult{}, errors.New("empty argv")
 	}
