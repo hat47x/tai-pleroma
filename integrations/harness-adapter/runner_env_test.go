@@ -49,3 +49,29 @@ func TestProcessRunnerEnvironmentChild(t *testing.T) {
 	os.Stdout.WriteString(output + os.Getenv("YIC_TEST_PUBLIC"))
 	os.Exit(0)
 }
+
+func TestProcessRunnerConfiguredEnvironment(t *testing.T) {
+	t.Setenv("YIC_TEST_PARENT_ONLY", "synthetic-parent")
+	t.Setenv("YIC_TEST_PUBLIC", "parent-public")
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	runner := ProcessRunner{Environment: []string{"YIC_TEST_PUBLIC=selected-public"}}
+	for _, label := range []string{"probe", "run"} {
+		t.Run(label, func(t *testing.T) {
+			got, err := runner.Exec(context.Background(), ExecSpec{Argv: []string{exe, "-test.run=^TestProcessRunnerEnvironmentChild$", "--", "yic-env-probe"}})
+			if err != nil || got.ExitCode != 0 || strings.TrimSpace(string(got.Stdout)) != "parent=false public=selected-public" {
+				t.Fatal("configured environment was not applied")
+			}
+		})
+	}
+	for _, spec := range []ExecSpec{
+		{Argv: []string{exe}, Env: []string{"YIC_TEST_PARENT_ONLY=unexpected"}},
+		{Argv: []string{exe}, ReplaceEnv: true},
+	} {
+		if _, err := runner.Exec(context.Background(), spec); err == nil {
+			t.Fatal("conflicting environment was not rejected")
+		}
+	}
+}
