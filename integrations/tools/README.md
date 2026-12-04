@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（253件）。
+生成対象: `integrations/tools` の `*.py`（254件）。
 
-### YIC（分析・点検）（158件）
+### YIC（分析・点検）（159件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -188,6 +188,7 @@ python integrations/tools/run_suite.py \
 | `yic_share_guard_probe.py` | Check what SUI does when the action is `share`: the closest thing it has to disclosure. |
 | `yic_sibling_declaration_check.py` | Which analysis checks can run on a host with no sibling checkouts, measured by running them. |
 | `yic_sibling_dependency_check.py` | Find, per analysis check, which sibling repository it needs. |
+| `yic_six_no_sibling.py` | Record §6.1.66: docIntegrity genuinely needs the sibling; my earlier conclusion was wrong. |
 | `yic_skip_disclosure_check.py` | Check that receipts reporting test runs do not hide a skip behind a pass. |
 | `yic_status_line_check.py` | Check that every YI document states what it is, in a predictable place. |
 | `yic_step_review.py` | Ask Step 3.7 (architect role) whether the YI work has an honest stopping point. |
