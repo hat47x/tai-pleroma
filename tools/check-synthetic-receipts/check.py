@@ -401,6 +401,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-six-no-sibling-2026-12-04.json",
     "evaluations/records/YIC-g4-counts-2026-12-04.json",
     "evaluations/records/YIC-g4-c2-2026-12-04.json",
+    "evaluations/records/YIC-g4-c4-2026-12-05.json",
+    "evaluations/records/YIC-g4-evidence-kinds-2026-12-05.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -868,7 +870,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 113
+                or observed.get("checksRun") != 115
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1496,6 +1498,22 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-g4-evidence-kinds" in relative_lower:
+            observed = data.get("observed", {})
+            # The packet must show which verdicts are measured and which are prose.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("criteriaMissing")
+                or observed.get("distinguishesMeasuredFromProse") is not True
+            ):
+                errors.append(f"the G4 packet hides its evidence kinds: {relative}")
+        if "YIC-g4-c4" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("c4HasADocumentedConstraint") is not True
+            ):
+                errors.append(f"the C4 non-goal is no longer documented: {relative}")
         if "YIC-g4-c2" in relative_lower:
             observed = data.get("observed", {})
             # C2 was not measurable here; the receipt must keep saying so.
