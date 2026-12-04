@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（255件）。
+生成対象: `integrations/tools` の `*.py`（256件）。
 
-### YIC（分析・点検）（160件）
+### YIC（分析・点検）（161件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -118,6 +118,7 @@ python integrations/tools/run_suite.py \
 | `yic_folder_index_check.py` | Check every top-level folder whose documents should be indexed. |
 | `yic_g1_packet_readiness.py` | Check that the G1 packet is ready for a decision, not that it has been decided. |
 | `yic_g1_recheck.py` | Re-verify the G1 packet against the current tree. |
+| `yic_g4_c2_measurement.py` | The declaration match is unreliable, so C2 is NOT measured. |
 | `yic_g4_packet_counts.py` | Check that the G4 packet's danger-unit table agrees with the current measurement. |
 | `yic_gate_citation_check.py` | Check that a gate document's citations match what each receipt actually claims. |
 | `yic_gate_evidence_check.py` | Re-verify the five gates' cited evidence against the current tree. |
