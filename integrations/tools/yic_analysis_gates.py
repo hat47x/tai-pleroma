@@ -280,6 +280,8 @@ PORTABLE_CHECKS = (
      "the packet's five checkable numbers match the receipts that record them"),
     ("g1DecisionReadiness", "yic_g1_decision_readiness.py",
      "one consolidated verdict: G1's material is intact and undecided"),
+    ("currentStateCompleteness", "yic_current_state_completeness.py",
+     "the current-state block states the actionable fact and is not stale"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
