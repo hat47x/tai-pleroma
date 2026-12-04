@@ -407,6 +407,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g1-evidence-classification-2026-12-05.json",
     "evaluations/records/YIC-g1-numeric-claims-2026-12-05.json",
     "evaluations/records/YIC-g1-decision-ready-2026-12-05.json",
+    "evaluations/records/YIC-current-state-completeness-2026-12-05.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -874,7 +875,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 119
+                or observed.get("checksRun") != 120
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1502,6 +1503,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-current-state-completeness" in relative_lower:
+            observed = data.get("observed", {})
+            # The section that promises 'read only this' must carry the actionable fact.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("statesWhetherG1IsDecisionReady") is not True
+                or observed.get("withinTolerance") is not True
+            ):
+                errors.append(f"the current-state block lost its actionable fact: {relative}")
         if "YIC-g1-decision-ready" in relative_lower:
             observed = data.get("observed", {})
             # The consolidated verdict must stay decision-ready, with nothing failing.
