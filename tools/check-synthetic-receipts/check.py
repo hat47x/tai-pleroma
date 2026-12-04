@@ -403,6 +403,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g4-c2-2026-12-04.json",
     "evaluations/records/YIC-g4-c4-2026-12-05.json",
     "evaluations/records/YIC-g4-evidence-kinds-2026-12-05.json",
+    "evaluations/records/YIC-g1-option-premises-2026-12-05.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -870,7 +871,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 115
+                or observed.get("checksRun") != 116
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1498,6 +1499,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-g1-option-premises" in relative_lower:
+            observed = data.get("observed", {})
+            # An option must not assert a premise its own receipt refutes.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("premisesStillAsserted")
+                or not all((observed.get("selfTest") or {}).values())
+            ):
+                errors.append(f"a G1 option asserts a refuted premise: {relative}")
         if "YIC-g4-evidence-kinds" in relative_lower:
             observed = data.get("observed", {})
             # The packet must show which verdicts are measured and which are prose.
