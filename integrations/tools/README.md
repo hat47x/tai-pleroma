@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（261件）。
+生成対象: `integrations/tools` の `*.py`（262件）。
 
-### YIC（分析・点検）（166件）
+### YIC（分析・点検）（167件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -116,6 +116,7 @@ python integrations/tools/run_suite.py \
 | `yic_exhaustion_claim_check.py` | Check whether doc 53's "nothing further can be done" claim is still true. |
 | `yic_folder_index.py` | Generate a directory index for any top-level folder, from each document's heading. |
 | `yic_folder_index_check.py` | Check every top-level folder whose documents should be indexed. |
+| `yic_g1_decision_readiness.py` | One consolidated readiness verdict for the Owner: is G1's material decision-ready right now? |
 | `yic_g1_evidence_classification.py` | Verify that the G1 packet's §5 evidence classification matches the evidence receipt, and that |
 | `yic_g1_numeric_claims.py` | Verify the G1 packet's numeric claims against the receipts that record them. |
 | `yic_g1_option_premises.py` | Check that no G1 option asserts a premise that the packet's own evidence receipt refutes. |
