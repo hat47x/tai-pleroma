@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（263件）。
+生成対象: `integrations/tools` の `*.py`（264件）。
 
-### YIC（分析・点検）（168件）
+### YIC（分析・点検）（169件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -216,6 +216,7 @@ python integrations/tools/run_suite.py \
 | `yic_tei_readonly_cli_baseline.py` | Run the TEI read-only CLI baseline the YIC ticket lists as an unexecuted example. |
 | `yic_tei_rooted_source.py` | Run the rooted-source boundary tests on both hosts and record the difference. |
 | `yic_tei_selfbuild_observations.py` | Run the linux-pinned self-build observation tests on an actual linux host. |
+| `yic_terminal_state.py` | Record §6.1.76: the terminal state — what TAI has completed and what awaits whose decision. |
 | `yic_tool_index.py` | Generate a tool index from each tool's own docstring, and check it stays complete. |
 | `yic_tool_index_freshness.py` | Check that the generated block in the README matches the tools on disk. |
 | `yic_tool_routing_check.py` | Record which YI tools need a product checkout, so a reader knows what a suite run covers. |
