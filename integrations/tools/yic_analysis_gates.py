@@ -272,6 +272,8 @@ PORTABLE_CHECKS = (
      "the non-goal C4 cites is documented verbatim in doc 20"),
     ("g4EvidenceKinds", "yic_g4_evidence_kinds.py",
      "the packet shows which of the five criteria are measured and which are prose"),
+    ("g1OptionPremises", "yic_g1_option_premises.py",
+     "no G1 option asserts a premise that its own cited receipt refutes"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
