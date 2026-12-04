@@ -112,7 +112,7 @@
         "question": "SHO carries the commits and files the plan assumes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"commits\": 354, \"tracked\": 129, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-04\", \"doc21PremiseHolds\": false, \"passed\": true}"
+        "tail": "{\"commits\": 355, \"tracked\": 130, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-04\", \"doc21PremiseHolds\": false, \"passed\": true}"
       },
       "stage3Inventory": {
         "ran": true,
@@ -385,7 +385,7 @@
         "question": "the messages the guard evaluation relies on are the ones the checker reports",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checkerPassed\": false, \"known\": 2, \"absent\": 0, \"passed\": true}"
+        "tail": "{\"checkerPassed\": true, \"known\": 2, \"absent\": 0, \"passed\": true}"
       },
       "pathResolution": {
         "ran": true,
@@ -455,14 +455,14 @@
         "question": "which analysis checks read a sibling checkout, and which siblings",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checks\": 111, \"needSibling\": 29, \"siblings\": [\"eki-control\", \"mmi-format\", \"sei-knowledge\", \"sho-composer\", \"sui-\", \"sui-sensemaking\", \"tai-wer\", \"tei-platform\"], \"passed\": true}"
+        "tail": "{\"checks\": 111, \"needSibling\": 23, \"siblings\": [\"sho-composer\", \"sui-\", \"sui-sensemaking\", \"tei-platform\"], \"passed\": true}"
       },
       "sectionProperties": {
         "ran": true,
         "question": "each appended doc section cites a receipt and states its limit",
         "exit": 0,
         "passed": true,
-        "tail": "{\"subsections\": 193, \"withoutReceipt\": 126, \"withoutLimit\": 136, \"bothMissing\": 84, \"passed\": true}"
+        "tail": "{\"subsections\": 201, \"withoutReceipt\": 134, \"withoutLimit\": 144, \"bothMissing\": 92, \"passed\": true}"
       },
       "nameDateVerdict": {
         "ran": true,
@@ -511,7 +511,7 @@
         "question": "renaming the two selectors makes the rules live and passing",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"inert\": null, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"inert\": null, \"passed\": true}"
       },
       "artifactSchemaBaseline": {
         "ran": true,
@@ -532,7 +532,7 @@
         "question": "narrowing the single-artifact rules resolves the three aggregate receipts",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"blocking\": 1, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"blocking\": 0, \"passed\": true}"
       },
       "anyProjectionProbe": {
         "ran": true,
@@ -553,35 +553,35 @@
         "question": "narrowing each save-plan rule to receipts that record its fields resolves five",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "targetAssemblerScope": {
         "ran": true,
         "question": "narrowing the target and assembler rules resolves eight",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "consumerCount": {
         "ran": true,
         "question": "each product's consumer runs its own test count and writes nothing",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "etagAuthScope": {
         "ran": true,
         "question": "the ETag and auth rules apply only to receipts that record their fields",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "schemaResolvable": {
         "ran": true,
         "question": "the schema rule applies only to receipts whose recorded bytes are present",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "ruleTwins": {
         "ran": true,
@@ -630,7 +630,7 @@
         "question": "every check that needs a sibling declares that need",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checks\": 111, \"referencing\": 23, \"declared\": 21, \"undeclared\": 7, \"passed\": true}"
+        "tail": "{\"checks\": 111, \"referencing\": 23, \"declared\": 26, \"undeclared\": 5, \"passed\": true}"
       },
       "currentState": {
         "ran": true,
@@ -700,7 +700,7 @@
         "question": "every heading in the judgement record has an index entry",
         "exit": 0,
         "passed": true,
-        "tail": "{\"narrative\": 10, \"subsections\": 193, \"entries\": 203, \"unlisted\": 0, \"fresh\": true}"
+        "tail": "{\"narrative\": 10, \"subsections\": 201, \"entries\": 211, \"unlisted\": 0, \"fresh\": true}"
       },
       "coreOnlyCiProbe": {
         "ran": true,
@@ -735,14 +735,14 @@
         "question": "all eight hardcoded dependencies disagree with the declaration",
         "exit": 0,
         "passed": true,
-        "tail": "{\"declared\": 66, \"hardcoded\": 8, \"disagreements\": 8, \"passed\": true}"
+        "tail": "{\"declared\": 111, \"hardcoded\": 8, \"disagreements\": 8, \"passed\": true}"
       },
       "wslHost": {
         "ran": true,
         "question": "WSL's HOME is intermittently broken on this host, so shareGuard cannot be driven here",
         "exit": 0,
         "passed": true,
-        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.7, \"tempSeconds\": 0.3, \"driveMatters\": false, \"passed\": true}"
+        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.2, \"tempSeconds\": 0.2, \"driveMatters\": false, \"passed\": true}"
       },
       "disputedDependencies": {
         "ran": true,
@@ -777,7 +777,7 @@
         "question": "running the checker with the dead rules made live",
         "exit": 0,
         "passed": true,
-        "tail": "{\"known\": 2, \"resolved\": 0, \"blocking\": 1, \"whenEmptied\": 3, \"inert\": 0, \"passed\": true}"
+        "tail": "{\"known\": 2, \"resolved\": 0, \"blocking\": 0, \"whenEmptied\": 2, \"inert\": 0, \"passed\": true}"
       },
       "deadRuleFields": {
         "ran": true,

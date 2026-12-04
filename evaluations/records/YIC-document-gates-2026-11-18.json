@@ -173,7 +173,7 @@
         "question": "a document's numbered subsections ascend without gaps or letter suffixes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"headings\": 197, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
+        "tail": "{\"headings\": 205, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
       },
       "numberingSpan": {
         "ran": true,
