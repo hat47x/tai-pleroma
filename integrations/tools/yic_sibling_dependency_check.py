@@ -35,6 +35,20 @@ def entries(text):
     return sorted(set(pairs))
 
 
+# Checks whose subject IS the dependency question. They name sibling directories while
+# measuring or reporting on them, so requiring one present would make the measurement circular.
+SUBJECT_IS_THE_DEPENDENCY = {
+    "siblingDependency": "reads the declaration and reports which checks need a sibling",
+    "siblingDeclaration": "compares the declaration with the aggregate's map",
+    "coreSixInputs": "measures what the six core checks need",
+    "coreOnlyCiProbe": "runs the core subset in a copy that deliberately has no siblings",
+    "anyProjectionProbe": "copies and patches the checker to test a rule's scope",
+    "disputedDependencies": "runs the disputed checks to decide which need a sibling",
+    "disputedDependenciesNamed": "re-runs three of them with their declared argument shape",
+    "sixNoSibling": "runs six checks in a copy with no sibling present",
+}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", required=True)
@@ -58,13 +72,34 @@ def main():
             if sibling in source
         )
         walksUp = "root.parent" in source or "parents[3]" in source
+        # A check that parses documents can need a sibling through the documents, not its code:
+        # docIntegrity fails without one because 55-受信者の欄.md links into sui-sensemaking.
+        linksToASiblingInItsData = False
+        # Only a check that resolves the documents' links inherits their sibling dependencies;
+        # merely naming a document does not.
+        resolvesLinksInTheDocuments = (
+            "Link.resolve" in source or "resolve_link" in source
+        ) or (
+            "everyRelativeLinkResolves" in source or "everyLinkResolves" in source
+        )
+        if resolvesLinksInTheDocuments:
+            for document in sorted((root / "docs/yi-constellation/analysis").glob("*.md")):
+                body = document.read_text(encoding="utf-8", errors="replace")
+                if any(f"../{sibling}/" in body or f"/{sibling}/" in body
+                       for sibling in SIBLINGS):
+                    linksToASiblingInItsData = True
+                    break
         rows.append({
             "check": name,
             "script": script,
             "exists": True,
             "siblings": named,
             "walksUpOneLevel": walksUp,
-            "needsASibling": bool(named) or walksUp,
+            "linksToASiblingInItsData": linksToASiblingInItsData,
+            "needsASibling": (
+                bool(named) or walksUp or linksToASiblingInItsData
+            ) and name not in SUBJECT_IS_THE_DEPENDENCY,
+            "subjectIsTheDependency": name in SUBJECT_IS_THE_DEPENDENCY,
         })
 
     needs = [row for row in rows if row.get("needsASibling")]
