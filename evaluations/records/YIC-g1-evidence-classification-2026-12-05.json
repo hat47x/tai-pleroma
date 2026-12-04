@@ -1,0 +1,78 @@
+{
+  "schema": "tai.reference.yic-g1-evidence-classification/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-05",
+  "host": "Windows with Python 3.12 comparing the G1 packet's evidence prose with its receipt",
+  "command": "python integrations/tools/yic_g1_evidence_classification.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g1-evidence-classification-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "evidenceReceipt": "evaluations/records/YI-g1-evidence-2026-11-11.json",
+    "decisions": [
+      {
+        "id": "D1",
+        "hasObservation": true,
+        "observationCount": 2,
+        "citedEvidenceCount": 3,
+        "citedButMissing": []
+      },
+      {
+        "id": "D2",
+        "hasObservation": false,
+        "observationCount": 0,
+        "citedEvidenceCount": 2,
+        "citedButMissing": []
+      },
+      {
+        "id": "D3",
+        "hasObservation": true,
+        "observationCount": 1,
+        "citedEvidenceCount": 3,
+        "citedButMissing": []
+      },
+      {
+        "id": "D4",
+        "hasObservation": true,
+        "observationCount": 2,
+        "citedEvidenceCount": 3,
+        "citedButMissing": []
+      },
+      {
+        "id": "D5",
+        "hasObservation": false,
+        "observationCount": 0,
+        "citedEvidenceCount": 2,
+        "citedButMissing": []
+      },
+      {
+        "id": "D6",
+        "hasObservation": true,
+        "observationCount": 1,
+        "citedEvidenceCount": 2,
+        "citedButMissing": []
+      }
+    ],
+    "withObservationPerTheReceipt": [
+      "D1",
+      "D3",
+      "D4",
+      "D6"
+    ],
+    "documentOnlyPerTheReceipt": [
+      "D2",
+      "D5"
+    ],
+    "proseFound": true,
+    "proseLineExcerpt": "うち、**D1（2件）・D3（1件）・D4（2件）・D6（1件）が",
+    "proseDisagreements": [],
+    "citedEvidenceMissing": [],
+    "decisionsWithNoCitedEvidence": [],
+    "finding": "G1の証拠点検のreceiptでは、**観測を持つ判断は['D1', 'D3', 'D4', 'D6']**、**文書だけの判断は['D2', 'D5']**である。パケット§5の散文: 観測['D1', 'D3', 'D4', 'D6']・文書['D2', 'D5']。**食い違い0件**。**引用された証拠のうち、ファイルが見つからないもの0件**。**証拠を1件も挙げていない判断0件**（[]）。**Ownerが読むのは散文と表であり、receiptの分類が正しいとは限らない。**"
+  },
+  "scope": "Compares the packet's one prose sentence about which decisions hold observations with the receipt's per-decision flags, and checks that cited evidence files exist. It does not judge whether the observations are sufficient."
+}
