@@ -262,6 +262,8 @@ PORTABLE_CHECKS = (
      "seven of the eight disputed dependencies run standalone, one declares a sibling"),
     ("disputedDependenciesNamed", "yic_disputed_dependencies_named.py",
      "the three apparent dependency failures were a calling error"),
+    ("sixNoSibling", "yic_six_no_sibling.py",
+     "with no sibling present, five core checks run and docIntegrity fails on a cross-repo link"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

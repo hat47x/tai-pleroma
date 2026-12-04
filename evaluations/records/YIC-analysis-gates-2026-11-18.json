@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "host": "Windows with Python 3.12 running the analysis checks together",
   "command": "python integrations/tools/yic_analysis_gates.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-analysis-gates-2026-11-18.json",
   "result": "PASS",
@@ -12,9 +12,9 @@
     "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
   },
   "observed": {
-    "checksRequested": 110,
+    "checksRequested": 111,
     "coreOnly": false,
-    "checksRun": 110,
+    "checksRun": 111,
     "results": {
       "candidateFields": {
         "ran": true,
@@ -49,7 +49,7 @@
         "question": "the analysis files are indexed and their links resolve",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 56, \"links\": 742, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
+        "tail": "{\"files\": 56, \"links\": 743, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
       },
       "deckFigures": {
         "ran": true,
@@ -70,7 +70,7 @@
         "question": "each of the five danger units has evidence",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receipts\": 484, \"units\": {\"permissionDeviation\": 17, \"delegationRefusal\": 41, \"permissionExpiry\": 45, \"verificationFailure\": 62, \"publicationRefusal\": 18}, \"withoutEvidence\": [], \"passed\": true}"
+        "tail": "{\"receipts\": 485, \"units\": {\"permissionDeviation\": 17, \"delegationRefusal\": 41, \"permissionExpiry\": 45, \"verificationFailure\": 63, \"publicationRefusal\": 18}, \"withoutEvidence\": [], \"passed\": true}"
       },
       "acceptanceAuthority": {
         "ran": true,
@@ -112,7 +112,7 @@
         "question": "SHO carries the commits and files the plan assumes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"commits\": 299, \"tracked\": 125, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-03\", \"doc21PremiseHolds\": false, \"passed\": true}"
+        "tail": "{\"commits\": 354, \"tracked\": 129, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-04\", \"doc21PremiseHolds\": false, \"passed\": true}"
       },
       "stage3Inventory": {
         "ran": true,
@@ -161,7 +161,7 @@
         "question": "every receipt writer computes its verdict rather than asserting one",
         "exit": 0,
         "passed": true,
-        "tail": "{\"tools\": 189, \"writers\": 189, \"fixedVerdicts\": [], \"passed\": true}"
+        "tail": "{\"tools\": 190, \"writers\": 190, \"fixedVerdicts\": [], \"passed\": true}"
       },
       "claimCeiling": {
         "ran": true,
@@ -259,14 +259,14 @@
         "question": "both receipt naming families state a measured half and a limit half",
         "exit": 0,
         "passed": true,
-        "tail": "{\"yi\": 33, \"yic\": 163, \"withoutMeasured\": 0, \"withoutLimit\": 0, \"passed\": true}"
+        "tail": "{\"yi\": 33, \"yic\": 164, \"withoutMeasured\": 0, \"withoutLimit\": 0, \"passed\": true}"
       },
       "countAgreement": {
         "ran": true,
         "question": "each aggregate's check count matches what the checker expects",
         "exit": 0,
         "passed": true,
-        "tail": "{\"rows\": 3, \"disagreements\": [], \"each\": [[\"yic_document_gates.py\", 28, 28], [\"yic_analysis_gates.py\", 110, 110], [\"yi_receipt_quality.py\", 5, 5]], \"passed\": true}"
+        "tail": "{\"rows\": 3, \"disagreements\": [], \"each\": [[\"yic_document_gates.py\", 28, 28], [\"yic_analysis_gates.py\", 111, 111], [\"yi_receipt_quality.py\", 5, 5]], \"passed\": true}"
       },
       "inertRemainder": {
         "ran": true,
@@ -287,7 +287,7 @@
         "question": "how many real receipts carry a commit, against the proposal to require one",
         "exit": 0,
         "passed": true,
-        "tail": "{\"real\": 392, \"withCommit\": 59, \"withoutCommit\": 333, \"passed\": true}"
+        "tail": "{\"real\": 393, \"withCommit\": 59, \"withoutCommit\": 334, \"passed\": true}"
       },
       "citationDates": {
         "ran": true,
@@ -301,7 +301,7 @@
         "question": "whether receipts written now still cite a local checkout path",
         "exit": 0,
         "passed": true,
-        "tail": "{\"recent\": 112, \"citing\": 0, \"missing\": 0, \"passed\": true}"
+        "tail": "{\"recent\": 113, \"citing\": 0, \"missing\": 0, \"passed\": true}"
       },
       "annotationReadiness": {
         "ran": true,
@@ -378,7 +378,7 @@
         "question": "how many receipts cite an artifact path that no longer exists here",
         "exit": 0,
         "passed": true,
-        "tail": "{\"cited\": 325, \"inside\": 295, \"outside\": 30, \"exists\": 292, \"missing\": 33, \"passed\": true}"
+        "tail": "{\"cited\": 326, \"inside\": 296, \"outside\": 30, \"exists\": 293, \"missing\": 33, \"passed\": true}"
       },
       "assertionAgreement": {
         "ran": true,
@@ -441,28 +441,28 @@
         "question": "the document aggregate is reached in CI and the analysis aggregate's reason is recorded",
         "exit": 0,
         "passed": true,
-        "tail": "{\"scripts\": 139, \"runByCI\": 29, \"neverRun\": 110, \"aggregates\": {\"documentGates\": true, \"analysisGates\": false}, \"passed\": true}"
+        "tail": "{\"scripts\": 140, \"runByCI\": 29, \"neverRun\": 111, \"aggregates\": {\"documentGates\": true, \"analysisGates\": false}, \"passed\": true}"
       },
       "ciPortableSubset": {
         "ran": true,
         "question": "the analysis checks that need no sibling checkout are separated for CI",
         "exit": 0,
         "passed": true,
-        "tail": "{\"core\": 16, \"needSiblings\": 94, \"document\": 29, \"passed\": true}"
+        "tail": "{\"core\": 16, \"needSiblings\": 95, \"document\": 29, \"passed\": true}"
       },
       "siblingDependency": {
         "ran": true,
         "question": "which analysis checks read a sibling checkout, and which siblings",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checks\": 110, \"needSibling\": 28, \"siblings\": [\"eki-control\", \"mmi-format\", \"sei-knowledge\", \"sho-composer\", \"sui-\", \"sui-sensemaking\", \"tai-wer\", \"tei-platform\"], \"passed\": true}"
+        "tail": "{\"checks\": 111, \"needSibling\": 29, \"siblings\": [\"eki-control\", \"mmi-format\", \"sei-knowledge\", \"sho-composer\", \"sui-\", \"sui-sensemaking\", \"tai-wer\", \"tei-platform\"], \"passed\": true}"
       },
       "sectionProperties": {
         "ran": true,
         "question": "each appended doc section cites a receipt and states its limit",
         "exit": 0,
         "passed": true,
-        "tail": "{\"subsections\": 188, \"withoutReceipt\": 122, \"withoutLimit\": 131, \"bothMissing\": 80, \"passed\": true}"
+        "tail": "{\"subsections\": 193, \"withoutReceipt\": 126, \"withoutLimit\": 136, \"bothMissing\": 84, \"passed\": true}"
       },
       "nameDateVerdict": {
         "ran": true,
@@ -588,7 +588,7 @@
         "question": "every duplicated rule block is narrowed consistently",
         "exit": 0,
         "passed": true,
-        "tail": "{\"selectors\": 342, \"duplicated\": 11, \"partial\": 0, \"passed\": true}"
+        "tail": "{\"selectors\": 343, \"duplicated\": 11, \"partial\": 0, \"passed\": true}"
       },
       "artifactHistory": {
         "ran": true,
@@ -609,14 +609,14 @@
         "question": "the judgement record's counterexample numbers match the current tree",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receipts\": 484, \"declaring\": 463, \"refusing\": 22, \"stale\": true, \"passed\": true}"
+        "tail": "{\"receipts\": 485, \"declaring\": 464, \"refusing\": 22, \"stale\": true, \"passed\": true}"
       },
       "datedCounts": {
         "ran": true,
         "question": "which counts in the judgement record no longer match the tree",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receipts\": 484, \"real\": 376, \"analysisChecks\": 110, \"claims\": 2, \"passed\": true}"
+        "tail": "{\"receipts\": 485, \"real\": 377, \"analysisChecks\": 111, \"claims\": 2, \"passed\": true}"
       },
       "scopeClaimRefresh": {
         "ran": true,
@@ -630,7 +630,7 @@
         "question": "every check that needs a sibling declares that need",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checks\": 110, \"referencing\": 22, \"declared\": 21, \"undeclared\": 6, \"passed\": true}"
+        "tail": "{\"checks\": 111, \"referencing\": 23, \"declared\": 21, \"undeclared\": 7, \"passed\": true}"
       },
       "currentState": {
         "ran": true,
@@ -665,7 +665,7 @@
         "question": "the conclusion that no further evidence can be added is falsified",
         "exit": 0,
         "passed": true,
-        "tail": "{\"after\": 174, \"yic\": 163, \"yi\": 7, \"claimStillPresent\": true, \"passed\": true}"
+        "tail": "{\"after\": 175, \"yic\": 164, \"yi\": 7, \"claimStillPresent\": true, \"passed\": true}"
       },
       "g1Recheck": {
         "ran": true,
@@ -700,7 +700,7 @@
         "question": "every heading in the judgement record has an index entry",
         "exit": 0,
         "passed": true,
-        "tail": "{\"narrative\": 10, \"subsections\": 188, \"entries\": 198, \"unlisted\": 0, \"fresh\": true}"
+        "tail": "{\"narrative\": 10, \"subsections\": 193, \"entries\": 203, \"unlisted\": 0, \"fresh\": true}"
       },
       "coreOnlyCiProbe": {
         "ran": true,
@@ -742,7 +742,7 @@
         "question": "WSL's HOME is intermittently broken on this host, so shareGuard cannot be driven here",
         "exit": 0,
         "passed": true,
-        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.5, \"tempSeconds\": 0.5, \"driveMatters\": false, \"passed\": true}"
+        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.7, \"tempSeconds\": 0.3, \"driveMatters\": false, \"passed\": true}"
       },
       "disputedDependencies": {
         "ran": true,
@@ -758,12 +758,19 @@
         "passed": true,
         "tail": "{\"runsWithoutASibling\": [\"docIntegrity\", \"regenerationProbe\"], \"declaresSibling\": [\"claimCeiling\"], \"passed\": true}"
       },
+      "sixNoSibling": {
+        "ran": true,
+        "question": "with no sibling present, five core checks run and docIntegrity fails on a cross-repo link",
+        "exit": 0,
+        "passed": true,
+        "tail": "{\"run\": [\"acceptanceAuthority\", \"citation\", \"g2Landing\", \"landingPaths\", \"shoActual\"], \"blocked\": [\"docIntegrity\"], \"passed\": true}"
+      },
       "ruleLiveness": {
         "ran": true,
         "question": "which rules can never fire because of case",
         "exit": 0,
         "passed": true,
-        "tail": "{\"selectors\": 345, \"inert\": 0, \"passed\": true}"
+        "tail": "{\"selectors\": 346, \"inert\": 0, \"passed\": true}"
       },
       "deadRuleImpact": {
         "ran": true,
