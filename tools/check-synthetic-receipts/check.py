@@ -404,6 +404,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g4-c4-2026-12-05.json",
     "evaluations/records/YIC-g4-evidence-kinds-2026-12-05.json",
     "evaluations/records/YIC-g1-option-premises-2026-12-05.json",
+    "evaluations/records/YIC-g1-evidence-classification-2026-12-05.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -871,7 +872,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 116
+                or observed.get("checksRun") != 117
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1499,6 +1500,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-g1-evidence-classification" in relative_lower:
+            observed = data.get("observed", {})
+            # The summary must agree with the receipt's per-decision observation flags.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("proseDisagreements")
+                or observed.get("citedEvidenceMissing")
+            ):
+                errors.append(f"the G1 evidence summary disagrees with its receipt: {relative}")
         if "YIC-g1-option-premises" in relative_lower:
             observed = data.get("observed", {})
             # An option must not assert a premise its own receipt refutes.

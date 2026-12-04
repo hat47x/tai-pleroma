@@ -274,6 +274,8 @@ PORTABLE_CHECKS = (
      "the packet shows which of the five criteria are measured and which are prose"),
     ("g1OptionPremises", "yic_g1_option_premises.py",
      "no G1 option asserts a premise that its own cited receipt refutes"),
+    ("g1EvidenceClassification", "yic_g1_evidence_classification.py",
+     "the packet's per-decision evidence summary agrees with the evidence receipt"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
