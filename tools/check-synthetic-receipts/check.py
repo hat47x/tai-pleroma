@@ -405,6 +405,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g4-evidence-kinds-2026-12-05.json",
     "evaluations/records/YIC-g1-option-premises-2026-12-05.json",
     "evaluations/records/YIC-g1-evidence-classification-2026-12-05.json",
+    "evaluations/records/YIC-g1-numeric-claims-2026-12-05.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -872,7 +873,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 117
+                or observed.get("checksRun") != 118
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1500,6 +1501,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-g1-numeric-claims" in relative_lower:
+            observed = data.get("observed", {})
+            # The packet's checkable numbers must match the receipts that record them.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("disagreements")
+            ):
+                errors.append(f"a G1 packet number disagrees with its receipt: {relative}")
         if "YIC-g1-evidence-classification" in relative_lower:
             observed = data.get("observed", {})
             # The summary must agree with the receipt's per-decision observation flags.

@@ -1,0 +1,75 @@
+{
+  "schema": "tai.reference.yic-g1-numeric-claims/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-05",
+  "host": "Windows with Python 3.12 checking the G1 packet's numbers against their receipts",
+  "command": "python integrations/tools/yic_g1_numeric_claims.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g1-numeric-claims-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "packet": "docs/yi-constellation/analysis/18-G1レビューパケット.md",
+    "numbersQuotedInThePacket": [
+      "0件",
+      "0箇所",
+      "10件",
+      "135コミット",
+      "15件",
+      "1件",
+      "25件",
+      "2件",
+      "3件",
+      "4件",
+      "5ファイル",
+      "60件",
+      "72ファイル",
+      "8箇所"
+    ],
+    "claimsChecked": 5,
+    "rows": [
+      {
+        "claim": "candidates",
+        "receipt": "evaluations/records/YI-g1-status-2026-11-11.json",
+        "receiptExists": true,
+        "recordedValue": 25,
+        "statedInPacket": true
+      },
+      {
+        "claim": "usagesOfTheCurrentWord",
+        "receipt": "evaluations/records/YI-naming-radius-2026-11-11.json",
+        "receiptExists": true,
+        "recordedValue": 8,
+        "statedInPacket": true
+      },
+      {
+        "claim": "filesTouchedByTheRename",
+        "receipt": "evaluations/records/YI-naming-radius-2026-11-11.json",
+        "receiptExists": true,
+        "recordedValue": 5,
+        "statedInPacket": true
+      },
+      {
+        "claim": "shoComposerTrackedFiles",
+        "receipt": "evaluations/records/YI-sho-actual-2026-11-11.json",
+        "receiptExists": true,
+        "recordedValue": 72,
+        "statedInPacket": true
+      },
+      {
+        "claim": "shoComposerCommits",
+        "receipt": "evaluations/records/YI-sho-actual-2026-11-11.json",
+        "receiptExists": true,
+        "recordedValue": 135,
+        "statedInPacket": true
+      }
+    ],
+    "disagreements": [],
+    "allClaimsAgree": true,
+    "finding": "G1パケットが引用する数は14種。**そのうちreceiptの欄と対応づけられる5件**を突き合わせた。**食い違い0件**。**Ownerが読むのは要約であり、receiptは出典である。****要約の数がreceiptと違えば、Ownerは誤った重みで判断する。**"
+  },
+  "scope": "Compares six numeric claims in the G1 packet with the receipt fields that record them. It covers only these six; other numbers in the packet are not checked."
+}
