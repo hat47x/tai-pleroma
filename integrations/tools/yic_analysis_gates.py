@@ -264,6 +264,8 @@ PORTABLE_CHECKS = (
      "the three apparent dependency failures were a calling error"),
     ("sixNoSibling", "yic_six_no_sibling.py",
      "with no sibling present, five core checks run and docIntegrity fails on a cross-repo link"),
+    ("g4Counts", "yic_g4_packet_counts.py",
+     "the G4 packet's danger-unit counts agree with the current measurement"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

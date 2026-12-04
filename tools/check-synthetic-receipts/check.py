@@ -399,6 +399,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-disputed-dependencies-2026-12-02.json",
     "evaluations/records/YIC-disputed-dependencies-named-2026-12-02.json",
     "evaluations/records/YIC-six-no-sibling-2026-12-04.json",
+    "evaluations/records/YIC-g4-counts-2026-12-04.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -866,7 +867,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 111
+                or observed.get("checksRun") != 112
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1494,6 +1495,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-g4-counts" in relative_lower:
+            observed = data.get("observed", {})
+            # The packet the Owner decides from must not quote stale danger counts.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("everyUnitAgrees") is not True
+            ):
+                errors.append(f"the G4 packet's danger counts drifted: {relative}")
         if "YIC-six-no-sibling" in relative_lower:
             observed = data.get("observed", {})
             # docIntegrity genuinely needs the sibling; five others do not.
