@@ -1,0 +1,32 @@
+{
+  "schema": "tai.reference.yic-g4-c2-unmeasured/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-04",
+  "host": "Windows with Python 3.12 attempting to measure C2 across five siblings",
+  "command": "python integrations/tools/yic_g4_c2_measurement.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g4-c2-2026-12-04.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "siblingsPresent": [
+      "tei-platform",
+      "sui-sensemaking",
+      "sei-cognition",
+      "eki-fabric",
+      "sho-composer"
+    ],
+    "siblingsAbsent": [],
+    "attemptsMade": 2,
+    "attemptOne": "danger word and lifecycle word in the same file",
+    "attemptOneProblem": "matched CHANGELOG.md and AGENTS.md, which are not sources of truth",
+    "attemptTwo": "a class/type/schema/table whose name contains a danger word",
+    "attemptTwoProblem": "matched `type Audit` inside Markdown prose and test files",
+    "c2IsMeasured": false,
+    "finding": "**C2（危険の検知に独立した正本・版・廃止の単位があるか）は、測れていない。****2通りの測り方を試し、どちらも別のものを測っていた。****1回目は危険語とライフサイクル語の同居を見て、CHANGELOGとAGENTS.mdに一致した。****2回目は危険語を含む型宣言を探して、Markdownの散文とテストファイルの`type Audit`に一致した。****どちらも『正本の宣言』ではない。** **テキストの一致は、規範的な宣言と単なる言及を区別できない。****したがって、パケットのC2『×』は、このホストでの実測に支えられていない。散文の判断のままである。**"
+  },
+  "scope": "Records that two text-pattern attempts did not measure C2 and why. It does not measure C2; a source-of-truth may exist and not be recognisable by these patterns. NOT RUN on this host: any comparison of declared normative records across the five products."
+}

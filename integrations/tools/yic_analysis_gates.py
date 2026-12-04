@@ -266,6 +266,8 @@ PORTABLE_CHECKS = (
      "with no sibling present, five core checks run and docIntegrity fails on a cross-repo link"),
     ("g4Counts", "yic_g4_packet_counts.py",
      "the G4 packet's danger-unit counts agree with the current measurement"),
+    ("g4C2Measurement", "yic_g4_c2_measurement.py",
+     "C2 could not be measured by text patterns, and is recorded as NOT RUN"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
