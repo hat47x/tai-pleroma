@@ -284,6 +284,8 @@ PORTABLE_CHECKS = (
      "the current-state block states the actionable fact and is not stale"),
     ("terminalState", "yic_terminal_state.py",
      "the handover states what TAI finished, what awaits a decision, and what is NOT RUN"),
+    ("handoverVerified", "yic_handover_verified.py",
+     "every claim in the handover still holds when re-run"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
