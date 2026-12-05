@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（266件）。
+生成対象: `integrations/tools` の `*.py`（267件）。
 
-### YIC（分析・点検）（171件）
+### YIC（分析・点検）（172件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -123,6 +123,7 @@ python integrations/tools/run_suite.py \
 | `yic_g1_option_premises.py` | Check that no G1 option asserts a premise that the packet's own evidence receipt refutes. |
 | `yic_g1_packet_readiness.py` | Check that the G1 packet is ready for a decision, not that it has been decided. |
 | `yic_g1_recheck.py` | Re-verify the G1 packet against the current tree. |
+| `yic_g1_recording_target.py` | Check that the post-G1 procedure's recording section (§9) can actually be filled in. |
 | `yic_g2_slots_check.py` | Check that the post-G1 procedure's tools exist under the names it gives, and that the numbers it |
 | `yic_g4_c2_measurement.py` | The declaration match is unreliable, so C2 is NOT measured. |
 | `yic_g4_c4_nongoal.py` | Measure C4: does creating a danger-detection product conflict with a documented non-goal? |
