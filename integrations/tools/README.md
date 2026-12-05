@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（265件）。
+生成対象: `integrations/tools` の `*.py`（266件）。
 
-### YIC（分析・点検）（170件）
+### YIC（分析・点検）（171件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -93,7 +93,7 @@ python integrations/tools/run_suite.py \
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
 | `yic_counterexample_refresh.py` | Re-measure the counterexamples in doc 53 §5, which carry dated numbers. |
-| `yic_current_state_completeness.py` | Check that the current-state block states what the Owner most needs: whether G1 is decision-ready. |
+| `yic_current_state_completeness.py` | Check that the current-state block names the handover, and keep the block's date current. |
 | `yic_current_state_position.py` | Make the current-state check verify the numbers the block states against live values. |
 | `yic_date_field_batch.py` | When did the `date` field become its current value? A bulk edit and a re-run differ here. |
 | `yic_dated_counts_check.py` | Find every remaining dated count claim in doc 53 that no longer matches the tree. |
@@ -123,6 +123,7 @@ python integrations/tools/run_suite.py \
 | `yic_g1_option_premises.py` | Check that no G1 option asserts a premise that the packet's own evidence receipt refutes. |
 | `yic_g1_packet_readiness.py` | Check that the G1 packet is ready for a decision, not that it has been decided. |
 | `yic_g1_recheck.py` | Re-verify the G1 packet against the current tree. |
+| `yic_g2_slots_check.py` | Check that the post-G1 procedure's tools exist under the names it gives, and that the numbers it |
 | `yic_g4_c2_measurement.py` | The declaration match is unreliable, so C2 is NOT measured. |
 | `yic_g4_c4_nongoal.py` | Measure C4: does creating a danger-detection product conflict with a documented non-goal? |
 | `yic_g4_evidence_kinds.py` | Check that the G4 packet states, per criterion, what kind of evidence its verdict rests on. |

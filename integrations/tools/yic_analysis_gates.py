@@ -286,6 +286,8 @@ PORTABLE_CHECKS = (
      "the handover states what TAI finished, what awaits a decision, and what is NOT RUN"),
     ("handoverVerified", "yic_handover_verified.py",
      "every claim in the handover still holds when re-run"),
+    ("g2Slots", "yic_g2_slots_check.py",
+     "the post-G1 procedure's tools exist and its slot numbers are current"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
