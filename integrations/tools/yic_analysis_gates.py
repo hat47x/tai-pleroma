@@ -288,6 +288,8 @@ PORTABLE_CHECKS = (
      "every claim in the handover still holds when re-run"),
     ("g2Slots", "yic_g2_slots_check.py",
      "the post-G1 procedure's tools exist and its slot numbers are current"),
+    ("g1RecordingTarget", "yic_g1_recording_target.py",
+     "where the G1 decision gets recorded exists, with the fields it asks for"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

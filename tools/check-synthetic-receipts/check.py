@@ -411,6 +411,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-terminal-state-2026-12-05.json",
     "evaluations/records/YIC-handover-verified-2026-12-05.json",
     "evaluations/records/YIC-g2-slots-2026-12-06.json",
+    "evaluations/records/YIC-g1-recording-target-2026-12-06.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -878,7 +879,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 123
+                or observed.get("checksRun") != 124
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1506,6 +1507,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-g1-recording-target" in relative_lower:
+            observed = data.get("observed", {})
+            # Where the decision gets recorded must exist, with the fields it asks for.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("recordingIsPossible") is not True
+                or observed.get("missingFields")
+            ):
+                errors.append(f"the G1 decision has nowhere to be recorded: {relative}")
         if "YIC-g2-slots" in relative_lower:
             observed = data.get("observed", {})
             # The procedure's tools and slot numbers must still be current.
