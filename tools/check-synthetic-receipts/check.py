@@ -409,6 +409,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g1-decision-ready-2026-12-05.json",
     "evaluations/records/YIC-current-state-completeness-2026-12-05.json",
     "evaluations/records/YIC-terminal-state-2026-12-05.json",
+    "evaluations/records/YIC-handover-verified-2026-12-05.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -876,7 +877,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 121
+                or observed.get("checksRun") != 122
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1504,6 +1505,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-handover-verified" in relative_lower:
+            observed = data.get("observed", {})
+            # Every claim in the handover must still hold when re-run.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("claimsThatDoNotHold")
+                or observed.get("claimsChecked", 0) < 7
+            ):
+                errors.append(f"a handover claim no longer holds: {relative}")
         if "YIC-terminal-state" in relative_lower:
             observed = data.get("observed", {})
             # The handover must keep saying what is decided and what is NOT RUN.

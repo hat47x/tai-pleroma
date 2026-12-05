@@ -76,10 +76,14 @@ def main():
 
     # The aggregate receipt is written by the run that this check is part of; while it is being
     # written it reports FAIL, which would make the checker look broken from inside its own run.
+    # Every receipt this run writes is excluded: while it is being written it reports FAIL,
+    # which would otherwise make the checker look broken from inside its own run.
     selfReceipts = (
         "YIC-analysis-gates-2026-11-18.json",
         "YIC-terminal-state-2026-12-05.json",
         "YIC-current-state-2026-12-02.json",
+        "YIC-handover-verified-2026-12-05.json",
+        "YIC-document-gates-2026-11-18.json",
     )
     blocking = [
         line for line in (payload.get("errors") or [])

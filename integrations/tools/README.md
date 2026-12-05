@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（264件）。
+生成対象: `integrations/tools` の `*.py`（265件）。
 
-### YIC（分析・点検）（169件）
+### YIC（分析・点検）（170件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -135,6 +135,7 @@ python integrations/tools/run_suite.py \
 | `yic_h_conditions_parser_check.py` | Check whether the harness adapter can observe H's two conditions. |
 | `yic_handoff_conditions_check.py` | Check that the handoff-condition document keeps the distinction it was written to make. |
 | `yic_handoff_stage_mapping.py` | Run SHO's cross-product handoff with and without a TEI checkout, and map the result onto I/R/P/T/C/H. |
+| `yic_handover_verified.py` | Record §6.1.77: the handover was verified, claim by claim. |
 | `yic_harness_evidence_check.py` | Check that the harness-adapter's evidence files are honest about what they ran. |
 | `yic_inert_remainder_check.py` | Check whether the two remaining inert selectors name a receipt that exists elsewhere. |
 | `yic_inert_selector_check.py` | Check that the seven selectors that reach nothing are dead, or missing a receipt. |
