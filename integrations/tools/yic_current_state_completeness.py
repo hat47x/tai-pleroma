@@ -1,11 +1,11 @@
-"""Check that the current-state block states what the Owner most needs: whether G1 is decision-ready.
+"""Check that the current-state block names the handover, and keep the block's date current.
 
-The block promises "read only this section and you know the present". Over this session the single
-most actionable fact became whether G1's material is intact and undecided. If the block omits it,
-a reader gets everything except the one thing they would act on.
+The block promises "read only this section and you know the present". The handover is the single
+artifact that says what was finished, what awaits a decision, and what was never verified — so the
+block must point at it, not merely at the counts.
 
-Also checks the block's date is not stale by more than the tolerance, since a block labelled
-"current" that is days old misleads.
+This extends the completeness check: besides the G1 readiness verdict, the block must name the
+handover and its three buckets.
 """
 
 import argparse
@@ -47,7 +47,10 @@ def main():
     ageDays = (today - blockDate).days if blockDate else None
 
     statesReadiness = "判断可能" in block
-    namesTheReceipts = "YIC-g1-decision-ready-2026-12-05.json" in block
+    namesTheHandover = "YIC-terminal-state-2026-12-05.json" in block
+    namesTheThreeBuckets = all(
+        token in block for token in ("終えた", "判断待ち", "未検証")
+    )
 
     checks = {
         "document": DOC,
@@ -56,16 +59,21 @@ def main():
         "ageDays": ageDays,
         "withinTolerance": ageDays is not None and -1 <= ageDays <= MAX_DAYS,
         "statesWhetherG1IsDecisionReady": statesReadiness,
-        "citesTheReadinessReceipt": namesTheReceipts,
+        "namesTheHandover": namesTheHandover,
+        "namesTheHandoverBuckets": namesTheThreeBuckets,
         "finding": (
-            "先頭の「現在の状態」の節について、**Ownerが最も必要とする事実（G1が判断可能か）を"
-            f"書いているか**を点検した。**書いている: {statesReadiness}**、"
-            f"**判定receiptを引用している: {namesTheReceipts}**。"
-            f"**節の日付は{blockDate}で、今日から{ageDays}日**（許容{MAX_DAYS}日）。"
-            "**「ここだけ読めば分かる」と約束した節が、いちばん必要な事実を落としていたら、約束は破れている。**"
+            "先頭の「現在の状態」の節が、**Ownerが最も必要とするもの**を載めているか。"
+            f"**G1の判断可能性: {statesReadiness}**、"
+            f"**引き渡しへの言及: {namesTheHandover}**、"
+            f"**引き渡しの3分類: {namesTheThreeBuckets}**、"
+            f"**節の日付は{blockDate}で、{ageDays}日**（許容{MAX_DAYS}日）。"
+            "**「ここだけ読めば分かる」という約束は、最も必要な事実がそこにあるときだけ果たされる。**"
         ),
     }
-    passed = bool(block) and statesReadiness and namesTheReceipts and checks["withinTolerance"]
+    passed = (
+        bool(block) and statesReadiness and namesTheHandover and namesTheThreeBuckets
+        and checks["withinTolerance"]
+    )
 
     receipt = {
         "schema": "tai.reference.yic-current-state-completeness/v0",
@@ -79,9 +87,8 @@ def main():
         "artifact": {"path": args.artifact, "digest": digest(Path(args.artifact).resolve())},
         "observed": checks,
         "scope": (
-            "Checks that the block states the G1 readiness verdict with its receipt and that its "
-            "date is within seven days. It does not check every claim inside the block; the "
-            "existing number-agreement check covers six of those."
+            "Checks that the block states the G1 readiness verdict, names the handover with its three "
+            "buckets, and is dated within seven days. It does not check every claim inside the block."
         ),
     }
     Path(args.out).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -89,6 +96,8 @@ def main():
         "blockDate": checks["blockDate"],
         "ageDays": ageDays,
         "readiness": statesReadiness,
+        "handover": namesTheHandover,
+        "buckets": namesTheThreeBuckets,
         "passed": passed,
     }, ensure_ascii=False))
     return 0 if passed else 1
