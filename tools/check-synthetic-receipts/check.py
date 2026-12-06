@@ -414,6 +414,8 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g1-recording-target-2026-12-06.json",
     "evaluations/records/YIC-stop-conditions-2026-12-06.json",
     "evaluations/records/YIC-procedure-quoted-2026-12-06.json",
+    "evaluations/records/YIC-procedure-citation-claim-2026-12-06.json",
+    "evaluations/records/YIC-g4-c2-structural-2026-12-06.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -881,7 +883,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 127
+                or observed.get("checksRun") != 128
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1509,6 +1511,24 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-procedure-citation-claim" in relative_lower:
+            observed = data.get("observed", {})
+            # §5.3's verification command must still cover what it promises.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("coversPromised") is not True
+            ):
+                errors.append(f"the procedure's citation claim no longer holds: {relative}")
+        if "YIC-g4-c2-structural" in relative_lower:
+            observed = data.get("observed", {})
+            # The structural C2 probe must have measured (a product set was read) and must
+            # state its scope honestly.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("productsWithVersionedDanger") is None
+                or "migration" not in (data.get("scope") or "")
+            ):
+                errors.append(f"the structural C2 probe did not measure: {relative}")
         if "YIC-procedure-quoted" in relative_lower:
             observed = data.get("observed", {})
             # Every measurement the procedure quotes must still match its measurement.
