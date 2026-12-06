@@ -1,0 +1,41 @@
+{
+  "schema": "tai.reference.yic-procedure-citation-claim/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-06",
+  "host": "Windows with Python 3.12 running the citation check the procedure names",
+  "command": "python integrations/tools/yic_procedure_citation_claim.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-procedure-citation-claim-2026-12-06.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "toolExists": true,
+    "exit": 0,
+    "outputKeys": [
+      "candidatesCountedTwice",
+      "candidatesNotAccounted",
+      "candidatesOutsideTheKnownSet",
+      "citedIds",
+      "crossCheckClassification",
+      "definedIdCounts",
+      "documents",
+      "documentsRead",
+      "everyCandidateIsAccountedOnce",
+      "everyCitationIsDefined",
+      "everyCitationResolves",
+      "keptInPacket",
+      "movedInPacket",
+      "notDefinedByProduct",
+      "productsReadable",
+      "unresolved"
+    ],
+    "coversCitations": true,
+    "coversCandidates": true,
+    "coversPromised": true,
+    "commandIsInTheProcedure": true
+  },
+  "scope": "Runs the citation check the procedure names and compares its output with what §5.3 says it verifies. It does not judge whether the citations do resolve."
+}

@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（269件）。
+生成対象: `integrations/tools` の `*.py`（270件）。
 
-### YIC（分析・点検）（174件）
+### YIC（分析・点検）（175件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -166,6 +166,7 @@ python integrations/tools/run_suite.py \
 | `yic_pdp_payload_probe.py` | Measure what the external PDP request body actually carries. |
 | `yic_per_contract_claims_check.py` | Check that the proposal document states per-contract differences, not one blanket claim. |
 | `yic_preflight_disclosure_boundary.py` | Check what the nearest thing to a P step can and cannot decide. |
+| `yic_procedure_citation_claim.py` | Check that the post-G1 procedure's §5.3 verification command actually verifies what §5.3 says. |
 | `yic_procedure_executable_check.py` | Verify that the post-G1 procedure can actually be executed. |
 | `yic_procedure_quoted.py` | Verify every measurement the post-G1 procedure quotes. |
 | `yic_proposal_boundary_check.py` | Check that a design proposal names who may decide it, and that TAI did not. |
