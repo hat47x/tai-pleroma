@@ -290,6 +290,8 @@ PORTABLE_CHECKS = (
      "the post-G1 procedure's tools exist and its slot numbers are current"),
     ("g1RecordingTarget", "yic_g1_recording_target.py",
      "where the G1 decision gets recorded exists, with the fields it asks for"),
+    ("stopConditions", "yic_stop_conditions_check.py",
+     "each of the procedure's four stop conditions can be evaluated mechanically"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

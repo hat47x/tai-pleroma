@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（267件）。
+生成対象: `integrations/tools` の `*.py`（268件）。
 
-### YIC（分析・点検）（172件）
+### YIC（分析・点検）（173件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -204,6 +204,7 @@ python integrations/tools/run_suite.py \
 | `yic_skip_disclosure_check.py` | Check that receipts reporting test runs do not hide a skip behind a pass. |
 | `yic_status_line_check.py` | Check that every YI document states what it is, in a predictable place. |
 | `yic_step_review.py` | Ask Step 3.7 (architect role) whether the YI work has an honest stopping point. |
+| `yic_stop_conditions_check.py` | Check whether each of the procedure's four stop conditions can actually be evaluated. |
 | `yic_subsection_numbering_check.py` | Check that a document's numbered subsections ascend without gaps or stray suffixes. |
 | `yic_subsection_renumber.py` | Renumber doc 53's §6.1 so the order matches the reading order. |
 | `yic_sui_r2_gate_hosts.py` | Compare one SUI gate test suite on Windows and on linux, and record why. |
