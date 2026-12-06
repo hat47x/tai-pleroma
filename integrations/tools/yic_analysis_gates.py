@@ -292,6 +292,8 @@ PORTABLE_CHECKS = (
      "where the G1 decision gets recorded exists, with the fields it asks for"),
     ("stopConditions", "yic_stop_conditions_check.py",
      "each of the procedure's four stop conditions can be evaluated mechanically"),
+    ("procedureQuoted", "yic_procedure_quoted.py",
+     "the measurements the procedure quotes still match their measurements"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",

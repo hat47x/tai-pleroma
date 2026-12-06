@@ -413,6 +413,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g2-slots-2026-12-06.json",
     "evaluations/records/YIC-g1-recording-target-2026-12-06.json",
     "evaluations/records/YIC-stop-conditions-2026-12-06.json",
+    "evaluations/records/YIC-procedure-quoted-2026-12-06.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -880,7 +881,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 125
+                or observed.get("checksRun") != 126
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1508,6 +1509,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-procedure-quoted" in relative_lower:
+            observed = data.get("observed", {})
+            # Every measurement the procedure quotes must still match its measurement.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("measurementsThatMoved")
+            ):
+                errors.append(f"the procedure quotes a measurement that moved: {relative}")
         if "YIC-stop-conditions" in relative_lower:
             observed = data.get("observed", {})
             # Every stop condition must be written and have a way to be evaluated.
