@@ -1,0 +1,152 @@
+{
+  "schema": "tai.reference.yic-g4-c2-structural/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-06",
+  "host": "Windows with Python 3.12 reading migration structures across six repositories",
+  "command": "python integrations/tools/yic_g4_c2_structural.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g4-c2-structural-2026-12-06.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "vocabSource": "built-in list (receipt had no word list)",
+    "products": [
+      {
+        "product": "tai-pleroma",
+        "migrationFiles": 0,
+        "migrationFilesWithLifecyclePair": 0,
+        "versionedDangerRecords": [],
+        "versionedDangerCount": 0
+      },
+      {
+        "product": "sui-sensemaking",
+        "migrationFiles": 40,
+        "migrationFilesWithLifecyclePair": 39,
+        "versionedDangerRecords": [
+          {
+            "file": "03_Implement/backend/alembic/versions/20260313_0003_create_merge_decision_logs.py",
+            "words": [
+              "merge_decision",
+              "merge_decision_log"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260313_0004_add_merge_decision_log_indexes.py",
+            "words": [
+              "merge_decision",
+              "merge_decision_log"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260716_0006_add_tenant_foundation.py",
+            "words": [
+              "merge_decision",
+              "merge_decision_log"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260717_0008_use_tenant_document_keys.py",
+            "words": [
+              "merge_decision",
+              "merge_decision_log"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260717_0009_enable_postgres_tenant_rls.py",
+            "words": [
+              "merge_decision",
+              "merge_decision_log"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260717_0011_add_document_access_admin_audit.py",
+            "words": [
+              "audit"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260720_0012_add_admin_audit_document_fk.py",
+            "words": [
+              "audit"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260806_0014_add_inquiry_bundle_storage.py",
+            "words": [
+              "audit"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260810_0019_add_generation_deletion_audit.py",
+            "words": [
+              "audit"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260811_0023_add_ai_proposal_decision_events.py",
+            "words": [
+              "audit"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260811_0024_add_external_proposal_provenance.py",
+            "words": [
+              "audit"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260813_0027_add_saas_auth_sessions.py",
+            "words": [
+              "risk"
+            ]
+          },
+          {
+            "file": "03_Implement/backend/alembic/versions/20260815_0030_add_admin_audit_events.py",
+            "words": [
+              "audit"
+            ]
+          }
+        ],
+        "versionedDangerCount": 13
+      },
+      {
+        "product": "tei-platform",
+        "migrationFiles": 0,
+        "migrationFilesWithLifecyclePair": 0,
+        "versionedDangerRecords": [],
+        "versionedDangerCount": 0
+      },
+      {
+        "product": "sei-cognition",
+        "migrationFiles": 0,
+        "migrationFilesWithLifecyclePair": 0,
+        "versionedDangerRecords": [],
+        "versionedDangerCount": 0
+      },
+      {
+        "product": "eki-fabric",
+        "migrationFiles": 0,
+        "migrationFilesWithLifecyclePair": 0,
+        "versionedDangerRecords": [],
+        "versionedDangerCount": 0
+      },
+      {
+        "product": "sho-composer",
+        "migrationFiles": 0,
+        "migrationFilesWithLifecyclePair": 0,
+        "versionedDangerRecords": [],
+        "versionedDangerCount": 0
+      }
+    ],
+    "totalVersionedDangerRecords": 13,
+    "productsWithVersionedDanger": 1,
+    "c2StatementRefutedByProbe": false,
+    "c2StatementSupportedByProbe": false,
+    "c2MeasuredMixed": true,
+    "finding": "**C2の第3試行（構造的測定）**：6リポジトリのマイグレーション40件を読み、**版（revision/down_revision）とライフサイクル対（upgrade/downgrade）を持つ危険関連レコードは13件、1製品**。**混合: 1製品（SUI）だけが、merge_decision_logsを中心に版と廃止の形を持つ。****「無い」は製品全体としては成り立たなくなり、共有単位の存在は測れていない。****この判定をOwnerへ渡す。** **マイグレーションは正本であり、版を持ち、downgradeで廃止の形を持つ。** **テキスト一致とは別の、構造からの測定である。**"
+  },
+  "scope": "Measured: migration files across six repositories were read for revision chains, upgrade/downgrade pairs, and danger vocabulary; 13 versioned danger records in one product were counted. Not measured: whether the migrations run, whether runtime behaviour matches, or whether a source of truth lives outside migrations in the five repositories that have none."
+}
