@@ -17,9 +17,9 @@
     "blockingOnlyFromOurOwnReceipts": [],
     "knownRuleFailures": 2,
     "inertRules": 0,
-    "realRecords": 390,
+    "realRecords": 391,
     "syntheticRecords": 61,
-    "analysisChecksRun": 124,
+    "analysisChecksRun": 125,
     "analysisChecksNotRun": [],
     "completedByTAI": [
       "checker runs with 0 blocking errors",
@@ -73,7 +73,7 @@
       }
     ],
     "taiCanAdvanceAlone": false,
-    "finding": "**checkerは阻止0・既知2・不活性0で通っている**（実実行390件・合成61件）。**分析集約は124項目を走らせ、notRunは0件。****TAIが単独で進められる作業は、これで出し切った。****残るのは5件の判断で、いずれもTAIの権限外である。****実測できていないものは4件あり、NOT RUNとして並べた。****「通っている」は「全部を確かめた」ではない。**"
+    "finding": "**checkerは阻止0・既知2・不活性0で通っている**（実実行391件・合成61件）。**分析集約は125項目を走らせ、notRunは0件。****TAIが単独で進められる作業は、これで出し切った。****残るのは5件の判断で、いずれもTAIの権限外である。****実測できていないものは4件あり、NOT RUNとして並べた。****「通っている」は「全部を確かめた」ではない。**"
   },
   "scope": "Reads the checker and the analysis aggregate to state what TAI has completed and what awaits a decision. It does not decide anything and does not verify the NOT RUN items."
 }
