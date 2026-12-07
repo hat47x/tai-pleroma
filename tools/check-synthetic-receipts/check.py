@@ -416,6 +416,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-procedure-quoted-2026-12-06.json",
     "evaluations/records/YIC-procedure-citation-claim-2026-12-06.json",
     "evaluations/records/YIC-g4-c2-structural-2026-12-06.json",
+    "evaluations/records/YIC-g4-c1-doc-structure-2026-12-07.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -883,7 +884,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 128
+                or observed.get("checksRun") != 129
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1519,6 +1520,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coversPromised") is not True
             ):
                 errors.append(f"the procedure's citation claim no longer holds: {relative}")
+        if "YIC-g4-c1-doc-structure" in relative_lower:
+            observed = data.get("observed", {})
+            # The C1 document probe must have scanned the six products and stated its scope.
+            if (
+                data.get("result") != "PASS"
+                or len(observed.get("products") or []) != 6
+                or "Not measured" not in (data.get("scope") or "")
+            ):
+                errors.append(f"the C1 document probe did not measure: {relative}")
         if "YIC-g4-c2-structural" in relative_lower:
             observed = data.get("observed", {})
             # The structural C2 probe must have measured (a product set was read) and must
