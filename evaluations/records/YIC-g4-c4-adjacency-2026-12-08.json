@@ -1,0 +1,51 @@
+{
+  "schema": "tai.reference.yic-g4-c4-adjacency/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-08",
+  "host": "Windows with Python 3.12 reading the packet's §5.1 activities against §5.2 non-goals",
+  "command": "python integrations/tools/yic_g4_c4_adjacency.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g4-c4-adjacency-2026-12-08.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "activities": [
+      {
+        "activity": "A1",
+        "what": "危険の最小単位5つの観測を、既存のreceiptから拾い続ける",
+        "nonGoalsItTouches": [],
+        "touchesANonGoal": false
+      },
+      {
+        "activity": "A2",
+        "what": "各製品の未確認領域を、相の拡充で埋める（RQ-YI-016を先に試す）",
+        "nonGoalsItTouches": [],
+        "touchesANonGoal": false
+      },
+      {
+        "activity": "A3",
+        "what": "坎を製品にするかの再検討（C2が満たされたとき）",
+        "nonGoalsItTouches": [
+          "N1-中央監視基盤",
+          "N5-統合台帳"
+        ],
+        "touchesANonGoal": true
+      }
+    ],
+    "nonGoals": [
+      "N1-中央監視基盤",
+      "N2-SIEM/SOC代替",
+      "N3-危険の予知",
+      "N4-権限拡大",
+      "N5-統合台帳"
+    ],
+    "activitiesAdjacentToANonGoal": [
+      "A3"
+    ],
+    "finding": "**C4の衝突を、案Dの§5.1の3活動と§5.2の5非目標の隣接として分解した。** **5非目標に隣接する活動は1件（A3）**。**A1（既存receiptの観測）とA2（相の拡充）は、書かれている限りどの非目標にも隣接しない。** **A3（坎の製品再検討）だけが、N1（中央監視基盤）とN5（統合台帳）に隣接する。** **つまり案Dの最小範囲は、そのままではC4と衝突しない。衝突の可能性はA3に集中しており、A3はC2が満たされたときに限られる。** **衝突そのもの（実設計が非目標に反するか）は引き続きNOT RUN**——**設計が無いからだ。**"
+  },
+  "scope": "Reads the packet's own §5.1 activities and §5.2 non-goals and reports adjacency: which proposed activity would sit against which non-goal if pursued as written. Does not simulate a design, does not measure actual centralisation, and leaves the conflict itself NOT RUN."
+}

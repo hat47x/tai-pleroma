@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（273件）。
+生成対象: `integrations/tools` の `*.py`（274件）。
 
-### YIC（分析・点検）（178件）
+### YIC（分析・点検）（179件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -129,6 +129,7 @@ python integrations/tools/run_suite.py \
 | `yic_g4_c2_measurement.py` | The declaration match is unreliable, so C2 is NOT measured. |
 | `yic_g4_c2_structural.py` | Third C2 attempt: measure the lifecycle structure of danger-relevant records. |
 | `yic_g4_c3_measurement_design.py` | Third-way C3 measurement: do the danger documents define how detection is measured? |
+| `yic_g4_c4_adjacency.py` | Third-way C4 measurement: which of the 5 non-goals does each §5.1 activity touch? |
 | `yic_g4_c4_nongoal.py` | Measure C4: does creating a danger-detection product conflict with a documented non-goal? |
 | `yic_g4_evidence_kinds.py` | Check that the G4 packet states, per criterion, what kind of evidence its verdict rests on. |
 | `yic_g4_packet_counts.py` | Check that the G4 packet's danger-unit table agrees with the current measurement. |

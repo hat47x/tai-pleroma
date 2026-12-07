@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "host": "Windows with Python 3.12 re-running every claim in the handover",
   "command": "python integrations/tools/yic_handover_verified.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-handover-verified-2026-12-05.json",
   "result": "PASS",

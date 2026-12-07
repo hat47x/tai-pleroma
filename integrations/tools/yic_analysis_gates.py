@@ -302,6 +302,8 @@ PORTABLE_CHECKS = (
      "C1 measured at the document level: which products claim a danger truth document"),
     ("c3MeasurementDesign", "yic_g4_c3_measurement_design.py",
      "C3 measured: which danger documents design detection methods versus detection quantities"),
+    ("c4Adjacency", "yic_g4_c4_adjacency.py",
+     "C4 decomposed: which of the packet's activities sit adjacent to which non-goals"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
