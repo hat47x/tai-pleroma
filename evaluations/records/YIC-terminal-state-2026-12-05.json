@@ -14,14 +14,12 @@
   "observed": {
     "checkerPassed": true,
     "blockingErrors": 0,
-    "blockingOnlyFromOurOwnReceipts": [
-      "real-execution receipt is not PASS: evaluations/records/YIC-document-gates-2026-11-18.json"
-    ],
+    "blockingOnlyFromOurOwnReceipts": [],
     "knownRuleFailures": 2,
     "inertRules": 0,
-    "realRecords": 394,
+    "realRecords": 395,
     "syntheticRecords": 61,
-    "analysisChecksRun": 128,
+    "analysisChecksRun": 129,
     "analysisChecksNotRun": [],
     "completedByTAI": [
       "checker runs with 0 blocking errors",
@@ -75,7 +73,7 @@
       }
     ],
     "taiCanAdvanceAlone": false,
-    "finding": "**checkerは阻止0・既知2・不活性0で通っている**（実実行394件・合成61件）。**分析集約は128項目を走らせ、notRunは0件。****TAIが単独で進められる作業は、これで出し切った。****残るのは5件の判断で、いずれもTAIの権限外である。****実測できていないものは4件あり、NOT RUNとして並べた。****「通っている」は「全部を確かめた」ではない。**"
+    "finding": "**checkerは阻止0・既知2・不活性0で通っている**（実実行395件・合成61件）。**分析集約は129項目を走らせ、notRunは0件。****TAIが単独で進められる作業は、これで出し切った。****残るのは5件の判断で、いずれもTAIの権限外である。****実測できていないものは4件あり、NOT RUNとして並べた。****「通っている」は「全部を確かめた」ではない。**"
   },
   "scope": "Reads the checker and the analysis aggregate to state what TAI has completed and what awaits a decision. It does not decide anything and does not verify the NOT RUN items."
 }

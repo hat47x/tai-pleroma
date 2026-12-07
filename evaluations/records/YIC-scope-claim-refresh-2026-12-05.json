@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "host": "Windows with Python 3.12 re-running the scope-half coverage over all receipts",
   "command": "python integrations/tools/yic_scope_claim_refresh.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-scope-claim-refresh-2026-12-02.json",
   "result": "PASS",
@@ -13,13 +13,13 @@
   },
   "observed": {
     "scopeCheck": "integrations/tools/yic_scope_coverage_check.py",
-    "yiReceipts": 33,
-    "yicReceipts": 182,
+    "yiReceipts": 34,
+    "yicReceipts": 184,
     "receiptsWithoutAMeasuredHalf": [],
     "receiptsWithoutALimitHalf": [],
     "documentStillSaysTwentySeven": true,
     "coverageStillComplete": true,
-    "finding": "文書は「**27のYI receipt**のscopeが両半分を書いている」と述べている。**現在の`YI-`receiptは33件**、`YIC-`その他がNone件。**coverageは今も完全**（measured欠落0件・limit欠落0件）。**主張は正しいが、分母が古い。**"
+    "finding": "文書は「**27のYI receipt**のscopeが両半分を書いている」と述べている。**現在の`YI-`receiptは34件**、`YIC-`その他がNone件。**coverageは今も完全**（measured欠落0件・limit欠落0件）。**主張は正しいが、分母が古い。**"
   },
   "scope": "Re-runs the scope coverage check and counts the YI-named receipts to compare with the document's dated denominator. It reads scope text only and does not judge whether the stated limits are accurate."
 }

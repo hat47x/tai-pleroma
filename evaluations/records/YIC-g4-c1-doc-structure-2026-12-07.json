@@ -1,0 +1,141 @@
+{
+  "schema": "tai.reference.yic-g4-c1-doc-structure/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-07",
+  "host": "Windows with Python 3.12 reading danger-document structure across six repositories",
+  "command": "python integrations/tools/yic_g4_c1_doc_structure.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g4-c1-doc-structure-2026-12-07.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "products": [
+      {
+        "product": "TAI",
+        "dangerDocs": [
+          {
+            "file": "SECURITY.md",
+            "size": 681,
+            "claimsToBeTheTruth": false,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          }
+        ],
+        "dangerDocCount": 1,
+        "truthClaimingDocs": 0,
+        "hasATruthDocWithRevisionAndDeprecation": false
+      },
+      {
+        "product": "SUI",
+        "dangerDocs": [
+          {
+            "file": "SECURITY.md",
+            "size": 694,
+            "claimsToBeTheTruth": false,
+            "hasARevisionBlock": true,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          },
+          {
+            "file": "THREAT_MODEL.md",
+            "size": 19910,
+            "claimsToBeTheTruth": true,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": true
+          },
+          {
+            "file": "04_Documentation/security.md",
+            "size": 12814,
+            "claimsToBeTheTruth": false,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          },
+          {
+            "file": "04_Documentation/security_operational_guidelines.md",
+            "size": 2940,
+            "claimsToBeTheTruth": false,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          }
+        ],
+        "dangerDocCount": 4,
+        "truthClaimingDocs": 1,
+        "hasATruthDocWithRevisionAndDeprecation": false
+      },
+      {
+        "product": "TEI",
+        "dangerDocs": [
+          {
+            "file": "docs/security.md",
+            "size": 11141,
+            "claimsToBeTheTruth": true,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          }
+        ],
+        "dangerDocCount": 1,
+        "truthClaimingDocs": 1,
+        "hasATruthDocWithRevisionAndDeprecation": false
+      },
+      {
+        "product": "SEI",
+        "dangerDocs": [
+          {
+            "file": "SECURITY.md",
+            "size": 736,
+            "claimsToBeTheTruth": false,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          }
+        ],
+        "dangerDocCount": 1,
+        "truthClaimingDocs": 0,
+        "hasATruthDocWithRevisionAndDeprecation": false
+      },
+      {
+        "product": "EKI",
+        "dangerDocs": [
+          {
+            "file": "SECURITY.md",
+            "size": 721,
+            "claimsToBeTheTruth": false,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          },
+          {
+            "file": "requirements/THREAT_MODEL.md",
+            "size": 13562,
+            "claimsToBeTheTruth": true,
+            "hasARevisionBlock": false,
+            "namesADeprecationPath": false,
+            "namesAnOwner": false
+          }
+        ],
+        "dangerDocCount": 2,
+        "truthClaimingDocs": 1,
+        "hasATruthDocWithRevisionAndDeprecation": false
+      },
+      {
+        "product": "SHO",
+        "dangerDocs": [],
+        "dangerDocCount": 0,
+        "truthClaimingDocs": 0,
+        "hasATruthDocWithRevisionAndDeprecation": false
+      }
+    ],
+    "productsWithATruthClaimingDangerDoc": 3,
+    "productsWithTruthPlusRevisionPlusDeprecation": [],
+    "finding": "**C1の測定（文書レベル）**：6製品の危険を名指す文書を探し、**正本を自称する文書がある製品は3製品**。**正本＋変更履歴＋廃止経路の3つが揃う文書を持つ製品は0製品。**C2の第3試行がスキーマの単位を測ったのに対し、これは文書の単位。****正本を自称する文書があっても、版と廃止の形が無ければ、単位としては不完全である。**"
+  },
+  "scope": "Scans all six products for danger-named markdown documents and counts, per document, the truth-claim (正本/source of truth), revision block, deprecation path, and owner naming; 3 products claim a truth document and 0 have the complete unit. Does not measure whether the document is obeyed at runtime, whether it is complete as a threat model, or whether a danger source of truth exists outside markdown."
+}

@@ -298,6 +298,8 @@ PORTABLE_CHECKS = (
      "the procedure's §5.3 citation check covers both claims it makes"),
     ("c2Structural", "yic_g4_c2_structural.py",
      "C2's third attempt measured the structural lifecycle of danger records"),
+    ("c1DocStructure", "yic_g4_c1_doc_structure.py",
+     "C1 measured at the document level: which products claim a danger truth document"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
