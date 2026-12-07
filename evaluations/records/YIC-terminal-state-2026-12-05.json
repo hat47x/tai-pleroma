@@ -14,7 +14,9 @@
   "observed": {
     "checkerPassed": true,
     "blockingErrors": 0,
-    "blockingOnlyFromOurOwnReceipts": [],
+    "blockingOnlyFromOurOwnReceipts": [
+      "real-execution receipt is not PASS: evaluations/records/YIC-analysis-gates-2026-11-18.json"
+    ],
     "knownRuleFailures": 2,
     "inertRules": 0,
     "realRecords": 396,

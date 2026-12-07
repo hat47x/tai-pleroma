@@ -49,7 +49,7 @@
         "question": "the analysis files are indexed and their links resolve",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 56, \"links\": 766, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
+        "tail": "{\"files\": 56, \"links\": 769, \"notIndexed\": [], \"broken\": [], \"missingFromPacket\": [], \"unknownInPacket\": []}"
       },
       "deckFigures": {
         "ran": true,
@@ -112,7 +112,7 @@
         "question": "SHO carries the commits and files the plan assumes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"commits\": 414, \"tracked\": 137, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-07\", \"doc21PremiseHolds\": false, \"passed\": true}"
+        "tail": "{\"commits\": 418, \"tracked\": 137, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-07\", \"doc21PremiseHolds\": false, \"passed\": true}"
       },
       "stage3Inventory": {
         "ran": true,
@@ -483,7 +483,7 @@
         "question": "how many other files cite the mismatched receipts, separating self-mention",
         "exit": 0,
         "passed": true,
-        "tail": "{\"names\": 141, \"citingFiles\": 199, \"selfMention\": 4, \"selfLink\": 0, \"passed\": true}"
+        "tail": "{\"names\": 141, \"citingFiles\": 200, \"selfMention\": 4, \"selfLink\": 0, \"passed\": true}"
       },
       "nameDateDirection": {
         "ran": true,
@@ -497,7 +497,7 @@
         "question": "each citing file is classified as link, another receipt, or prose",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 199, \"link\": 164, \"index\": 0, \"prose\": 1, \"passed\": true}"
+        "tail": "{\"files\": 200, \"link\": 164, \"index\": 0, \"prose\": 1, \"passed\": true}"
       },
       "inertSelectorShape": {
         "ran": true,
@@ -658,7 +658,7 @@
         "question": "the rename cost is 290 files now, not the 186 measured earlier",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 295, \"receipts\": 127, \"markdown\": 31, \"other\": 137, \"passed\": true}"
+        "tail": "{\"files\": 296, \"receipts\": 128, \"markdown\": 31, \"other\": 137, \"passed\": true}"
       },
       "noNewEvidence": {
         "ran": true,
@@ -742,7 +742,7 @@
         "question": "WSL's HOME is intermittently broken on this host, so shareGuard cannot be driven here",
         "exit": 0,
         "passed": true,
-        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.6, \"tempSeconds\": 0.8, \"driveMatters\": false, \"passed\": true}"
+        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.2, \"tempSeconds\": 0.6, \"driveMatters\": false, \"passed\": true}"
       },
       "disputedDependencies": {
         "ran": true,
@@ -826,7 +826,7 @@
         "question": "the current-state block states the actionable fact and is not stale",
         "exit": 0,
         "passed": true,
-        "tail": "{\"blockDate\": \"2026-12-06\", \"ageDays\": 1, \"readiness\": true, \"handover\": true, \"buckets\": true, \"passed\": true}"
+        "tail": "{\"blockDate\": \"2026-12-07\", \"ageDays\": 0, \"readiness\": true, \"handover\": true, \"buckets\": true, \"passed\": true}"
       },
       "terminalState": {
         "ran": true,
