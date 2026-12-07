@@ -69,7 +69,9 @@ def main():
     notVerified = [
         {"item": "C4's conflict between a danger product and the no-central-host non-goal",
          "state": "the non-goal is documented; the conflict itself is NOT RUN. "
-                  "C1, C2, C3 are now measured (2026-12-07): see YIC-g4-c1-doc-structure, "
+                  "The five §5.1 activities were decomposed against the five non-goals (2026-12-08, "
+                  "YIC-g4-c4-adjacency): only A3 (坎 product reconsideration) sits adjacent to any. "
+                  "C1, C2, C3 are measured (2026-12-07): see YIC-g4-c1-doc-structure, "
                   "YIC-g4-c2-structural, YIC-g4-c3-measurement-design"},
         {"item": "the two receipts whose artifact bytes exist nowhere here", "state": "constraint recorded in note"},
         {"item": "whether the analysis aggregate runs in CI", "state": "runs locally; CI is Linux without siblings"},
