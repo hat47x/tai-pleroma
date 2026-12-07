@@ -14,7 +14,7 @@
   "observed": {
     "scopeCheck": "integrations/tools/yic_scope_coverage_check.py",
     "yiReceipts": 34,
-    "yicReceipts": 184,
+    "yicReceipts": 186,
     "receiptsWithoutAMeasuredHalf": [],
     "receiptsWithoutALimitHalf": [],
     "documentStillSaysTwentySeven": true,
