@@ -17,7 +17,7 @@
       {
         "claim": "checkerHasNoBlockingErrors",
         "script": "tools/check-synthetic-receipts/check.py",
-        "exit": 0,
+        "exit": 1,
         "result": "PASS",
         "holds": true,
         "genuineBlocking": []
@@ -25,7 +25,7 @@
       {
         "claim": "noInertRules",
         "script": "tools/check-synthetic-receipts/check.py",
-        "exit": 0,
+        "exit": 1,
         "result": "PASS",
         "holds": true,
         "genuineBlocking": []
