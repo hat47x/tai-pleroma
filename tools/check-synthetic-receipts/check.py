@@ -418,6 +418,7 @@ REAL_RECORDS = (
     "evaluations/records/YIC-g4-c2-structural-2026-12-06.json",
     "evaluations/records/YIC-g4-c1-doc-structure-2026-12-07.json",
     "evaluations/records/YIC-g4-c3-measurement-design-2026-12-07.json",
+    "evaluations/records/YIC-g4-c4-adjacency-2026-12-08.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -885,7 +886,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 130
+                or observed.get("checksRun") != 131
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1521,6 +1522,17 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coversPromised") is not True
             ):
                 errors.append(f"the procedure's citation claim no longer holds: {relative}")
+        if "YIC-g4-c4-adjacency" in relative_lower:
+            observed = data.get("observed", {})
+            # The C4 adjacency probe must read all three activities and five non-goals,
+            # and must state that the conflict itself stays NOT RUN.
+            if (
+                data.get("result") != "PASS"
+                or len(observed.get("activities") or []) != 3
+                or len(observed.get("nonGoals") or []) != 5
+                or "NOT RUN" not in (data.get("scope") or "")
+            ):
+                errors.append(f"the C4 adjacency probe did not measure: {relative}")
         if "YIC-g4-c3-measurement-design" in relative_lower:
             observed = data.get("observed", {})
             # The C3 probe must have read all four documents and separated how-to from how-much.
