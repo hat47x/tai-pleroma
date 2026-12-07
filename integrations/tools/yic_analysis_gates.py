@@ -300,6 +300,8 @@ PORTABLE_CHECKS = (
      "C2's third attempt measured the structural lifecycle of danger records"),
     ("c1DocStructure", "yic_g4_c1_doc_structure.py",
      "C1 measured at the document level: which products claim a danger truth document"),
+    ("c3MeasurementDesign", "yic_g4_c3_measurement_design.py",
+     "C3 measured: which danger documents design detection methods versus detection quantities"),
     ("ruleLiveness", "yic_rule_liveness_check.py",
      "which rules can never fire because of case"),
     ("deadRuleImpact", "yic_dead_rule_impact_probe.py",
