@@ -44,6 +44,12 @@ def main():
         ("analysisChecks", r"分析点検\s*\|\s*\*\*(\d+)項目"),
         ("documentChecks", r"文書点検\s*\|\s*\*\*(\d+)項目"),
         ("links", r"リンク\s*\|\s*\*\*(\d+)文書・(\d+)本"),
+        # The summary code block states the same facts in a different shape. A summary that
+        # disagrees with its own table is the "summary wrong, detail right" defect, seen five
+        # times this session; the block must be read too, not only the table.
+        ("handoverBuckets", r"引き渡し:\s+終えた(\d+)項目・判断待ち(\d+)件・未検証(\d+)件"),
+        ("handoverTableRow",
+         r"引き渡し\*{0,2}\s*\|\s*\*\*終えた(\d+)項目・判断待ち(\d+)件・未検証(\d+)件\*\*"),
     ):
         match = re.search(pattern, block)
         stated[label] = match.groups() if match else None
@@ -77,6 +83,16 @@ def main():
         "stated": [int(x) for x in statedLinks] if statedLinks else None,
         "live": live.get("links"),
         "agrees": bool(statedLinks) and live.get("links") == tuple(int(x) for x in statedLinks),
+    }
+    # The handover's three buckets appear twice (summary block and table); both must state the
+    # same numbers, and the table's numbers must match the terminal-state receipt.
+    summaryBuckets = stated.get("handoverBuckets")
+    tableBuckets = stated.get("handoverTableRow")
+    comparisons["handoverSummaryMatchesTable"] = {
+        "summary": [int(x) for x in summaryBuckets] if summaryBuckets else None,
+        "table": [int(x) for x in tableBuckets] if tableBuckets else None,
+        "agrees": bool(summaryBuckets) and bool(tableBuckets)
+        and tuple(summaryBuckets) == tuple(tableBuckets),
     }
 
     disagreements = [name for name, row in comparisons.items() if not row["agrees"]]

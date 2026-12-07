@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "host": "Windows with Python 3.12 running the analysis checks together",
   "command": "python integrations/tools/yic_analysis_gates.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-analysis-gates-2026-11-18.json",
   "result": "PASS",
@@ -112,7 +112,7 @@
         "question": "SHO carries the commits and files the plan assumes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"commits\": 418, \"tracked\": 137, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-07\", \"doc21PremiseHolds\": false, \"passed\": true}"
+        "tail": "{\"commits\": 425, \"tracked\": 137, \"firstDate\": \"2026-10-31\", \"latestDate\": \"2026-12-08\", \"doc21PremiseHolds\": false, \"passed\": true}"
       },
       "stage3Inventory": {
         "ran": true,
@@ -385,7 +385,7 @@
         "question": "the messages the guard evaluation relies on are the ones the checker reports",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checkerPassed\": false, \"known\": 2, \"absent\": 0, \"passed\": true}"
+        "tail": "{\"checkerPassed\": true, \"known\": 2, \"absent\": 0, \"passed\": true}"
       },
       "pathResolution": {
         "ran": true,
@@ -483,7 +483,7 @@
         "question": "how many other files cite the mismatched receipts, separating self-mention",
         "exit": 0,
         "passed": true,
-        "tail": "{\"names\": 141, \"citingFiles\": 200, \"selfMention\": 4, \"selfLink\": 0, \"passed\": true}"
+        "tail": "{\"names\": 141, \"citingFiles\": 199, \"selfMention\": 4, \"selfLink\": 0, \"passed\": true}"
       },
       "nameDateDirection": {
         "ran": true,
@@ -497,7 +497,7 @@
         "question": "each citing file is classified as link, another receipt, or prose",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 200, \"link\": 164, \"index\": 0, \"prose\": 1, \"passed\": true}"
+        "tail": "{\"files\": 199, \"link\": 164, \"index\": 0, \"prose\": 1, \"passed\": true}"
       },
       "inertSelectorShape": {
         "ran": true,
@@ -511,7 +511,7 @@
         "question": "renaming the two selectors makes the rules live and passing",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"inert\": null, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"inert\": null, \"passed\": true}"
       },
       "artifactSchemaBaseline": {
         "ran": true,
@@ -532,7 +532,7 @@
         "question": "narrowing the single-artifact rules resolves the three aggregate receipts",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"blocking\": 1, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"blocking\": 0, \"passed\": true}"
       },
       "anyProjectionProbe": {
         "ran": true,
@@ -553,35 +553,35 @@
         "question": "narrowing each save-plan rule to receipts that record its fields resolves five",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "targetAssemblerScope": {
         "ran": true,
         "question": "narrowing the target and assembler rules resolves eight",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "consumerCount": {
         "ran": true,
         "question": "each product's consumer runs its own test count and writes nothing",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "etagAuthScope": {
         "ran": true,
         "question": "the ETag and auth rules apply only to receipts that record their fields",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "schemaResolvable": {
         "ran": true,
         "question": "the schema rule applies only to receipts whose recorded bytes are present",
         "exit": 0,
         "passed": true,
-        "tail": "{\"patchedPassed\": false, \"known\": 2, \"resolved\": 0, \"passed\": true}"
+        "tail": "{\"patchedPassed\": true, \"known\": 2, \"resolved\": 0, \"passed\": true}"
       },
       "ruleTwins": {
         "ran": true,
@@ -658,7 +658,7 @@
         "question": "the rename cost is 290 files now, not the 186 measured earlier",
         "exit": 0,
         "passed": true,
-        "tail": "{\"files\": 296, \"receipts\": 128, \"markdown\": 31, \"other\": 137, \"passed\": true}"
+        "tail": "{\"files\": 295, \"receipts\": 127, \"markdown\": 31, \"other\": 137, \"passed\": true}"
       },
       "noNewEvidence": {
         "ran": true,
@@ -742,7 +742,7 @@
         "question": "WSL's HOME is intermittently broken on this host, so shareGuard cannot be driven here",
         "exit": 0,
         "passed": true,
-        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.2, \"tempSeconds\": 0.6, \"driveMatters\": false, \"passed\": true}"
+        "tail": "{\"home\": \"HOME=/home/hat47x\", \"repoSeconds\": 0.3, \"tempSeconds\": 0.3, \"driveMatters\": false, \"passed\": true}"
       },
       "disputedDependencies": {
         "ran": true,
@@ -826,14 +826,14 @@
         "question": "the current-state block states the actionable fact and is not stale",
         "exit": 0,
         "passed": true,
-        "tail": "{\"blockDate\": \"2026-12-07\", \"ageDays\": 0, \"readiness\": true, \"handover\": true, \"buckets\": true, \"passed\": true}"
+        "tail": "{\"blockDate\": \"2026-12-07\", \"ageDays\": 1, \"readiness\": true, \"handover\": true, \"buckets\": true, \"passed\": true}"
       },
       "terminalState": {
         "ran": true,
         "question": "the handover states what TAI finished, what awaits a decision, and what is NOT RUN",
         "exit": 0,
         "passed": true,
-        "tail": "{\"checkerPassed\": true, \"blocking\": 0, \"known\": 2, \"analysisChecks\": 130, \"awaitingDecision\": 5, \"notVerified\": 4, \"passed\": true}"
+        "tail": "{\"checkerPassed\": true, \"blocking\": 0, \"known\": 2, \"analysisChecks\": 130, \"awaitingDecision\": 5, \"notVerified\": 3, \"passed\": true}"
       },
       "handoverVerified": {
         "ran": true,
@@ -910,7 +910,7 @@
         "question": "running the checker with the dead rules made live",
         "exit": 0,
         "passed": true,
-        "tail": "{\"known\": 2, \"resolved\": 0, \"blocking\": 1, \"whenEmptied\": 3, \"inert\": 0, \"passed\": true}"
+        "tail": "{\"known\": 2, \"resolved\": 0, \"blocking\": 0, \"whenEmptied\": 2, \"inert\": 0, \"passed\": true}"
       },
       "deadRuleFields": {
         "ran": true,
