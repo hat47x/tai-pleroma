@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -20,8 +21,13 @@ type ExecSpec struct {
 	Dir string `json:"dir,omitempty"`
 	// Stdin is the exact bytes fed to the process.
 	Stdin []byte `json:"-"`
-	// Env is the extra environment, as KEY=VALUE. Secrets are never recorded.
-	Env []string `json:"env,omitempty"`
+	// Env contains KEY=VALUE entries. By default they extend the parent environment.
+	// When ReplaceEnv is true, only these entries are requested for the child.
+	// Environment values are execution input, never JSON evidence.
+	Env []string `json:"-"`
+	// ReplaceEnv opts out of parent environment inheritance. OS-required entries
+	// may still be supplied by Go; this does not implement OS or network isolation.
+	ReplaceEnv bool `json:"replaceEnv,omitempty"`
 	// Timeout bounds the process.
 	Timeout time.Duration `json:"-"`
 }
@@ -46,12 +52,29 @@ type Runner interface {
 }
 
 // ProcessRunner is the real runner.
-type ProcessRunner struct{}
+type ProcessRunner struct {
+	// Environment, when non-nil, is the caller's complete requested child
+	// environment for every Exec (including probes). An empty non-nil slice
+	// requests no inherited variables. It is not an OS isolation boundary.
+	Environment []string `json:"-"`
+}
 
 // Exec runs spec as a real child process.
-func (ProcessRunner) Exec(ctx context.Context, spec ExecSpec) (ExecResult, error) {
+func (r ProcessRunner) Exec(ctx context.Context, spec ExecSpec) (ExecResult, error) {
+	if r.Environment != nil {
+		if spec.ReplaceEnv || len(spec.Env) != 0 {
+			return ExecResult{}, errors.New("conflicting process environment specifications")
+		}
+		spec.ReplaceEnv = true
+		spec.Env = r.Environment
+	}
 	if len(spec.Argv) == 0 {
 		return ExecResult{}, errors.New("empty argv")
+	}
+	// CommandContext resolves a bare name using the parent PATH, before
+	// cmd.Env is assigned. Explicit environment mode must not do that.
+	if spec.ReplaceEnv && !filepath.IsAbs(spec.Argv[0]) {
+		return ExecResult{}, errors.New("explicit environment requires an absolute executable path")
 	}
 	if spec.Timeout > 0 {
 		var cancel context.CancelFunc
@@ -62,7 +85,9 @@ func (ProcessRunner) Exec(ctx context.Context, spec ExecSpec) (ExecResult, error
 	if spec.Dir != "" {
 		cmd.Dir = spec.Dir
 	}
-	if len(spec.Env) > 0 {
+	if spec.ReplaceEnv {
+		cmd.Env = append([]string{}, spec.Env...)
+	} else if len(spec.Env) > 0 {
 		cmd.Env = append(os.Environ(), spec.Env...)
 	}
 	if spec.Stdin != nil {

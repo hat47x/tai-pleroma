@@ -22,6 +22,8 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -34,6 +36,8 @@ func main() {
 		outPath      = flag.String("out", "", "path to write the pilot report JSON")
 		names        = flag.String("adapters", "direct-control", "comma-separated adapter names")
 		real         = flag.Bool("real", false, "allow real connections to external harnesses")
+		replaceEnv   = flag.Bool("replace-env", false, "use only explicitly selected parent environment variables; requires one adapter")
+		passEnv      = flag.String("pass-env", "", "comma-separated environment variable names (not values); requires -replace-env")
 		timeout      = flag.Duration("timeout", 20*time.Minute, "overall timeout")
 		dshProf      = flag.String("dsh-profile", "headless", "DSH profile to boot")
 		dshCLI       = flag.String("dsh-cli", "dsh", "DSH executable")
@@ -70,19 +74,43 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), *timeout)
 	defer cancel()
 
+	selected := splitList(*names)
+	env, err := selectedEnvironment(*replaceEnv, *passEnv, selected, runtime.GOOS, os.LookupEnv)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "harness-adapter:", err)
+		os.Exit(2)
+	}
+	if *replaceEnv {
+		if err := validateExplicitExecutables(selected[0], *dshCLI, *codexCLI, *ccCLI, task); err != nil {
+			fmt.Fprintln(os.Stderr, "harness-adapter:", err)
+			os.Exit(2)
+		}
+	}
+	runner := harnessadapter.ProcessRunner{Environment: env}
 	reg := harnessadapter.NewRegistry()
-	reg.Register(harnessadapter.NewDirectControlAdapter())
-	for _, name := range splitList(*names) {
+	// The legacy pilot always includes the control arm. Explicit environment
+	// mode runs exactly one arm so credentials cannot be shared implicitly.
+	if !*replaceEnv || selected[0] == "direct-control" {
+		a := harnessadapter.NewDirectControlAdapter()
+		a.Runner = runner
+		reg.Register(a)
+	}
+	for _, name := range selected {
 		if name == "direct-control" {
 			continue
 		}
 		if !*real {
+			if *replaceEnv {
+				fmt.Fprintln(os.Stderr, "harness-adapter: explicit external arm requires -real")
+				os.Exit(2)
+			}
 			fmt.Fprintf(os.Stderr, "harness-adapter: adapter %q needs a real connection; rerun with -real\n", name)
 			continue
 		}
 		switch name {
 		case "dsh-headless":
 			a := harnessadapter.NewDSHHeadlessAdapter(*dshProf, task.WorkDirHint())
+			a.Runner = runner
 			a.CLI = *dshCLI
 			a.PermissionMode = *dshMode
 			a.ApprovalPolicy = *dshAppr
@@ -91,11 +119,13 @@ func main() {
 			reg.Register(a)
 		case "codex-exec":
 			a := harnessadapter.NewCodexExecAdapter(task.WorkDirHint())
+			a.Runner = runner
 			a.CLI = *codexCLI
 			a.ExpectedVersion = *codexVersion
 			reg.Register(a)
 		case "claude-code":
 			a := harnessadapter.NewClaudeCodeAdapter(task.WorkDirHint())
+			a.Runner = runner
 			a.CLI = *ccCLI
 			a.Tools = *ccTools
 			a.PermissionMode = *ccMode
@@ -144,4 +174,73 @@ func splitList(v string) []string {
 		}
 	}
 	return out
+}
+
+// selectedEnvironment resolves names once in the parent. Neither values nor
+// the requested names are written into errors or the pilot report by this helper.
+func selectedEnvironment(replace bool, names string, adapters []string, goos string, lookup func(string) (string, bool)) ([]string, error) {
+	if !replace {
+		if names != "" {
+			return nil, fmt.Errorf("-pass-env requires -replace-env")
+		}
+		return nil, nil
+	}
+	if len(adapters) != 1 {
+		return nil, fmt.Errorf("-replace-env requires exactly one adapter")
+	}
+	env := []string{}
+	if names == "" {
+		return env, nil
+	}
+	seen := map[string]bool{}
+	for _, raw := range strings.Split(names, ",") {
+		name := strings.TrimSpace(raw)
+		if name == "" || strings.ContainsAny(name, "=\x00") {
+			return nil, fmt.Errorf("invalid environment variable name")
+		}
+		key := name
+		if goos == "windows" {
+			key = strings.ToLower(name)
+		}
+		if seen[key] {
+			return nil, fmt.Errorf("duplicate environment variable name")
+		}
+		seen[key] = true
+		value, ok := lookup(name)
+		if !ok {
+			return nil, fmt.Errorf("a requested environment variable is not set")
+		}
+		env = append(env, name+"="+value)
+	}
+	return env, nil
+}
+
+// Validate before Probe, so a bare executable name cannot trigger a probe
+// through the parent's PATH. Product CLI commands are checked before any
+// direct-control tool runs. Absolute paths do not attest binary identity.
+func validateExplicitExecutables(adapter, dsh, codex, claude string, task harnessadapter.Task) error {
+	switch adapter {
+	case "direct-control":
+		for _, tool := range task.Tools {
+			if len(tool.Command) > 0 && !filepath.IsAbs(tool.Command[0]) {
+				return fmt.Errorf("explicit environment requires absolute product executable paths")
+			}
+		}
+		return nil
+	case "dsh-headless":
+		if filepath.IsAbs(dsh) {
+			return nil
+		}
+	case "codex-exec":
+		if filepath.IsAbs(codex) {
+			return nil
+		}
+	case "claude-code":
+		if filepath.IsAbs(claude) {
+			return nil
+		}
+	default:
+		return fmt.Errorf("unknown adapter in explicit environment mode")
+	}
+	return fmt.Errorf("explicit environment requires an absolute harness executable path")
 }
