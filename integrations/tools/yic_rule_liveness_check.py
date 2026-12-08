@@ -104,10 +104,11 @@ def main():
         "artifact": {"path": args.artifact, "digest": digest(Path(args.artifact).resolve())},
         "observed": checks,
         "scope": (
-            "Parses every `in relative_lower` selector and counts reach two ways: the checker's "
-            "actual comparison (raw selector in the lower-cased path) and the earlier probe "
-            "(both sides folded). It reports case-dead selectors separately; it does not run the "
-            "checker and does not judge whether a reachable selector asserts the right thing."
+            "Parses the first selector literal on every `if ... in relative_lower` line and "
+            "counts reach two ways: the checker's actual comparison (raw selector in the "
+            "lower-cased path) and the earlier probe (both sides folded). It does not count "
+            "exclusion predicates after `and` on compound lines; it does not run the checker and "
+            "does not judge whether a reachable selector asserts the right thing."
         ),
     }
     Path(args.out).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -35,6 +35,8 @@ def main():
     text = (root / DOC).read_text(encoding="utf-8")
     end = text.find("## 1. ")
     block = text[:end] if end > 0 else text
+    current = text.find("## 現在の状態")
+    precedes = 0 <= current < end
 
     stated = {}
     for label, pattern in (
@@ -99,6 +101,7 @@ def main():
 
     checks = {
         "document": DOC,
+        "currentStatePrecedesSections": precedes,
         "statedNumbers": {key: list(value) if isinstance(value, tuple) else value
                           for key, value in stated.items()},
         "liveNumbers": live,
@@ -106,12 +109,13 @@ def main():
         "disagreements": disagreements,
         "finding": (
             "現在の状態の節は**「ここだけ読めば分かる」と約束している**。"
+            f"**その節が §1 より前に在る: {precedes}**。"
             f"**その節が示す数のうち、実測と食い違うものは{len(disagreements)}件**"
             + (f"（{', '.join(disagreements)}）" if disagreements else "")
             + "。**数を書いた節は自分も古くなる**ので、**節の数を実測と照合する必要がある。**"
         ),
     }
-    passed = len(disagreements) == 0
+    passed = len(disagreements) == 0 and precedes
 
     receipt = {
         "schema": "tai.reference.yic-current-state-numbers/v0",
