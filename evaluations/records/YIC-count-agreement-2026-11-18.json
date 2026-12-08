@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-11-18",
+  "date": "2026-12-09",
   "host": "Windows with Python 3.12 parsing the aggregates and the checker",
   "command": "python integrations/tools/yic_count_agreement_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-count-agreement-2026-11-18.json",
   "result": "PASS",
@@ -17,23 +17,23 @@
       {
         "aggregate": "yic_document_gates.py",
         "exists": true,
-        "entriesInSource": 21,
+        "entriesInSource": 28,
         "tuplesCounted": [
           "CHECKS"
         ],
-        "expectedByChecker": 21,
+        "expectedByChecker": 28,
         "agrees": true
       },
       {
         "aggregate": "yic_analysis_gates.py",
         "exists": true,
-        "entriesInSource": 36,
+        "entriesInSource": 131,
         "tuplesCounted": [
           "CHECKS",
           "TAI_ROOT_CHECKS",
           "PORTABLE_CHECKS"
         ],
-        "expectedByChecker": 36,
+        "expectedByChecker": 131,
         "agrees": true
       },
       {
