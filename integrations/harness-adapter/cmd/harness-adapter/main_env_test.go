@@ -1,9 +1,12 @@
 package main
 
 import (
+	"os"
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/hat47x/tai-pleroma/integrations/harness-adapter"
 )
 
 func TestSelectedEnvironment(t *testing.T) {
@@ -63,5 +66,35 @@ func TestSelectedEnvironmentPlatformNames(t *testing.T) {
 				t.Fatal("distinct case-sensitive variable names were lost")
 			}
 		})
+	}
+}
+
+func TestExplicitExecutablePreflight(t *testing.T) {
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		adapter string
+		fail    bool
+		dsh     string
+		codex   string
+		claude  string
+		tools   []harnessadapter.ToolOffer
+	}{
+		{adapter: "dsh-headless", fail: true, dsh: "dsh"},
+		{adapter: "dsh-headless", dsh: exe},
+		{adapter: "codex-exec", fail: true, codex: "codex"},
+		{adapter: "codex-exec", codex: exe},
+		{adapter: "claude-code", fail: true, claude: "claude"},
+		{adapter: "claude-code", claude: exe},
+		{adapter: "direct-control", tools: []harnessadapter.ToolOffer{{Command: []string{exe}}}},
+		{adapter: "direct-control", fail: true, tools: []harnessadapter.ToolOffer{{Command: []string{exe}}, {Command: []string{"tei"}}}},
+		{adapter: "unknown", fail: true},
+	} {
+		task := harnessadapter.Task{Tools: tc.tools}
+		if err := validateExplicitExecutables(tc.adapter, tc.dsh, tc.codex, tc.claude, task); (err != nil) != tc.fail {
+			t.Fatalf("unexpected preflight result for %s (fail=%t)", tc.adapter, tc.fail)
+		}
 	}
 }
