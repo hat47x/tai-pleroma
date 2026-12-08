@@ -31,12 +31,36 @@ func TestSelectedEnvironment(t *testing.T) {
 		{"no-opt-in", false, "PUBLIC", []string{"dsh-headless"}, nil, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := selectedEnvironment(tc.replace, tc.names, tc.adapters, lookup)
+			got, err := selectedEnvironment(tc.replace, tc.names, tc.adapters, "linux", lookup)
 			if (err != nil) != tc.fail || !reflect.DeepEqual(got, tc.want) {
 				t.Fatal("unexpected environment selection outcome")
 			}
 			if err != nil && strings.Contains(err.Error(), "secret") {
 				t.Fatal("environment value appeared in diagnostic")
+			}
+		})
+	}
+}
+
+func TestSelectedEnvironmentPlatformNames(t *testing.T) {
+	lookup := func(name string) (string, bool) { return "synthetic", true }
+	for _, tc := range []struct {
+		goos string
+		fail bool
+	}{
+		{"windows", true},
+		{"linux", false},
+	} {
+		t.Run(tc.goos, func(t *testing.T) {
+			got, err := selectedEnvironment(true, "PUBLIC,public", []string{"dsh-headless"}, tc.goos, lookup)
+			if (err != nil) != tc.fail {
+				t.Fatal("unexpected result for case-variant variable names")
+			}
+			if tc.fail && got != nil {
+				t.Fatal("a conflicting selection must not return a partial environment")
+			}
+			if !tc.fail && len(got) != 2 {
+				t.Fatal("distinct case-sensitive variable names were lost")
 			}
 		})
 	}
