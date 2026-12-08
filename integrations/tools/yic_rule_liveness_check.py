@@ -1,12 +1,13 @@
-"""Point the liveness reading at the selector that now exists, and at both loops.
+"""Measure the checker's selector reach under the comparison it actually performs.
 
-After the fix, the checker no longer compares `rule in name` with the original case: it
-compares `rule in relative_lower`. So "rules dead only on case" is no longer a category
-the checker can produce — the remaining question is which selectors reach no registered
-receipt at all. The old vocabulary made this look like 40 rules had died, when they had
-been made live.
+The checker selects per-receipt rules with `selector in relative_lower`, where
+`relative_lower` is a lower-cased path. A selector containing an upper-case letter can
+never match, even when it names a registered receipt. The previous reading compared
+`selector.lower() in name.lower()`, which made those dead selectors look live and
+reported only two "inert" selectors.
 
-This reads the checker's own selector list and counts reach across both receipt loops.
+This reads the checker's own selector list, counts reach under both comparisons, and
+reports the difference.
 """
 
 import argparse
@@ -54,28 +55,37 @@ def main():
 
     rows = []
     for selector in selectors:
-        reached = [name for name in names if selector.lower() in name.lower()]
+        actual = [name for name in names if selector in name.lower()]
+        probe = [name for name in names if selector.lower() in name.lower()]
         rows.append({
             "selector": selector,
-            "reach": len(reached),
-            "examples": reached[:2],
+            "actualReach": len(actual),
+            "probeReach": len(probe),
+            "caseDead": not actual and bool(probe),
+            "never": not actual and not probe,
+            "examples": actual[:2],
         })
 
-    inert = [row["selector"] for row in rows if row["reach"] == 0]
+    case_dead = [row["selector"] for row in rows if row["caseDead"]]
+    never = [row["selector"] for row in rows if row["never"]]
     checks = {
         "checker": CHECKER,
         "registeredNames": len(names),
         "selectors": len(selectors),
-        "selectorsReachingNothing": inert,
-        "inertCount": len(inert),
-        "comparesAgainst": "relative_lower",
+        "selectorsReachingNothing": never,
+        "inertCount": len(never),
+        "caseDeadSelectors": case_dead,
+        "caseDeadCount": len(case_dead),
+        "probeInertCount": len([row for row in rows if row["probeReach"] == 0]),
+        "comparesAgainst": "relative_lower (the selector itself is not folded)",
         "finding": (
-            f"checkerの全{len(selectors)}セレクタについて、"
-            f"登録{len(names)}件のうち何件に当たるかを数えた。"
-            f"**当たらないセレクタは{len(inert)}件**。"
-            "以前「大小文字の違いで死んでいる40件」と数えていたが、"
-            "選択が`relative_lower`に変わった後は**その区分自体が存在しない**。"
-            "残る問いは『一度も当たらない規則』だけである。"
+            f"checkerの全{len(selectors)}セレクタを、実際の比較（小文字のパスに対する生のセレクタ）で数えた。"
+            f"登録{len(names)}件のうち、**大小文字の違いで当たらないセレクタは{len(case_dead)}件**、"
+            f"**大小文字を問わず当たらないセレクタは{len(never)}件**。"
+            "以前の読みは`selector.lower() in name.lower()`で数えており、"
+            "大小文字で死んでいる規則を見えなくしていた。"
+            "§6.1.14.2の「大小文字40件を直した」は、比較側だけを`relative_lower`にしたため、"
+            "セレクタ側の大文字が残った。"
         ),
     }
     # This check reports the inert list; it does not fail on it. The list is the finding,
@@ -94,16 +104,17 @@ def main():
         "artifact": {"path": args.artifact, "digest": digest(Path(args.artifact).resolve())},
         "observed": checks,
         "scope": (
-            "Parses every `in relative_lower` selector and counts how many registered receipts "
-            "each reaches. It reports selectors that reach nothing; it does not judge whether a "
-            "reachable selector asserts the right thing, and it reads the source rather than "
-            "running the checker."
+            "Parses every `in relative_lower` selector and counts reach two ways: the checker's "
+            "actual comparison (raw selector in the lower-cased path) and the earlier probe "
+            "(both sides folded). It reports case-dead selectors separately; it does not run the "
+            "checker and does not judge whether a reachable selector asserts the right thing."
         ),
     }
     Path(args.out).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "selectors": len(selectors),
-        "inert": len(inert),
+        "caseDead": len(case_dead),
+        "never": len(never),
         "passed": passed,
     }, ensure_ascii=False))
     return 0 if passed else 1
