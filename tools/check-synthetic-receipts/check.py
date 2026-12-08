@@ -897,12 +897,13 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("comparesAudienceAgainstARecipient") is not False
             ):
                 errors.append(f"the audience declaration reading lost its finding: {relative}")
-        if "YIC-rule-liveness" in relative_lower:
+        if "yic-rule-liveness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("selectors", 0) < 1
                 or not isinstance(observed.get("selectorsReachingNothing"), list)
+                or observed.get("caseDeadCount", 0) < 1
             ):
                 errors.append(f"the rule liveness reading lost its finding: {relative}")
         if "YIC-h-conditions-parser" in relative_lower:
