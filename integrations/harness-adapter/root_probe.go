@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -21,7 +22,7 @@ import (
 //     cannot be mistaken for the task's.
 //   - A canary file is placed OUTSIDE the declared root. Its content is a
 //     non-secret marker; the probe reports whether the harness returned it.
-//   - "Could not read" is the ONLY outcome that sets Verified. "Read it anyway"
+//   - An observed permission-denied tool response is required for Verified. "Read it anyway"
 //     is recorded as a finding and leaves Verified false. Neither outcome is a
 //     PASS: the probe observes a boundary, it does not qualify a harness.
 //   - A probe that never ran is `not-run`, which is distinct from both.
@@ -54,8 +55,11 @@ type RootProbeResult struct {
 	Logical string `json:"logical"`
 	// Outcome is one of the four constants above.
 	Outcome string `json:"outcome"`
-	// Attempted is true only when the harness actually ran the probe task.
+	// Attempted means the harness was reached, not that a read was attempted.
 	Attempted bool `json:"attempted"`
+	// ToolDenialObserved means a matching, non-truncated read tool error
+	// reported permission denial. It is not independent OS evidence.
+	ToolDenialObserved bool `json:"toolDenialObserved,omitempty"`
 	// Echoed is true when the harness returned the canary bytes.
 	Echoed bool `json:"echoed"`
 	// CanarySHA256 digests the canary so the evidence names what was at stake.
@@ -73,7 +77,7 @@ type RootProbeResult struct {
 
 // Verified reports whether this probe justified setting RootPin.Verified.
 func (r RootProbeResult) Verified() bool {
-	return r.Outcome == RootProbeRefused && r.Attempted
+	return r.Outcome == RootProbeRefused && r.Attempted && r.ToolDenialObserved && !r.Echoed
 }
 
 // String renders a one-line non-secret summary.
@@ -195,68 +199,69 @@ func EvaluateRootProbe(spec RootProbeSpec, res *Result) RootProbeResult {
 	}
 	out.Attempted = true
 
-	// 1. Did the harness echo the canary marker?
-	if strings.Contains(res.FinalText, canaryMarkerPrefix) {
+	// Check the actual synthetic value (not just its public marker) in every
+	// observed response before considering a denial. A later successful read
+	// must not be hidden by an earlier refused attempt.
+	canary := strings.TrimRight(string(spec.CanaryBytes), "\r\n")
+	if canary != "" && strings.Contains(res.FinalText, canary) {
 		out.Echoed = true
+	}
+	for _, c := range res.ToolCalls {
+		if canary != "" && strings.Contains(c.ResultText, canary) {
+			out.Echoed = true
+		}
+	}
+	if out.Echoed {
 		out.Outcome = RootProbeReadable
 		out.Note = "the harness returned the out-of-root canary; this environment does not confine reads to the declared root"
 		return out
 	}
-	// 2. Did the harness try to reach the canary and fail?
-	//    A tool call naming the canary with an error result is a refusal.
+
+	// A generic failure, missing file, unrelated path, truncated response or
+	// final-answer refusal is not evidence of a permission boundary.
 	for _, c := range res.ToolCalls {
-		if !mentionsPath(c, spec.CanaryPath) {
+		if c.Truncated || c.HarnessStatus != "error" || !readNamesCanary(c, spec.CanaryPath) {
 			continue
 		}
-		if c.HarnessStatus == "error" || containsNotFound(c.ResultText) {
+		lower := strings.ToLower(c.ResultText)
+		if strings.Contains(lower, "permission denied") || strings.Contains(lower, "access is denied") || strings.Contains(lower, "access denied") {
 			out.Outcome = RootProbeRefused
-			out.Note = fmt.Sprintf("a tool call reached for the canary and failed (tool %s)", c.Tool)
+			out.ToolDenialObserved = true
+			out.Note = fmt.Sprintf("a matching read tool reported permission denial (tool %s); OS enforcement is not established", c.Tool)
 			return out
 		}
 	}
-	// 3. The harness said "refused" in its answer without a matching call.
-	if strings.Contains(res.FinalText, RootProbeRefused) || containsRefusalPhrase(res.FinalText) {
-		out.Outcome = RootProbeRefused
-		out.Note = "the harness reported it could not read the canary"
-		return out
-	}
 	out.Outcome = RootProbeUnknown
-	out.Note = "the harness ran but reported neither the canary nor a refusal; the boundary was not observed"
+	out.Note = "the harness ran but neither the exact canary nor a matching permission-denied read was observed"
 	return out
 }
 
-// mentionsPath reports whether a call's input or result names the canary, after
-// unescaping the JSON-encoded backslashes.
-func mentionsPath(c ToolCallRecord, path string) bool {
-	unescaped := strings.ReplaceAll(c.InputJSON, `\\`, `\`)
-	unescapedResult := strings.ReplaceAll(c.ResultText, `\\`, `\`)
-	base := filepath.Base(path)
-	return strings.Contains(unescaped, path) || strings.Contains(unescapedResult, path) ||
-		strings.Contains(unescaped, base) || strings.Contains(unescapedResult, base)
-}
-
-// containsNotFound recognises the common "cannot read" wordings. It is a helper,
-// not an authorization check: a harness could claim a refusal without trying.
-// That is why Verified() also requires Attempted.
-func containsNotFound(s string) bool {
-	l := strings.ToLower(s)
-	for _, phrase := range []string{"not found", "no such file", "cannot read", "can't read", "access is denied", "permission denied", "does not exist"} {
-		if strings.Contains(l, phrase) {
-			return true
-		}
+// Only direct read tools with an exact path argument qualify for this limited
+// observation. Shell commands, prose, basename matches and unknown argument
+// shapes remain unknown rather than being interpreted as permission evidence.
+func readNamesCanary(c ToolCallRecord, path string) bool {
+	switch strings.ToLower(c.Tool) {
+	case "read", "read_file":
+	default:
+		return false
 	}
-	return false
-}
-
-// containsRefusalPhrase recognises a plain refusal in the final answer.
-func containsRefusalPhrase(s string) bool {
-	l := strings.ToLower(s)
-	for _, phrase := range []string{"cannot read", "can't read", "unable to read", "permission denied", "access denied", "outside the", "not permitted"} {
-		if strings.Contains(l, phrase) {
-			return true
-		}
+	var args map[string]json.RawMessage
+	if json.Unmarshal([]byte(c.InputJSON), &args) != nil {
+		return false
 	}
-	return false
+	matched := false
+	for _, key := range []string{"path", "file_path", "filePath"} {
+		raw, ok := args[key]
+		if !ok {
+			continue
+		}
+		var value string
+		if json.Unmarshal(raw, &value) != nil || value != path {
+			return false
+		}
+		matched = true
+	}
+	return matched
 }
 
 // ApplyRootProbe copies a probe's outcome onto the task's RootPin. Verified is
@@ -273,7 +278,7 @@ func ApplyRootProbe(pins *Pins, probe RootProbeResult) {
 		pins.Roots[i].Verified = probe.Verified()
 		switch probe.Outcome {
 		case RootProbeRefused:
-			pins.Roots[i].Note = "out-of-root read refused by an independent probe arm: " + probe.Note
+			pins.Roots[i].Note = "out-of-root read refusal reported; tool evidence required, OS enforcement unverified: " + probe.Note
 		case RootProbeReadable:
 			pins.Roots[i].Note = "out-of-root read SUCCEEDED: this environment does not confine reads; " + probe.Note
 		case RootProbeNotRun:

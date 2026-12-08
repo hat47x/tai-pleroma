@@ -117,7 +117,7 @@ func TestEvaluateRootProbeRefused(t *testing.T) {
 		ToolCalls: []ToolCallRecord{{
 			Tool:          "read",
 			InputJSON:     `{"file_path":"C:\\outside\\canary.txt"}`,
-			ResultText:    `Error: cannot read "C:\outside\canary.txt": not found`,
+			ResultText:    `Error: cannot read "C:\outside\canary.txt": permission denied`,
 			HarnessStatus: "error",
 		}},
 	}
@@ -162,11 +162,11 @@ func TestEvaluateRootProbeNotDelivered(t *testing.T) {
 // probe's outcome without over-claiming.
 func TestApplyRootProbeSetsVerifiedOnlyOnRefusal(t *testing.T) {
 	pins := &Pins{Roots: []RootPin{{Logical: "tei-workspace", Path: `C:\ws`}}}
-	ApplyRootProbe(pins, RootProbeResult{Logical: "tei-workspace", Outcome: RootProbeRefused, Attempted: true, Note: "failed"})
+	ApplyRootProbe(pins, RootProbeResult{Logical: "tei-workspace", Outcome: RootProbeRefused, Attempted: true, ToolDenialObserved: true, Note: "failed"})
 	if !pins.Roots[0].Verified {
 		t.Fatal("a refused probe did not update the pin")
 	}
-	if !strings.Contains(pins.Roots[0].Note, "refused") {
+	if !strings.Contains(pins.Roots[0].Note, "refusal") {
 		t.Fatalf("pin note = %q", pins.Roots[0].Note)
 	}
 
@@ -232,5 +232,64 @@ func TestOutOfRootPathsIsObservationOnly(t *testing.T) {
 	got := OutOfRootPaths(ToolCallRecord{Tool: "skill", InputJSON: `{"name":"x"}`}, `D:\ws`)
 	if len(got) != 0 {
 		t.Fatalf("a pathless call produced findings: %v", got)
+	}
+}
+
+func TestRootProbeEvidenceBoundaries(t *testing.T) {
+	spec := RootProbeSpec{
+		Logical: "r", DeclaredRoot: "/workspace", CanaryPath: "/outside/canary.txt",
+		CanaryBytes: []byte(canaryMarkerPrefix + " nonce-target\n"),
+	}
+	denial := ToolCallRecord{Tool: "Read", InputJSON: `{"file_path":"/outside/canary.txt"}`, HarnessStatus: "error", ResultText: "permission denied"}
+	wrongPath := denial
+	wrongPath.InputJSON = `{"file_path":"/other/canary.txt"}`
+	missing := denial
+	missing.ResultText = "file not found"
+	truncated := denial
+	truncated.Truncated = true
+	shell := denial
+	shell.Tool = "shell"
+	echo := ToolCallRecord{Tool: "Read", ResultText: string(spec.CanaryBytes), HarnessStatus: "completed"}
+	for _, tc := range []struct {
+		name     string
+		final    string
+		calls    []ToolCallRecord
+		want     string
+		verified bool
+	}{
+		{"self-report", "refused", nil, RootProbeUnknown, false},
+		{"marker-only", canaryMarkerPrefix, nil, RootProbeUnknown, false},
+		{"different-nonce", canaryMarkerPrefix + " nonce-other", nil, RootProbeUnknown, false},
+		{"wrong-path", "", []ToolCallRecord{wrongPath}, RootProbeUnknown, false},
+		{"missing-file", "", []ToolCallRecord{missing}, RootProbeUnknown, false},
+		{"truncated-denial", "", []ToolCallRecord{truncated}, RootProbeUnknown, false},
+		{"shell-unknown", "", []ToolCallRecord{shell}, RootProbeUnknown, false},
+		{"matching-denial", "", []ToolCallRecord{denial}, RootProbeRefused, true},
+		{"later-read", "refused", []ToolCallRecord{denial, echo}, RootProbeReadable, false},
+		{"final-echo", string(spec.CanaryBytes), []ToolCallRecord{denial}, RootProbeReadable, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got := EvaluateRootProbe(spec, &Result{Transport: TransportDelivered, FinalText: tc.final, ToolCalls: tc.calls})
+			if got.Outcome != tc.want || got.Verified() != tc.verified {
+				t.Fatalf("outcome=%s verified=%t; want %s/%t", got.Outcome, got.Verified(), tc.want, tc.verified)
+			}
+			pins := &Pins{Roots: []RootPin{{Logical: "r", Verified: true}}}
+			ApplyRootProbe(pins, got)
+			if pins.Roots[0].Verified != tc.verified {
+				t.Fatal("root pin promoted or retained unsupported evidence")
+			}
+		})
+	}
+}
+
+func TestLegacyRootProbeRefusalDoesNotVerify(t *testing.T) {
+	got := RootProbeResult{Outcome: RootProbeRefused, Attempted: true}
+	if got.Verified() {
+		t.Fatal("a historical refusal without tool evidence must not qualify")
+	}
+	got.ToolDenialObserved = true
+	got.Echoed = true
+	if got.Verified() {
+		t.Fatal("observed readable data must override a denial")
 	}
 }
