@@ -2,7 +2,9 @@ package harnessadapter
 
 import (
 	"context"
+	"encoding/json"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -73,5 +75,44 @@ func TestProcessRunnerConfiguredEnvironment(t *testing.T) {
 		if _, err := runner.Exec(context.Background(), spec); err == nil {
 			t.Fatal("conflicting environment was not rejected")
 		}
+	}
+}
+
+func TestExecSpecJSONOmitsEnvironmentValues(t *testing.T) {
+	spec := ExecSpec{Argv: []string{"synthetic-executable"}, Env: []string{"YIC_PRIVATE=synthetic-secret"}, ReplaceEnv: true}
+	data, err := json.Marshal(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := fields["env"]; ok || strings.Contains(string(data), "synthetic-secret") {
+		t.Fatal("environment values must not be serialized")
+	}
+	if string(fields["replaceEnv"]) != "true" {
+		t.Fatal("non-secret mode was not preserved")
+	}
+}
+
+func TestProcessRunnerExplicitExecutablePath(t *testing.T) {
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, candidate := range []string{filepath.Base(exe), "." + string(os.PathSeparator) + filepath.Base(exe)} {
+		spec := ExecSpec{Argv: []string{candidate}, ReplaceEnv: true}
+		if _, err := (ProcessRunner{}).Exec(context.Background(), spec); err == nil || !strings.Contains(err.Error(), "absolute executable path") {
+			t.Fatal("relative executable was not rejected before launch")
+		}
+	}
+	runner := ProcessRunner{Environment: []string{}}
+	if _, err := runner.Exec(context.Background(), ExecSpec{Argv: []string{filepath.Base(exe)}}); err == nil {
+		t.Fatal("runner-level environment selection bypassed executable validation")
+	}
+	got, err := runner.Exec(context.Background(), ExecSpec{Argv: []string{exe, "-test.run=^TestProcessRunnerEnvironmentChild$", "--", "yic-env-probe"}})
+	if err != nil || got.ExitCode != 0 || strings.TrimSpace(string(got.Stdout)) != "parent=false public=" {
+		t.Fatal("absolute executable failed in explicit environment")
 	}
 }
