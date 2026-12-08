@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "host": "Windows with Python 3.12 generating and checking the record's section index",
   "command": "python integrations/tools/yic_section_index.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-section-index-2026-12-02.json --apply",
   "result": "PASS",
