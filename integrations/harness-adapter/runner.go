@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -22,8 +23,8 @@ type ExecSpec struct {
 	Stdin []byte `json:"-"`
 	// Env contains KEY=VALUE entries. By default they extend the parent environment.
 	// When ReplaceEnv is true, only these entries are requested for the child.
-	// Do not serialize specs containing credentials or other protected values.
-	Env []string `json:"env,omitempty"`
+	// Environment values are execution input, never JSON evidence.
+	Env []string `json:"-"`
 	// ReplaceEnv opts out of parent environment inheritance. OS-required entries
 	// may still be supplied by Go; this does not implement OS or network isolation.
 	ReplaceEnv bool `json:"replaceEnv,omitempty"`
@@ -69,6 +70,11 @@ func (r ProcessRunner) Exec(ctx context.Context, spec ExecSpec) (ExecResult, err
 	}
 	if len(spec.Argv) == 0 {
 		return ExecResult{}, errors.New("empty argv")
+	}
+	// CommandContext resolves a bare name using the parent PATH, before
+	// cmd.Env is assigned. Explicit environment mode must not do that.
+	if spec.ReplaceEnv && !filepath.IsAbs(spec.Argv[0]) {
+		return ExecResult{}, errors.New("explicit environment requires an absolute executable path")
 	}
 	if spec.Timeout > 0 {
 		var cancel context.CancelFunc
