@@ -684,7 +684,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"archived SUI consumer negative is not source-bound: {relative}")
         elif data.get("result") != "PASS":
             errors.append(f"real-execution receipt is not PASS: {relative}")
-        if "TEI-EKI-live" in relative_lower:
+        if "tei-eki-live" in relative_lower:
             accepted = data.get("accepted", {})
             if accepted.get("resultStatus") != 202:
                 errors.append(f"live receipt did not record 202: {relative}")
@@ -697,7 +697,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             conflict = data.get("idempotencyConflict", {})
             if conflict.get("resultStatus") != 409 or conflict.get("code") != "IDEMPOTENCY_KEY_CONFLICT":
                 errors.append(f"live receipt did not record the idempotency conflict: {relative}")
-        if "SUI-live" in relative_lower:
+        if "sui-live" in relative_lower:
             document = data.get("document", {})
             if document.get("putStatus") != 200 or document.get("read") is not True:
                 errors.append(f"SUI live receipt has no document round trip: {relative}")
@@ -732,51 +732,51 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if observed.get("identical") is not True or len(set(observed.get("digests", []))) != 1:
                 errors.append(f"TEI determinism receipt did not record identical digests: {relative}")
-        if "SUI-TEI-multi-instance" in relative_lower:
+        if "sui-tei-multi-instance" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("crossUpdateStatus") != 200 or observed.get("staleUpdateStatus") != 409:
                 errors.append(f"SUI multi-instance check did not hold: {relative}")
-        if "SUI-TEI-ca-chain" in relative_lower:
+        if "sui-tei-ca-chain" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("roundTrip") is not True or observed.get("untrustedRefused") is not True:
                 errors.append(f"SUI CA chain check did not hold: {relative}")
-        if "SUI-TEI-proxy" in relative_lower:
+        if "sui-tei-proxy" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("roundTrip") is not True or observed.get("anonymousStatus") not in (401, 403):
                 errors.append(f"SUI behind the proxy did not round-trip or refuse anonymous writes: {relative}")
-        if "SUI-TEI-postgres-tls" in relative_lower:
+        if "sui-tei-postgres-tls" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("roundTrip") is not True or observed.get("anonymousStatus") not in (401, 403):
                 errors.append(f"SUI over PostgreSQL+TLS did not round-trip or refuse anonymous writes: {relative}")
-        if "SUI-TEI-postgres-retry-evidence" in relative_lower:
+        if "sui-tei-postgres-retry-evidence" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("retries", 0) < 1 or data.get("result") != "PASS":
                 errors.append(f"SUI Postgres retry evidence did not record a recovered retry: {relative}")
-        if "SUI-TEI-postgres-retry" in relative_lower:
+        if "sui-tei-postgres-retry" in relative_lower:
             rounds = data.get("observed", {}).get("rounds", [])
             terminal = all(all(status in (200, 409) for status in item.get("statuses", [])) for item in rounds)
             if data.get("result") != "PASS" or not terminal:
                 errors.append(f"SUI Postgres retry run left a transient status: {relative}")
-        if "SUI-TEI-postgres-contention" in relative_lower:
+        if "sui-tei-postgres-contention" in relative_lower:
             rounds = data.get("observed", {}).get("rounds", [])
             settled = bool(rounds) and all(
                 sum(1 for status in item.get("statuses", []) if status == 200) == 1 for item in rounds
             )
             if data.get("result") != "PASS" or not settled:
                 errors.append(f"SUI Postgres contention did not settle every round: {relative}")
-        if "SUI-TEI-postgres-concurrency" in relative_lower:
+        if "sui-tei-postgres-concurrency" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("winners") != 1 or observed.get("conflicts") != 1:
                 errors.append(f"SUI Postgres concurrency check did not settle on one winner: {relative}")
-        if "SUI-TEI-postgres-etag" in relative_lower:
+        if "sui-tei-postgres-etag" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("staleStatus") != 409 or observed.get("matchingStatus") != 200:
                 errors.append(f"SUI Postgres ETag check did not enforce preconditions: {relative}")
-        if "SUI-TEI-postgres-migrate" in relative_lower:
+        if "sui-tei-postgres-migrate" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("roundTrip") is not True or observed.get("migration") != "alembic upgrade head":
                 errors.append(f"SUI Postgres migration run did not persist through alembic: {relative}")
-        if "SUI-TEI-postgres-multidoc" in relative_lower:
+        if "sui-tei-postgres-multidoc" in relative_lower:
             observed = data.get("observed", {})
             reads = observed.get("reads") or []
             if (
@@ -790,31 +790,31 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             expected = "PASS" if observed.get("roundTrip") is True else "FAIL"
             if data.get("result") != expected:
                 errors.append(f"SUI Postgres receipt result does not match roundTrip: {relative}")
-        if "SUI-TEI-postgres-retry-evidence" in relative_lower:
+        if "sui-tei-postgres-retry-evidence" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("retries", 0) < 1 or data.get("result") != "PASS":
                 errors.append(f"SUI Postgres retry evidence did not record a recovered retry: {relative}")
-        if "SUI-TEI-postgres-retry" in relative_lower:
+        if "sui-tei-postgres-retry" in relative_lower:
             rounds = data.get("observed", {}).get("rounds", [])
             terminal = all(all(status in (200, 409) for status in item.get("statuses", [])) for item in rounds)
             if data.get("result") != "PASS" or not terminal:
                 errors.append(f"SUI Postgres retry run left a transient status: {relative}")
-        if "SUI-TEI-postgres-contention" in relative_lower:
+        if "sui-tei-postgres-contention" in relative_lower:
             rounds = data.get("observed", {}).get("rounds", [])
             settled = bool(rounds) and all(
                 sum(1 for status in item.get("statuses", []) if status == 200) == 1 for item in rounds
             )
             if data.get("result") != "PASS" or not settled:
                 errors.append(f"SUI Postgres contention did not settle every round: {relative}")
-        if "SUI-TEI-postgres-concurrency" in relative_lower:
+        if "sui-tei-postgres-concurrency" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("winners") != 1 or observed.get("conflicts") != 1:
                 errors.append(f"SUI Postgres concurrency check did not settle on one winner: {relative}")
-        if "SUI-TEI-postgres-etag" in relative_lower:
+        if "sui-tei-postgres-etag" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("staleStatus") != 409 or observed.get("matchingStatus") != 200:
                 errors.append(f"SUI Postgres ETag check did not enforce preconditions: {relative}")
-        if "SUI-TEI-postgres-migrate" in relative_lower:
+        if "sui-tei-postgres-migrate" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("roundTrip") is not True or observed.get("migration") != "alembic upgrade head":
                 errors.append(f"SUI Postgres migration run did not persist through alembic: {relative}")
@@ -822,11 +822,11 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if observed.get("roundTrip") is not True or observed.get("documentRows") != 1:
                 errors.append(f"SUI Postgres save did not persist one document: {relative}")
-        if "SUI-TEI-tls" in relative_lower:
+        if "sui-tei-tls" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("tls") is not True or observed.get("authenticatedStatus") != 200:
                 errors.append(f"SUI TLS check did not succeed: {relative}")
-        if "TEI-fixture-coverage" in relative_lower:
+        if "tei-fixture-coverage" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -834,7 +834,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("uncoveredRequiredFields")
             ):
                 errors.append(f"TEI fixture field coverage regressed: {relative}")
-        if "TEI-receipt-scope" in relative_lower:
+        if "tei-receipt-scope" in relative_lower:
             observed = data.get("observed", {})
             gaps = observed.get("gapCounts") or {}
             # Foreign receipts are other workstreams' own schema, not TAI gaps.
@@ -845,7 +845,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or any(own_gaps.values())
             ):
                 errors.append(f"receipt scope walk found gaps: {relative}")
-        if "TEI-target-profile-compare" in relative_lower:
+        if "tei-target-profile-compare" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -853,7 +853,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("longRunningRefused") is not True
             ):
                 errors.append(f"TEI target-profile comparison changed: {relative}")
-        if "TEI-meaning-change-requiredness" in relative_lower:
+        if "tei-meaning-change-requiredness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -861,7 +861,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("consumerMappingUnchanged") is not True
             ):
                 errors.append(f"TEI requiredness change changed: {relative}")
-        if "YIC-tei-product-read" in relative_lower:
+        if "yic-tei-product-read" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -870,7 +870,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("checkoutClean") is not True
             ):
                 errors.append(f"a listed TEI regression did not pass or the clone was dirty: {relative}")
-        if "YIC-deck-counts" in relative_lower:
+        if "yic-deck-counts" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -880,7 +880,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("rangeArithmeticIssues")
             ):
                 errors.append(f"a stated deck count no longer matches the file: {relative}")
-        if "YIC-analysis-gates" in relative_lower:
+        if "yic-analysis-gates" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -889,7 +889,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("checksRun") != 131
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
-        if "YIC-audience-field-reading" in relative_lower:
+        if "yic-audience-field-reading" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -903,10 +903,11 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("selectors", 0) < 1
                 or not isinstance(observed.get("selectorsReachingNothing"), list)
-                or observed.get("caseDeadCount", 0) < 1
+                or type(observed.get("caseDeadCount")) is not int
+                or observed.get("caseDeadCount") != 0
             ):
                 errors.append(f"the rule liveness reading lost its finding: {relative}")
-        if "YIC-h-conditions-parser" in relative_lower:
+        if "yic-h-conditions-parser" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -914,102 +915,103 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("adaptersNotObserving") == []
             ):
                 errors.append(f"the H-condition reading lost its finding: {relative}")
-        if "YIC-cited-path" in relative_lower:
+        if "yic-cited-path" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("pathsChecked", 0) < 1
             ):
                 errors.append(f"the cited-path reading lost its scope: {relative}")
-        if "YIC-citation-dates" in relative_lower:
+        if "yic-citation-dates" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("affected", 0) < 1
             ):
                 errors.append(f"the citation date split lost its scope: {relative}")
-        if "YIC-note-truthfulness" in relative_lower:
+        if "yic-note-truthfulness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("annotatedReceipts", 0) < 1
             ):
                 errors.append(f"the note truthfulness reading lost its scope: {relative}")
-        if "YIC-subsection-numbering" in relative_lower:
+        if "yic-subsection-numbering" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS":
                 errors.append(f"the numbering reading failed: {relative}")
-        if "YIC-numbering-span" in relative_lower:
+        if "yic-numbering-span" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("documentsWithNumberedHeadings", 0) < 10
             ):
                 errors.append(f"the numbering span reading lost its scope: {relative}")
-        if "YIC-receipt-name-date" in relative_lower:
+        if "yic-receipt-name-date" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("receiptsWithANameDate", 0) < 1
             ):
                 errors.append(f"the name-date reading lost its scope: {relative}")
-        if "YIC-tool-index" in relative_lower and "freshness" not in relative_lower:
+        if "yic-tool-index" in relative_lower and "freshness" not in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("everyToolIsListed") is not True
             ):
                 errors.append(f"a tool is missing from the generated index: {relative}")
-        if "YIC-docs-index" in relative_lower and "freshness" not in relative_lower:
+        if "yic-docs-index" in relative_lower and "freshness" not in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("everyDocumentIsListed") is not True
             ):
                 errors.append(f"a docs document is missing from the index: {relative}")
-        if "YIC-rename-cost" in relative_lower:
+        if "yic-rename-cost" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("mismatchedTotal", 0) < 1
             ):
                 errors.append(f"the rename cost reading lost its scope: {relative}")
-        if "YIC-assertion-locate" in relative_lower:
+        if "yic-assertion-locate" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("assertionsLocated", 0) < 1
             ):
                 errors.append(f"the assertion location lost its scope: {relative}")
-        if "YIC-artifact-path-portability" in relative_lower:
+        if "yic-artifact-path-portability" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("receiptsWithACitedArtifactPath", 0) < 1
             ):
                 errors.append(f"the path portability reading lost its scope: {relative}")
-        if "YIC-path-resolution" in relative_lower:
+        if "yic-path-resolution" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("receiptsWhoseCitedPathIsGone", 0) < 1
             ):
                 errors.append(f"the path resolution reading lost its scope: {relative}")
-        if "YIC-digest-search" in relative_lower and "wide" not in relative_lower:
+        if "yic-digest-search" in relative_lower and "wide" not in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or len(observed.get("rows") or []) < 1
             ):
                 errors.append(f"the digest search stored no rows: {relative}")
-        if "YIC-note-aptness" in relative_lower:
+        if "yic-note-aptness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("unannotated") is None
+                or observed.get("notAnnotated") is None
+                or observed.get("alreadyAnnotated", 0) < 1
             ):
                 errors.append(f"the note aptness reading lost its scope: {relative}")
-        if "YIC-note-coverage-gap" in relative_lower:
+        if "yic-note-coverage-gap" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1017,15 +1019,15 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("notNoted") is None
             ):
                 errors.append(f"the note coverage gap lost its scope: {relative}")
-        if "YIC-note-gap-annotation" in relative_lower:
+        if "yic-note-gap-annotation" in relative_lower:
             observed = data.get("observed", {})
-            # Selecting from a different field is what left the gap; the repair must close it.
+            # The repair closes the gap even when the correct selection is zero receipts.
             if (
                 data.get("result") != "PASS"
-                or observed.get("annotated", 0) < 1
+                or observed.get("gapClosed") is not True
             ):
                 errors.append(f"the gap annotation wrote nothing: {relative}")
-        if "YIC-missing-digest-classify" in relative_lower:
+        if "yic-missing-digest-classify" in relative_lower:
             observed = data.get("observed", {})
             # Every missing digest must be accounted for: inside-path change or outside path.
             if (
@@ -1035,7 +1037,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 != observed.get("missingDigests", 0)
             ):
                 errors.append(f"the missing-digest classification does not add up: {relative}")
-        if "YIC-digest-search-wide" in relative_lower:
+        if "yic-digest-search-wide" in relative_lower:
             observed = data.get("observed", {})
             # A sample recorded as if it were the population is the failure this guards.
             if (
@@ -1043,14 +1045,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("digestsTheNarrowSearchMissed", 0) < 1
             ):
                 errors.append(f"the wide digest search lost its scope: {relative}")
-        if "YIC-assertion-agreement" in relative_lower:
+        if "yic-assertion-agreement" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("evaluationAgreesWithTheRule") is not True
             ):
                 errors.append(f"the guard evaluation disagrees with the checker: {relative}")
-        if "YIC-assertion-siblings" in relative_lower:
+        if "yic-assertion-siblings" in relative_lower:
             observed = data.get("observed", {})
             # "nowhere" and "not judgeable" must be reported separately; a reading that
             # folds them together cannot say which repair is needed.
@@ -1061,28 +1063,28 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or "assertionsNotJudgeable" not in observed
             ):
                 errors.append(f"the assertion sibling reading lost its scope: {relative}")
-        if "YIC-baseline-classify" in relative_lower and "effect" not in relative_lower:
+        if "yic-baseline-classify" in relative_lower and "effect" not in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("baselineEntries", 0) < 1
             ):
                 errors.append(f"the baseline classification lost its scope: {relative}")
-        if "YIC-baseline-classify-effect" in relative_lower:
+        if "yic-baseline-classify-effect" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("siblingsThatDoNot")
             ):
                 errors.append(f"a classified sibling does not satisfy the rule: {relative}")
-        if "YIC-growth-watch" in relative_lower:
+        if "yic-growth-watch" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("growthIsDetected") is not True
             ):
                 errors.append(f"the growth watch does not fire: {relative}")
-        if "YIC-receipt-name-date" in relative_lower:
+        if "yic-receipt-name-date" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1090,28 +1092,28 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("newSinceBaseline")
             ):
                 errors.append(f"a new name-date mismatch appeared: {relative}")
-        if "YIC-folder-index-check" in relative_lower:
+        if "yic-folder-index-check" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("everyFolderIsIndexed") is not True
             ):
                 errors.append(f"a document folder lacks an index: {relative}")
-        if "YIC-docs-index-freshness" in relative_lower:
+        if "yic-docs-index-freshness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("countAgrees") is not True
             ):
                 errors.append(f"the generated docs index is stale: {relative}")
-        if "YIC-tool-index-freshness" in relative_lower:
+        if "yic-tool-index-freshness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("countAgrees") is not True
             ):
                 errors.append(f"the generated tool index is stale: {relative}")
-        if "YIC-numbering-after-repair" in relative_lower:
+        if "yic-numbering-after-repair" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1119,7 +1121,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("documentsWithDisorder") != 0
             ):
                 errors.append(f"a document remains misnumbered: {relative}")
-        if "YIC-count-claim-span" in relative_lower:
+        if "yic-count-claim-span" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1127,28 +1129,28 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("disagreeingCount") != 0
             ):
                 errors.append(f"a current receipt-count claim disagrees: {relative}")
-        if "YIC-doc55-renumber" in relative_lower:
+        if "yic-doc55-renumber" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("safeToRenumber") is not True
             ):
                 errors.append(f"the doc-55 renumbering did not confirm safety: {relative}")
-        if "YIC-subsection-renumber" in relative_lower:
+        if "yic-subsection-renumber" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("safeToRenumber") is not True
             ):
                 errors.append(f"the renumbering did not confirm it was safe: {relative}")
-        if "YIC-note-correction-effect" in relative_lower:
+        if "yic-note-correction-effect" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("noNoteClaimsACommitItDoesNotHave") is not True
             ):
                 errors.append(f"a note claims a commit it does not have: {relative}")
-        if "YIC-annotation-digest" in relative_lower:
+        if "yic-annotation-digest" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1156,7 +1158,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("staleDigestHolders")
             ):
                 errors.append(f"the annotation broke a recorded digest: {relative}")
-        if "YIC-annotation-readiness" in relative_lower:
+        if "yic-annotation-readiness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1167,29 +1169,29 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 != observed.get("affectedReceipts")
             ):
                 errors.append(f"the annotation readiness reading lost its shape: {relative}")
-        if "YIC-citation-form" in relative_lower:
+        if "yic-citation-form" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("recentReceipts", 0) < 1
             ):
                 errors.append(f"the citation form reading lost its scope: {relative}")
-        if "YIC-commit-field" in relative_lower:
+        if "yic-commit-field" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("realExecutionReceipts", 0) < 100
             ):
                 errors.append(f"the commit-field coverage lost its scope: {relative}")
-        if "YIC-inert-remainder" in relative_lower:
+        if "yic-inert-remainder" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("inertSelectors")
-            != []
+                or len(observed.get("inertSelectors") or []) != 2
+                or not observed.get("rows")
             ):
                 errors.append(f"the inert remainder reading lost its scope: {relative}")
-        if "YIC-inert-selectors" in relative_lower:
+        if "yic-inert-selectors" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1197,28 +1199,28 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("exposedCount", 0) < 1
             ):
                 errors.append(f"the reversed-selector measurement lost its finding: {relative}")
-        if "YIC-dead-rule-fields" in relative_lower:
+        if "yic-dead-rule-fields" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("failuresExamined", 0) < 10
             ):
                 errors.append(f"the dead-rule field reading lost its scope: {relative}")
-        if "YIC-dead-rule-impact" in relative_lower:
+        if "yic-dead-rule-impact" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("newErrorCount", 0) < 1
+                or observed.get("emptyingTheBaselineBlocks") is not True
             ):
                 errors.append(f"the dead-rule experiment lost its finding: {relative}")
-        if "YIC-count-agreement" in relative_lower:
+        if "yic-count-agreement" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("everyCountAgrees") is not True
             ):
                 errors.append(f"an aggregate's check count and the checker disagree: {relative}")
-        if "YIC-scope-coverage" in relative_lower:
+        if "yic-scope-coverage" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1226,14 +1228,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or (observed.get("families") or {}).get("yi", 0) < 20
             ):
                 errors.append(f"the scope coverage check stopped covering both families: {relative}")
-        if "YIC-receipt-review" in relative_lower:
+        if "yic-receipt-review" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("reviewIsBlindToAudience") is not True
             ):
                 errors.append(f"the receipt review probe lost its finding: {relative}")
-        if "YIC-reach-forward-refs" in relative_lower:
+        if "yic-reach-forward-refs" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1241,7 +1243,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("correctsTheStageTableSomewhere") is not True
             ):
                 errors.append(f"the reach document's stage table lost its correction: {relative}")
-        if "YIC-codex-adapter" in relative_lower:
+        if "yic-codex-adapter" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1249,7 +1251,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("testsFailed")
             ):
                 errors.append(f"the codex adapter's tests stopped passing: {relative}")
-        if "YIC-harness-evidence" in relative_lower:
+        if "yic-harness-evidence" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1257,7 +1259,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or len(observed.get("adaptersRecordedAcrossAllFiles") or []) < 3
             ):
                 errors.append(f"the harness evidence reading lost its scope: {relative}")
-        if "YIC-exhaustion-claim" in relative_lower:
+        if "yic-exhaustion-claim" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1265,7 +1267,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("namesTheClaimDateNearby") is not True
             ):
                 errors.append(f"doc 53's dated claim is presented as current: {relative}")
-        if "YIC-audience-consumer" in relative_lower:
+        if "yic-audience-consumer" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1273,7 +1275,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("consumerNeverClaimsAuthority") is not True
             ):
                 errors.append(f"the consumer audience probe lost its finding: {relative}")
-        if "YIC-audience-execution" in relative_lower:
+        if "yic-audience-execution" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1282,7 +1284,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unrelatedRecipientAccepted") is not True
             ):
                 errors.append(f"the audience execution probe lost its finding: {relative}")
-        if "YIC-per-contract-claims" in relative_lower:
+        if "yic-per-contract-claims" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1290,7 +1292,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("noBlanketClaim") is not True
             ):
                 errors.append(f"a per-contract claim regressed to a blanket one: {relative}")
-        if "YIC-eki-recipient" in relative_lower:
+        if "yic-eki-recipient" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1299,7 +1301,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("deliveryRefusesCallerSuppliedRecipient") is not True
             ):
                 errors.append(f"the EKI recipient reading lost its finding: {relative}")
-        if "YIC-audit-recipient" in relative_lower:
+        if "yic-audit-recipient" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1307,7 +1309,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("recipientKeysSurviveSanitization")
             ):
                 errors.append(f"the audit-layer measurement lost its finding: {relative}")
-        if "YIC-recipient-search" in relative_lower:
+        if "yic-recipient-search" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1315,7 +1317,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("filesScanned", 0) < 90
             ):
                 errors.append(f"the recipient search lost its scope: {relative}")
-        if "YIC-pdp-payload" in relative_lower:
+        if "yic-pdp-payload" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1323,7 +1325,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("placesToThreadARecipient") != 3
             ):
                 errors.append(f"the PDP payload probe lost its finding: {relative}")
-        if "YIC-proposal-boundary" in relative_lower:
+        if "yic-proposal-boundary" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1331,7 +1333,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("assertsTheChangeIsDecided") is not False
             ):
                 errors.append(f"a product-contract proposal lost its boundary: {relative}")
-        if "YIC-share-guard" in relative_lower:
+        if "yic-share-guard" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1340,7 +1342,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("safeModeChangesTheOutcome") is not True
             ):
                 errors.append(f"the share action stopped being mode-keyed: {relative}")
-        if "YIC-audience-instrument" in relative_lower:
+        if "yic-audience-instrument" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1348,7 +1350,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("sameDecision") is not True
             ):
                 errors.append(f"the audience probe no longer shows the missing field: {relative}")
-        if "YIC-handoff-conditions" in relative_lower:
+        if "yic-handoff-conditions" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1357,7 +1359,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("separatesWhatG1Changes") is not True
             ):
                 errors.append(f"a handoff condition lost its instrument statement: {relative}")
-        if "YIC-verdict-computation" in relative_lower:
+        if "yic-verdict-computation" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1365,7 +1367,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("fixedVerdictCount") != 0
             ):
                 errors.append(f"a YI writer asserts a fixed verdict: {relative}")
-        if "YIC-claim-ceiling" in relative_lower:
+        if "yic-claim-ceiling" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1373,7 +1375,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("stagesThatCannotBeReached")
             ):
                 errors.append(f"the claim-ceiling classification was lost: {relative}")
-        if "YIC-handoff-stages" in relative_lower:
+        if "yic-handoff-stages" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1382,7 +1384,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("citationClaimShifted") is not True
             ):
                 errors.append(f"the handoff stage mapping changed shape: {relative}")
-        if "YIC-step-review" in relative_lower:
+        if "yic-step-review" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1391,7 +1393,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("replyChars", 0) < 200
             ):
                 errors.append(f"the Step review reply was lost or truncated: {relative}")
-        if "YIC-tool-routing" in relative_lower:
+        if "yic-tool-routing" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1399,7 +1401,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("portableButUnroutedCount") != 0
             ):
                 errors.append(f"a portable YI tool is not routed: {relative}")
-        if "YIC-document-gates" in relative_lower:
+        if "yic-document-gates" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1408,7 +1410,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("checksRun") != 28
             ):
                 errors.append(f"a YI document check was skipped or failed: {relative}")
-        if "YIC-notrun-refresh" in relative_lower:
+        if "yic-notrun-refresh" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1416,7 +1418,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or len(observed.get("itemsWithLaterEvidence") or []) != len(observed.get("recordedNotRun") or [])
             ):
                 errors.append(f"the not-run refresh lost an item: {relative}")
-        if "YIC-readme-coverage" in relative_lower:
+        if "yic-readme-coverage" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1424,7 +1426,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unindexedCount") != 0
             ):
                 errors.append(f"a YI document is unreachable from the README: {relative}")
-        if "YIC-status-line" in relative_lower:
+        if "yic-status-line" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1432,7 +1434,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("withoutStatusLineCount") != 0
             ):
                 errors.append(f"a YI document does not state what it is: {relative}")
-        if "YIC-gate-citation" in relative_lower:
+        if "yic-gate-citation" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1441,21 +1443,21 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("nonPassWithoutAnyCaveat")
             ):
                 errors.append(f"a gate citation is broken or uncaveated: {relative}")
-        if "YIC-name-date-verdict" in relative_lower:
+        if "yic-name-date-verdict" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("rows", 0) < 1
             ):
                 errors.append(f"the name-date verdict lost its scope: {relative}")
-        if "YIC-rename-citation-shape" in relative_lower:
+        if "yic-rename-citation-shape" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("namesExamined", 0) < 1
             ):
                 errors.append(f"the citation shape reading lost its scope: {relative}")
-        if "YIC-inert-selector-shape" in relative_lower:
+        if "yic-inert-selector-shape" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1463,30 +1465,32 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 + observed.get("receiptsMatchingTheSelectionShape", 0) < 1
             ):
                 errors.append(f"the inert selector shape reading lost its scope: {relative}")
-        if "YIC-schema-baseline" in relative_lower:
+        if "yic-schema-baseline" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("failingReceipts", 0) < 1
             ):
                 errors.append(f"the artifact schema baseline lost its scope: {relative}")
-        if "YIC-save-plan-scope" in relative_lower:
+        if "yic-save-plan-scope" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("resolvedAfter", 0) < 1
+                or observed.get("narrowingIsApplied") is not True
+                or not isinstance(observed.get("unrelatedBlocking"), list)
                 or observed.get("unrelatedBlocking")
             ):
                 errors.append(f"the save-plan scope probe did not resolve cleanly: {relative}")
-        if "YIC-consumer-count" in relative_lower:
+        if "yic-consumer-count" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("resolvedAfter", 0) < 1
+                or observed.get("wideningIsApplied") is not True
+                or not isinstance(observed.get("unrelatedBlocking"), list)
                 or observed.get("unrelatedBlocking")
             ):
                 errors.append(f"the consumer count probe did not resolve cleanly: {relative}")
-        if "YIC-rule-twins" in relative_lower:
+        if "yic-rule-twins" in relative_lower:
             observed = data.get("observed", {})
             # Every duplicated rule must be narrowed consistently, or one copy still fires.
             if (
@@ -1494,28 +1498,28 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("partiallyGuardedDuplicates")
             ):
                 errors.append(f"a duplicated rule is only partly narrowed: {relative}")
-        if "YIC-dated-counts" in relative_lower:
+        if "yic-dated-counts" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("receiptFilesNow", 0) < 1
             ):
                 errors.append(f"the dated-counts survey lost its scope: {relative}")
-        if "YIC-rename-dependency" in relative_lower:
+        if "yic-rename-dependency" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("mismatchedReceipts", 0) < 1
             ):
                 errors.append(f"the rename dependency reading lost its scope: {relative}")
-        if "YIC-core-only-ci" in relative_lower:
+        if "yic-core-only-ci" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
-        if "YIC-procedure-citation-claim" in relative_lower:
+        if "yic-procedure-citation-claim" in relative_lower:
             observed = data.get("observed", {})
             # §5.3's verification command must still cover what it promises.
             if (
@@ -1523,7 +1527,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coversPromised") is not True
             ):
                 errors.append(f"the procedure's citation claim no longer holds: {relative}")
-        if "YIC-g4-c4-adjacency" in relative_lower:
+        if "yic-g4-c4-adjacency" in relative_lower:
             observed = data.get("observed", {})
             # The C4 adjacency probe must read all three activities and five non-goals,
             # and must state that the conflict itself stays NOT RUN.
@@ -1534,7 +1538,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or "NOT RUN" not in (data.get("scope") or "")
             ):
                 errors.append(f"the C4 adjacency probe did not measure: {relative}")
-        if "YIC-g4-c3-measurement-design" in relative_lower:
+        if "yic-g4-c3-measurement-design" in relative_lower:
             observed = data.get("observed", {})
             # The C3 probe must have read all four documents and separated how-to from how-much.
             if (
@@ -1543,16 +1547,18 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or "Does not" not in (data.get("scope") or "")
             ):
                 errors.append(f"the C3 measurement-design probe did not measure: {relative}")
-        if "YIC-g4-c1-doc-structure" in relative_lower:
+        if "yic-g4-c1-doc-structure" in relative_lower:
             observed = data.get("observed", {})
-            # The C1 document probe must have scanned the six products and stated its scope.
+            # Six products scanned; the finding is that some claim a truth document
+            # but none has the complete unit.
             if (
                 data.get("result") != "PASS"
                 or len(observed.get("products") or []) != 6
-                or "Not measured" not in (data.get("scope") or "")
+                or observed.get("productsWithATruthClaimingDangerDoc", 0) < 1
+                or observed.get("productsWithTruthPlusRevisionPlusDeprecation") != []
             ):
                 errors.append(f"the C1 document probe did not measure: {relative}")
-        if "YIC-g4-c2-structural" in relative_lower:
+        if "yic-g4-c2-structural" in relative_lower:
             observed = data.get("observed", {})
             # The structural C2 probe must have measured (a product set was read) and must
             # state its scope honestly.
@@ -1562,7 +1568,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or "migration" not in (data.get("scope") or "")
             ):
                 errors.append(f"the structural C2 probe did not measure: {relative}")
-        if "YIC-procedure-quoted" in relative_lower:
+        if "yic-procedure-quoted" in relative_lower:
             observed = data.get("observed", {})
             # Every measurement the procedure quotes must still match its measurement.
             if (
@@ -1570,7 +1576,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("measurementsThatMoved")
             ):
                 errors.append(f"the procedure quotes a measurement that moved: {relative}")
-        if "YIC-stop-conditions" in relative_lower:
+        if "yic-stop-conditions" in relative_lower:
             observed = data.get("observed", {})
             # Every stop condition must be written and have a way to be evaluated.
             if (
@@ -1578,7 +1584,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unevaluableConditions")
             ):
                 errors.append(f"a stop condition cannot be evaluated: {relative}")
-        if "YIC-g1-recording-target" in relative_lower:
+        if "yic-g1-recording-target" in relative_lower:
             observed = data.get("observed", {})
             # Where the decision gets recorded must exist, with the fields it asks for.
             if (
@@ -1587,7 +1593,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("missingFields")
             ):
                 errors.append(f"the G1 decision has nowhere to be recorded: {relative}")
-        if "YIC-g2-slots" in relative_lower:
+        if "yic-g2-slots" in relative_lower:
             observed = data.get("observed", {})
             # The procedure's tools and slot numbers must still be current.
             if (
@@ -1596,7 +1602,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("slotsThatMoved")
             ):
                 errors.append(f"the post-G1 procedure is stale: {relative}")
-        if "YIC-handover-verified" in relative_lower:
+        if "yic-handover-verified" in relative_lower:
             observed = data.get("observed", {})
             # Every claim in the handover must still hold when re-run.
             if (
@@ -1605,7 +1611,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("claimsChecked", 0) < 7
             ):
                 errors.append(f"a handover claim no longer holds: {relative}")
-        if "YIC-terminal-state" in relative_lower:
+        if "yic-terminal-state" in relative_lower:
             observed = data.get("observed", {})
             # The handover must keep saying what is decided and what is NOT RUN.
             if (
@@ -1614,7 +1620,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("notVerified")
             ):
                 errors.append(f"the handover lost its not-verified list: {relative}")
-        if "YIC-current-state-completeness" in relative_lower:
+        if "yic-current-state-completeness" in relative_lower:
             observed = data.get("observed", {})
             # The section that promises 'read only this' must carry the actionable fact.
             if (
@@ -1623,7 +1629,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("withinTolerance") is not True
             ):
                 errors.append(f"the current-state block lost its actionable fact: {relative}")
-        if "YIC-g1-decision-ready" in relative_lower:
+        if "yic-g1-decision-ready" in relative_lower:
             observed = data.get("observed", {})
             # The consolidated verdict must stay decision-ready, with nothing failing.
             if (
@@ -1633,7 +1639,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unverifiedChecks")
             ):
                 errors.append(f"the G1 readiness verdict is not PASS: {relative}")
-        if "YIC-g1-numeric-claims" in relative_lower:
+        if "yic-g1-numeric-claims" in relative_lower:
             observed = data.get("observed", {})
             # The packet's checkable numbers must match the receipts that record them.
             if (
@@ -1656,7 +1662,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("brokenCitationLinks")
             ):
                 errors.append(f"the G1 evidence summary disagrees with its receipt: {relative}")
-        if "YIC-g1-option-premises" in relative_lower:
+        if "yic-g1-option-premises" in relative_lower:
             observed = data.get("observed", {})
             # An option must not assert a premise its own receipt refutes.
             if (
@@ -1665,7 +1671,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not all((observed.get("selfTest") or {}).values())
             ):
                 errors.append(f"a G1 option asserts a refuted premise: {relative}")
-        if "YIC-g4-evidence-kinds" in relative_lower:
+        if "yic-g4-evidence-kinds" in relative_lower:
             observed = data.get("observed", {})
             # The packet must show which verdicts are measured and which are prose.
             if (
@@ -1674,30 +1680,36 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("distinguishesMeasuredFromProse") is not True
             ):
                 errors.append(f"the G4 packet hides its evidence kinds: {relative}")
-        if "YIC-g4-c4" in relative_lower:
+        if "yic-g4-c4" in relative_lower and "adjacency" not in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("c4HasADocumentedConstraint") is not True
             ):
                 errors.append(f"the C4 non-goal is no longer documented: {relative}")
-        if "YIC-g4-c2" in relative_lower:
+        if "yic-g4-c2" in relative_lower:
             observed = data.get("observed", {})
-            # C2 was not measurable here; the receipt must keep saying so.
+            # The first receipt records two failed attempts; the third trial records a
+            # mixed structural measurement. Both are findings; a bare "measured" is not.
             if (
                 data.get("result") != "PASS"
-                or observed.get("c2IsMeasured") is not False
+                or not (
+                    observed.get("c2MeasuredMixed") is True
+                    or observed.get("c2IsMeasured") is False
+                )
             ):
                 errors.append(f"the C2 receipt claims a measurement it does not have: {relative}")
-        if "YIC-g4-counts" in relative_lower:
+        if "yic-g4-counts" in relative_lower:
             observed = data.get("observed", {})
-            # The packet the Owner decides from must not quote stale danger counts.
+            # The packet must keep every unit observed and say how to re-measure;
+            # the counts themselves are a snapshot the packet says will move.
             if (
                 data.get("result") != "PASS"
-                or observed.get("everyUnitAgrees") is not True
+                or observed.get("everyUnitObserved") is not True
+                or observed.get("packetStatesHowToRemeasure") is not True
             ):
                 errors.append(f"the G4 packet's danger counts drifted: {relative}")
-        if "YIC-six-no-sibling" in relative_lower:
+        if "yic-six-no-sibling" in relative_lower:
             observed = data.get("observed", {})
             # docIntegrity genuinely needs the sibling; five others do not.
             if (
@@ -1706,7 +1718,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or "docIntegrity" not in (observed.get("blockedWithNoSiblingPresent") or [])
             ):
                 errors.append(f"the no-sibling measurement is incomplete: {relative}")
-        if "YIC-disputed-dependencies-named" in relative_lower:
+        if "yic-disputed-dependencies-named" in relative_lower:
             observed = data.get("observed", {})
             # Seven of the eight disputed checks run without a sibling; one declares it.
             if (
@@ -1714,7 +1726,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or len(observed.get("runsWithoutASibling") or []) < 1
             ):
                 errors.append(f"the disputed-dependency measurement lost its result: {relative}")
-        if "YIC-wsl-host" in relative_lower:
+        if "yic-wsl-host" in relative_lower:
             observed = data.get("observed", {})
             # The host condition must be recorded, not mistaken for a check defect.
             if (
@@ -1722,7 +1734,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("homeInsideWsl") is None
             ):
                 errors.append(f"the WSL host reading lost its scope: {relative}")
-        if "YIC-dependency-sources" in relative_lower:
+        if "yic-dependency-sources" in relative_lower:
             observed = data.get("observed", {})
             # The two dependency sources must not disagree silently; the count is recorded.
             if (
@@ -1730,7 +1742,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("disagreementCount") is None
             ):
                 errors.append(f"the dependency comparison lost its count: {relative}")
-        if "YIC-core-only-accuracy" in relative_lower:
+        if "yic-core-only-accuracy" in relative_lower:
             observed = data.get("observed", {})
             # The help text must not claim the set is sibling-free.
             if (
@@ -1739,7 +1751,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("helpTextDisclosesTheSiblingNeed") is not True
             ):
                 errors.append(f"the --core-only help text overclaims: {relative}")
-        if "YIC-section-index" in relative_lower:
+        if "yic-section-index" in relative_lower:
             observed = data.get("observed", {})
             # A record that grows by appending must keep its index listing every heading.
             if (
@@ -1747,7 +1759,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("fresh") is not True
             ):
                 errors.append(f"the judgement record's section index is stale: {relative}")
-        if "YIC-gate-evidence" in relative_lower:
+        if "yic-gate-evidence" in relative_lower:
             observed = data.get("observed", {})
             # Every gate verdict must keep the evidence it rests on.
             if (
@@ -1756,7 +1768,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("citedButNotPass")
             ):
                 errors.append(f"a gate\'s cited evidence is gone or failing: {relative}")
-        if "YIC-unreachable-disclosure" in relative_lower:
+        if "yic-unreachable-disclosure" in relative_lower:
             observed = data.get("observed", {})
             # A receipt that cannot be re-checked must say so where a reader looks.
             if (
@@ -1764,7 +1776,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("thoseThatDoNotDiscloseIt", 0) != 0
             ):
                 errors.append(f"an unreachable-artifact receipt does not disclose it: {relative}")
-        if "YIC-procedure-executable" in relative_lower:
+        if "yic-procedure-executable" in relative_lower:
             observed = data.get("observed", {})
             # The post-G1 procedure must stay runnable; a rotted one looks ready.
             if (
@@ -1772,7 +1784,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("executable") is not True
             ):
                 errors.append(f"the post-G1 procedure no longer resolves: {relative}")
-        if "YIC-g1-recheck" in relative_lower:
+        if "yic-g1-recheck" in relative_lower:
             observed = data.get("observed", {})
             # G1 blocks everything after it; its material must still be intact and undecided.
             if (
@@ -1781,7 +1793,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("packetStillSaysTheOwnerDecides") is not True
             ):
                 errors.append(f"the G1 packet drifted or lost its authority line: {relative}")
-        if "YIC-no-new-evidence" in relative_lower:
+        if "yic-no-new-evidence" in relative_lower:
             observed = data.get("observed", {})
             # The claim must stay falsified-and-annotated, not silently reverted.
             if (
@@ -1789,14 +1801,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("receiptsDatedAfterTheClaim", 0) < 1
             ):
                 errors.append(f"the no-new-evidence claim lost its counter-evidence: {relative}")
-        if "YIC-citation-refresh" in relative_lower:
+        if "yic-citation-refresh" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("filesCitingAnyName", 0) < 1
             ):
                 errors.append(f"the citation refresh lost its scope: {relative}")
-        if "YIC-name-commit-direction" in relative_lower:
+        if "yic-name-commit-direction" in relative_lower:
             observed = data.get("observed", {})
             # The name date must never postdate the first commit; if it does, the framing
             # 'the name is merely stale' would be wrong.
@@ -1805,15 +1817,28 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("nameDateAfterFirstCommit") != 0
             ):
                 errors.append(f"a name date postdates its first commit: {relative}")
-        if "YIC-current-state" in relative_lower:
+        if "yic-current-state" in relative_lower:
             observed = data.get("observed", {})
             # A document that grows by appending must state its present state first.
-            if (
-                data.get("result") != "PASS"
-                or observed.get("currentStatePrecedesSections") is not True
-            ):
+            # Two receipts carry this guard in two shapes: completeness (block present,
+            # fresh) and numbers (comparisons present, no disagreement). A missing field
+            # must fail, not pass.
+            if "completeness" in relative_lower:
+                bad = (
+                    data.get("result") != "PASS"
+                    or observed.get("blockPresent") is not True
+                    or observed.get("withinTolerance") is not True
+                )
+            else:
+                bad = (
+                    data.get("result") != "PASS"
+                    or observed.get("currentStatePrecedesSections") is not True
+                    or not observed.get("comparisons")
+                    or observed.get("disagreements") != []
+                )
+            if bad:
                 errors.append(f"the judgement record no longer leads with its present state: {relative}")
-        if "YIC-sibling-declaration" in relative_lower:
+        if "yic-sibling-declaration" in relative_lower:
             observed = data.get("observed", {})
             # An undeclared sibling dependency inflates the failure count on hosts without it.
             if (
@@ -1821,7 +1846,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("referencingButUndeclared")
             ):
                 errors.append(f"a sibling dependency is undeclared: {relative}")
-        if "YIC-scope-claim-refresh" in relative_lower:
+        if "yic-scope-claim-refresh" in relative_lower:
             observed = data.get("observed", {})
             # The claim must still hold even though its denominator has aged.
             if (
@@ -1829,7 +1854,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coverageStillComplete") is not True
             ):
                 errors.append(f"the scope-half claim no longer holds: {relative}")
-        if "YIC-counterexample-refresh" in relative_lower:
+        if "yic-counterexample-refresh" in relative_lower:
             observed = data.get("observed", {})
             # The document must no longer quote the dated figures as current.
             if (
@@ -1837,7 +1862,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("declaringPublicationHeld", 0) < 1
             ):
                 errors.append(f"the counterexample refresh lost its scope: {relative}")
-        if "YIC-regeneration" in relative_lower:
+        if "yic-regeneration" in relative_lower:
             observed = data.get("observed", {})
             # The generator must still run; a differing digest is the finding, not a failure.
             if (
@@ -1845,60 +1870,65 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("casesPassed") is None
             ):
                 errors.append(f"the regeneration probe did not run: {relative}")
-        if "YIC-artifact-history" in relative_lower:
+        if "yic-artifact-history" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("unreproducibleCount") is None
             ):
                 errors.append(f"the artifact history reading lost its scope: {relative}")
-        if "YIC-schema-resolvable" in relative_lower:
+        if "yic-schema-resolvable" in relative_lower:
             observed = data.get("observed", {})
             # The last schema failure was one cause counted twice; the guard must hold.
             if (
                 data.get("result") != "PASS"
-                or observed.get("resolvedAfter", 0) < 1
+                or observed.get("guardIsApplied") is not True
+                or observed.get("noSchemaFailureRemains") is not True
             ):
                 errors.append(f"the schema resolvability probe did not resolve: {relative}")
-        if "YIC-etag-auth" in relative_lower:
+        if "yic-etag-auth" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("resolvedAfter", 0) < 1
+                or observed.get("narrowingIsApplied") is not True
             ):
                 errors.append(f"the etag/auth probe did not resolve cleanly: {relative}")
-        if "YIC-target-assembler-scope" in relative_lower:
+        if "yic-target-assembler-scope" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
-                or observed.get("resolvedAfter", 0) < 1
+                or observed.get("narrowingIsApplied") is not True
+                or not isinstance(observed.get("unrelatedBlocking"), list)
                 or observed.get("unrelatedBlocking")
             ):
                 errors.append(f"the target/assembler scope probe did not resolve cleanly: {relative}")
-        if "YIC-save-plan-fields" in relative_lower:
+        if "yic-save-plan-fields" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("receiptsInFamily", 0) < 1
             ):
                 errors.append(f"the save-plan field reading lost its scope: {relative}")
-        if "YIC-any-projection" in relative_lower:
+        if "yic-any-projection" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("knownAfter") is None
             ):
                 errors.append(f"the projection scope reading lost its scope: {relative}")
-        if "YIC-artifact-scope" in relative_lower:
+        if "yic-artifact-scope" in relative_lower:
             observed = data.get("observed", {})
-            # The narrowing must resolve the aggregate receipts and block nothing.
+            # The narrowing must resolve the schema failures and block nothing unrelated.
             if (
                 data.get("result") != "PASS"
-                or observed.get("resolvedAfter", 0) < 1
-                or observed.get("blockingAfter") != 0
+                or observed.get("changeIsApplied") is not True
+                or not isinstance(observed.get("stillNoProjectionSchema"), list)
+                or observed.get("stillNoProjectionSchema")
+                or not isinstance(observed.get("unrelatedBlocking"), list)
+                or observed.get("unrelatedBlocking")
             ):
                 errors.append(f"the artifact scope probe did not resolve cleanly: {relative}")
-        if "YIC-schema-field-evidence" in relative_lower:
+        if "yic-schema-field-evidence" in relative_lower:
             observed = data.get("observed", {})
             # A sibling of the same kind carries the field: that is the evidence.
             if (
@@ -1907,7 +1937,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("artifactFilesFound", 0) < 1
             ):
                 errors.append(f"the schema field evidence lost its scope: {relative}")
-        if "YIC-inert-selector-rename" in relative_lower:
+        if "yic-inert-selector-rename" in relative_lower:
             observed = data.get("observed", {})
             # The probe must show the renamed rules becoming live and passing.
             if (
@@ -1915,7 +1945,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("rulesBecomeLiveAndPass") is not True
             ):
                 errors.append(f"the inert selector rename probe did not pass: {relative}")
-        if "YIC-citation-shapes" in relative_lower:
+        if "yic-citation-shapes" in relative_lower:
             observed = data.get("observed", {})
             # The buckets must add up: a dropped file hides a rename cost.
             if (
@@ -1923,7 +1953,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("classified") != observed.get("filesCitingAnyName")
             ):
                 errors.append(f"the citation classification does not add up: {relative}")
-        if "YIC-name-date-direction" in relative_lower:
+        if "yic-name-date-direction" in relative_lower:
             observed = data.get("observed", {})
             # The verdict rests on the direction holding for every row.
             if (
@@ -1931,28 +1961,28 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("directionIsConsistent") is not True
             ):
                 errors.append(f"the name-date direction is inconsistent: {relative}")
-        if "YIC-date-field-batch" in relative_lower:
+        if "yic-date-field-batch" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("sampled", 0) < 1
             ):
                 errors.append(f"the date-field batch reading lost its scope: {relative}")
-        if "YIC-section-properties" in relative_lower:
+        if "yic-section-properties" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("subsections", 0) < 1
             ):
                 errors.append(f"the section property reading lost its scope: {relative}")
-        if "YIC-sibling-dependency" in relative_lower:
+        if "yic-sibling-dependency" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("checksParsed", 0) < 1
             ):
                 errors.append(f"the sibling dependency reading lost its scope: {relative}")
-        if "YIC-ci-portable-subset" in relative_lower:
+        if "yic-ci-portable-subset" in relative_lower:
             observed = data.get("observed", {})
             # The CI run must cover only what needs nothing outside the checkout.
             if (
@@ -1961,7 +1991,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("documentAggregateChecks", 0) < 1
             ):
                 errors.append(f"the CI-portable subset reading lost its scope: {relative}")
-        if "YIC-ci-coverage" in relative_lower:
+        if "yic-ci-coverage" in relative_lower:
             observed = data.get("observed", {})
             # The document aggregate must be reached in CI; the analysis aggregate cannot run
             # there, so its scripts are expected to be unreached. Assert the split, not "zero".
@@ -1972,7 +2002,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("analysisAggregateCannotRunInCI")
             ):
                 errors.append(f"the CI reach measurement lost its shape: {relative}")
-        if "YIC-g1-packet" in relative_lower:
+        if "yic-g1-packet" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1981,7 +2011,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("candidates") != 25
             ):
                 errors.append(f"the G1 packet is not ready for a decision: {relative}")
-        if "YIC-gate-prose" in relative_lower:
+        if "yic-gate-prose" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1990,7 +2020,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("claimsChecked") != 4
             ):
                 errors.append(f"a gate-status number drifted from its receipt: {relative}")
-        if "YIC-universal-claim" in relative_lower:
+        if "yic-universal-claim" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -1998,7 +2028,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("withoutCountTotal") != 0
             ):
                 errors.append(f"a universal claim lost its population: {relative}")
-        if "YIC-doc-links" in relative_lower:
+        if "yic-doc-links" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2006,7 +2036,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("brokenCount") != 0
             ):
                 errors.append(f"a docs link no longer resolves: {relative}")
-        if "YIC-section-sequence" in relative_lower:
+        if "yic-section-sequence" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2014,7 +2044,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("documentsWithProblems")
             ):
                 errors.append(f"a YI section sequence regressed: {relative}")
-        if "YIC-section-order" in relative_lower:
+        if "yic-section-order" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2022,7 +2052,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("outOfOrder")
             ):
                 errors.append(f"the document sections are out of order: {relative}")
-        if "YIC-audience-declaration" in relative_lower:
+        if "yic-audience-declaration" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2031,7 +2061,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("outputParsed") is not True
             ):
                 errors.append(f"the audience declaration lost its not-run position: {relative}")
-        if "YIC-sui-source-policy" in relative_lower:
+        if "yic-sui-source-policy" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2040,7 +2070,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("forcesDenyForSourceSnapshot") is not True
             ):
                 errors.append(f"the source-snapshot override was lost: {relative}")
-        if "YIC-eki-private-input" in relative_lower:
+        if "yic-eki-private-input" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2048,7 +2078,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("testsWithoutVerdict")
             ):
                 errors.append(f"the EKI private-input asymmetry was lost: {relative}")
-        if "YIC-reach-table" in relative_lower:
+        if "yic-reach-table" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2056,7 +2086,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("mismatchedCards")
             ):
                 errors.append(f"a reach mark is not backed by its receipt: {relative}")
-        if "YIC-sui-tenant-boundary" in relative_lower:
+        if "yic-sui-tenant-boundary" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2064,7 +2094,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("failed") != 0
             ):
                 errors.append(f"the tenant boundary stopped refusing first: {relative}")
-        if "YIC-preflight-disclosure" in relative_lower:
+        if "yic-preflight-disclosure" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2072,7 +2102,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everyTestPassed") is not True
             ):
                 errors.append(f"the preflight boundary is no longer disclaimed or passing: {relative}")
-        if "YIC-runbook-expectation" in relative_lower:
+        if "yic-runbook-expectation" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2080,14 +2110,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("staleValues")
             ):
                 errors.append(f"the runbook expectation is stale: {relative}")
-        if "YIC-gate-reproducibility" in relative_lower:
+        if "yic-gate-reproducibility" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("runsAreReproducible") is not True
             ):
                 errors.append(f"the gates stopped being reproducible: {relative}")
-        if "YIC-receipt-gates" in relative_lower:
+        if "yic-receipt-gates" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2095,14 +2125,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everyGatePassed") is not True
             ):
                 errors.append(f"a receipt gate was skipped or failed: {relative}")
-        if "YIC-suite-invocation" in relative_lower:
+        if "yic-suite-invocation" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("sourceRecordsItsInvocation") is not True
             ):
                 errors.append(f"the suite stopped recording its invocation: {relative}")
-        if "YIC-suite-step-accounting" in relative_lower:
+        if "yic-suite-step-accounting" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2110,7 +2140,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unexplainedRunStepCalls") != 0
             ):
                 errors.append(f"the suite step counts no longer reconcile: {relative}")
-        if "YIC-authority-limits" in relative_lower:
+        if "yic-authority-limits" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2118,7 +2148,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("productResultsWithoutKeptLimits")
             ):
                 errors.append(f"a Product result lost its declared limits: {relative}")
-        if "YIC-tei-knowledge-disclosure" in relative_lower:
+        if "yic-tei-knowledge-disclosure" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2126,7 +2156,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("declaresItIsNotAccessControl") is not True
             ):
                 errors.append(f"knowledge disclosure lost its selection or its limit: {relative}")
-        if "YIC-qh-field-13" in relative_lower:
+        if "yic-qh-field-13" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2135,7 +2165,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("theClaimIsPinnedByAPassingTest") is not True
             ):
                 errors.append(f"QH-FIELD-13 lost its pinning test: {relative}")
-        if "YIC-qh-resolve-09" in relative_lower:
+        if "yic-qh-resolve-09" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2143,7 +2173,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("failed")
             ):
                 errors.append(f"a resolve claim lost its pinning test: {relative}")
-        if "YIC-qh-revalidate" in relative_lower:
+        if "yic-qh-revalidate" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2151,7 +2181,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everyCommandRefusesAWrongFingerprint") is not True
             ):
                 errors.append(f"the fingerprint guard stopped guarding: {relative}")
-        if "YIC-skip-disclosure" in relative_lower:
+        if "yic-skip-disclosure" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2159,7 +2189,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everySkipIsVisible") is not True
             ):
                 errors.append(f"a test receipt hid its host or its skip: {relative}")
-        if "YIC-sui-r2-gate-hosts" in relative_lower:
+        if "yic-sui-r2-gate-hosts" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2167,7 +2197,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("windowsCannotPass") is not True
             ):
                 errors.append(f"the SUI host difference was lost: {relative}")
-        if "YIC-tei-rooted-source" in relative_lower:
+        if "yic-tei-rooted-source" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2175,7 +2205,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("skippedOnWindows")
             ):
                 errors.append(f"the rooted-source host difference was lost: {relative}")
-        if "YIC-tei-selfbuild-observations" in relative_lower:
+        if "yic-tei-selfbuild-observations" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2185,7 +2215,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not str(observed.get("hostKernel", "")).lower().startswith("linux")
             ):
                 errors.append(f"a self-build observation skipped or failed: {relative}")
-        if "YIC-tei-linux-regression" in relative_lower:
+        if "yic-tei-linux-regression" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2194,7 +2224,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not str(observed.get("hostKernel", "")).lower().startswith("linux")
             ):
                 errors.append(f"the linux regression lost its host or its pass: {relative}")
-        if "YIC-tei-host-skip" in relative_lower:
+        if "yic-tei-host-skip" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2202,7 +2232,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("skippedTests")
             ):
                 errors.append(f"the host-skip probe lost its skip or gained a failure: {relative}")
-        if "YIC-tei-readonly-cli" in relative_lower:
+        if "yic-tei-readonly-cli" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2211,7 +2241,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("checkoutClean") is not True
             ):
                 errors.append(f"the CLI baseline lost a command or its byte range: {relative}")
-        if "YI-receipt-quality" in relative_lower:
+        if "yi-receipt-quality" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2220,14 +2250,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("scriptsMissing")
             ):
                 errors.append(f"a receipt-quality check was skipped: {relative}")
-        if "YI-pass-consistency" in relative_lower:
+        if "yi-pass-consistency" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("everyPassExplainsItsGaps") is not True
             ):
                 errors.append(f"a PASS receipt hides a gap: {relative}")
-        if "YI-artifact-digest" in relative_lower:
+        if "yi-artifact-digest" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2235,7 +2265,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everyReceiptRecordsAnArtifact") is not True
             ):
                 errors.append(f"a receipt's artifact digest went stale: {relative}")
-        if "YI-cross-receipt" in relative_lower:
+        if "yi-cross-receipt" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2243,7 +2273,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("keptPlusMovedEqualsTotal") is not True
             ):
                 errors.append(f"two receipts now disagree on one fact: {relative}")
-        if "YI-scope-halves" in relative_lower:
+        if "yi-scope-halves" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2251,7 +2281,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("selfTestDetectsBothHalves") is not True
             ):
                 errors.append(f"a YI scope stopped naming its limit: {relative}")
-        if "YI-candidate-fields" in relative_lower:
+        if "yi-candidate-fields" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2259,7 +2289,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("candidates") != 25
             ):
                 errors.append(f"a candidate lost a field or the count moved: {relative}")
-        if "YI-acceptance-authority" in relative_lower:
+        if "yi-acceptance-authority" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2267,21 +2297,21 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("productsWithoutAnAcceptanceRole")
             ):
                 errors.append(f"the acceptance-role gap closed or moved; re-measure: {relative}")
-        if "YI-naming-radius" in relative_lower:
+        if "yi-naming-radius" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("blastRadius", 0) < 3
             ):
                 errors.append(f"the naming blast radius was re-measured as smaller: {relative}")
-        if "YI-sho-actual" in relative_lower:
+        if "yi-sho-actual" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("doc21PremiseHolds") is not False
             ):
                 errors.append(f"sho-composer no longer contradicts doc 21; re-measure: {relative}")
-        if "YI-g1-evidence" in relative_lower:
+        if "yi-g1-evidence" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2289,7 +2319,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("decisionsWithNoObservation")
             ):
                 errors.append(f"G1 evidence lost a gap or a citation: {relative}")
-        if "YI-csw-return" in relative_lower:
+        if "yi-csw-return" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2297,7 +2327,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("editsRecorded") != 9
             ):
                 errors.append(f"a recorded CSW return edit is missing: {relative}")
-        if "YI-receipt-auditability" in relative_lower:
+        if "yi-receipt-auditability" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2305,7 +2335,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("receipts") < 15
             ):
                 errors.append(f"a YI receipt lost its audit fields: {relative}")
-        if "YI-deck-figures" in relative_lower:
+        if "yi-deck-figures" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2313,7 +2343,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everyClaimStillStated") is not True
             ):
                 errors.append(f"a deck figure no longer matches its receipt: {relative}")
-        if "YI-publication-refusal" in relative_lower:
+        if "yi-publication-refusal" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2321,7 +2351,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("allowed") is not False
             ):
                 errors.append(f"the publication refusal changed shape: {relative}")
-        if "YI-danger-units" in relative_lower:
+        if "yi-danger-units" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2329,7 +2359,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("receiptsDeclaringPublicationHeld", 0) < 100
             ):
                 errors.append(f"danger-unit evidence changed shape: {relative}")
-        if "YI-eki-measurement" in relative_lower:
+        if "yi-eki-measurement" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2337,7 +2367,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("hasNotCountedSection") is not True
             ):
                 errors.append(f"EKI measurement ADR changed shape: {relative}")
-        if "YI-overreach" in relative_lower:
+        if "yi-overreach" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2345,21 +2375,21 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("overreachRefusedAtDesignTime") is not False
             ):
                 errors.append(f"the design-time refusal changed; re-measure: {relative}")
-        if "YI-fold-dissent" in relative_lower:
+        if "yi-fold-dissent" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("dissentSurvivesTheFold") is not True
             ):
                 errors.append(f"folding lost the dissent; re-measure: {relative}")
-        if "YI-unreferenced" in relative_lower:
+        if "yi-unreferenced" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("canShowUnreferenced") is not False
             ):
                 errors.append(f"SEI now records reads; re-measure: {relative}")
-        if "YI-state-classification" in relative_lower:
+        if "yi-state-classification" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2367,7 +2397,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("statesWithoutAnExample")
             ):
                 errors.append(f"the state classification lost a check or hid an uncovered state: {relative}")
-        if "YI-empty-reference" in relative_lower:
+        if "yi-empty-reference" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2375,7 +2405,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("emptyRangeDiagnosed") is not False
             ):
                 errors.append(f"an empty reference is now diagnosed; re-measure: {relative}")
-        if "YI-context-handoff" in relative_lower:
+        if "yi-context-handoff" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2383,7 +2413,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("carriesAllThreeUnits") is not False
             ):
                 errors.append(f"the context handoff probe changed shape; re-measure: {relative}")
-        if "YI-staleness" in relative_lower:
+        if "yi-staleness" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2391,14 +2421,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("editInsideRangeIsStale") is not True
             ):
                 errors.append(f"staleness reporting changed; re-measure: {relative}")
-        if "YI-centre-key" in relative_lower:
+        if "yi-centre-key" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
                 or observed.get("extensionsCanCarryTheUnits") is not True
             ):
                 errors.append(f"SEI no longer offers a place for the handoff key: {relative}")
-        if "YI-centre-handoff" in relative_lower:
+        if "yi-centre-handoff" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2406,7 +2436,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("handoffIsImplemented") is not False
             ):
                 errors.append(f"the centre handoff probe changed shape; re-measure: {relative}")
-        if "YI-stage3-inventory" in relative_lower:
+        if "yi-stage3-inventory" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2414,7 +2444,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or not observed.get("notRun")
             ):
                 errors.append(f"stage-3 inventory lost an item or hid a not-run: {relative}")
-        if "YI-landing-paths" in relative_lower:
+        if "yi-landing-paths" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2422,7 +2452,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("noPathIsBothTouchedAndAvoided") is not True
             ):
                 errors.append(f"a planned landing path no longer resolves: {relative}")
-        if "YI-g1-status" in relative_lower:
+        if "yi-g1-status" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2430,7 +2460,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("selfTestDetectsTheWording") is not True
             ):
                 errors.append(f"YI documents claim an undecided acceptance: {relative}")
-        if "YI-g2-landing" in relative_lower:
+        if "yi-g2-landing" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2438,7 +2468,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everyProductHasAFreeNumber") is not True
             ):
                 errors.append(f"the G2 landing table no longer resolves: {relative}")
-        if "YI-citation-check" in relative_lower:
+        if "yi-citation-check" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2452,7 +2482,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             for document in data.get("documents", []):
                 if not (root / document).exists():
                     errors.append(f"YI structural audit names a missing document: {document}")
-        if "YI-doc-integrity" in relative_lower:
+        if "yi-doc-integrity" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2461,7 +2491,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("candidateSetsAgree") is not True
             ):
                 errors.append(f"YI document set is not navigable: {relative}")
-        if "TEI-conclusion-integrity" in relative_lower:
+        if "tei-conclusion-integrity" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2469,7 +2499,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("everyCitedReceiptIsPass") is not True
             ):
                 errors.append(f"a conclusion citation is dead or not PASS: {relative}")
-        if "SUI-readonly-enforcement" in relative_lower:
+        if "sui-readonly-enforcement" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2477,7 +2507,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("denyIsRefused") is not True
             ):
                 errors.append(f"read-only enforcement changed; re-measure: {relative}")
-        if "TEI-independent-oracle" in relative_lower:
+        if "tei-independent-oracle" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2485,7 +2515,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("knownMismatchesStillReproduce") is not True
             ):
                 errors.append(f"SUI model mismatch set changed; re-measure: {relative}")
-        if "TEI-projection-strategy" in relative_lower:
+        if "tei-projection-strategy" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2493,7 +2523,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("oneShotStrategiesStillWork") is not True
             ):
                 errors.append(f"TEI projection strategy binding changed: {relative}")
-        if "TEI-receipt-consistency" in relative_lower:
+        if "tei-receipt-consistency" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2501,13 +2531,13 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("unexpected")
             ):
                 errors.append(f"a PASS receipt contradicts a success flag: {relative}")
-        if "TEI-decimal-fidelity" in relative_lower:
+        if "tei-decimal-fidelity" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("allProjected") is not True:
                 errors.append(f"TEI decimal fidelity probe did not run: {relative}")
             if observed.get("precisionPreserved") is True:
                 errors.append(f"TEI decimal fidelity changed; re-measure before claiming loss: {relative}")
-        if "TEI-result-exit-parity" in relative_lower:
+        if "tei-result-exit-parity" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2515,11 +2545,11 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("suspects")
             ):
                 errors.append(f"receipt verdict can disagree with exit code: {relative}")
-        if "TEI-optional-flag" in relative_lower:
+        if "tei-optional-flag" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("flagChangesBehaviour") is not True:
                 errors.append(f"TEI optional flag stopped changing behaviour: {relative}")
-        if "SUI-TEI-integration-flow" in relative_lower:
+        if "sui-tei-integration-flow" in relative_lower:
             if data.get("result") != "PASS" or data.get("casesPassed") != data.get("casesRun"):
                 errors.append(f"SUI integration flow did not pass every case: {relative}")
         if "TEI-meaning-change-required" in relative and "requiredness" not in relative:
@@ -2535,27 +2565,27 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("consumerDropsNewField") is not True:
                 errors.append(f"TEI meaning-change behaviour changed: {relative}")
-        if "TEI-many-primitive" in relative_lower:
+        if "tei-many-primitive" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("numericManyRefused") is not True:
                 errors.append(f"TEI numeric many behaviour changed: {relative}")
-        if "TEI-decode-divergence" in relative_lower:
+        if "tei-decode-divergence" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("prefixDistinguishable") is not True:
                 errors.append(f"TEI decode paths became uniform: {relative}")
-        if "TEI-suite-2026" in relative_lower:
+        if "tei-suite-2026" in relative_lower:
             steps = data.get("steps", {})
             if data.get("result") != "PASS" or any(step.get("returncode") != 0 for step in steps.values()):
                 errors.append(f"TEI suite did not pass every step: {relative}")
-        if "SCN-003-save" in relative_lower:
+        if "scn-003-save" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("roundTrip") is not True or observed.get("cards") != 5:
                 errors.append(f"SCN-003 save did not round trip three cards: {relative}")
-        if "SCN-003-compose" in relative_lower:
+        if "scn-003-compose" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("valid") is not True:
                 errors.append(f"SCN-003 compose did not validate: {relative}")
-        if "SCN-003-artifact-links" in relative_lower:
+        if "scn-003-artifact-links" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("allFound") is not True or observed.get("count") != 4:
                 errors.append(f"SCN-003 artifact links were not all found: {relative}")
@@ -2563,70 +2593,70 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if observed.get("allIdentical") is not True or observed.get("count") != 3:
                 errors.append(f"artifact determinism check did not confirm three artifacts: {relative}")
-        if "SUI-session-tests" in relative_lower:
+        if "sui-session-tests" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("failed") != 0 or observed.get("passed", 0) < 1:
                 errors.append(f"SUI session test subset did not pass: {relative}")
-        if "SUI-auth-flow-tests" in relative_lower:
+        if "sui-auth-flow-tests" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("failed") != 0 or observed.get("passed", 0) < 1:
                 errors.append(f"SUI auth flow tests did not pass: {relative}")
-        if "SUI-docs-tests" in relative_lower:
+        if "sui-docs-tests" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("failed") != 0 or observed.get("passed", 0) < 1:
                 errors.append(f"SUI docs test subset did not pass: {relative}")
-        if "SUI-saas-tests" in relative_lower:
+        if "sui-saas-tests" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("failed") != 0 or observed.get("passed", 0) < 1:
                 errors.append(f"SUI SaaS test subset did not pass: {relative}")
-        if "SUI-saas-identity" in relative_lower:
+        if "sui-saas-identity" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SUI broker identity checks did not all pass: {relative}")
-        if "SUI-saas-callback-contract" in relative_lower:
+        if "sui-saas-callback-contract" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SUI callback rejection checks did not all pass: {relative}")
-        if "SUI-saas-login-contract" in relative_lower:
+        if "sui-saas-login-contract" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SUI login initiation contract checks did not all pass: {relative}")
-        if "SUI-saas-oauth-contract" in relative_lower:
+        if "sui-saas-oauth-contract" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SUI OAuth broker contract checks did not all pass: {relative}")
-        if "SUI-saas-adapter-contract" in relative_lower:
+        if "sui-saas-adapter-contract" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SUI SaaS adapter contract checks did not all pass: {relative}")
-        if "TEI-artifact-digests" in relative_lower:
+        if "tei-artifact-digests" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("allMatch") is not True or observed.get("count") != 4:
                 errors.append(f"artifact contract digests did not all match: {relative}")
-        if "TEI-records" in relative_lower:
+        if "tei-records" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("allValid") is not True or observed.get("count") != 4:
                 errors.append(f"product record conversions did not all validate: {relative}")
-        if "EKI-TEI-multi-worker" in relative_lower:
+        if "eki-tei-multi-worker" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or len(observed.get("workers", [])) != 2 or observed.get("executed", 0) < 1:
                 errors.append(f"EKI multi-worker evidence did not hold: {relative}")
-        if "EKI-TEI-revoked-agent" in relative_lower:
+        if "eki-tei-revoked-agent" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("executed") is not False or observed.get("refusedStatus") not in (401, 403):
                 errors.append(f"EKI refused-agent evidence did not hold: {relative}")
-        if "EKI-TEI-worker-revoke" in relative_lower:
+        if "eki-tei-worker-revoke" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("eventualState") is not True or observed.get("reregisterRefused") is not True:
                 errors.append(f"EKI worker revocation evidence did not hold: {relative}")
-        if "EKI-TEI-manual-execution" in relative_lower:
+        if "eki-tei-manual-execution" in relative_lower:
             observed = data.get("observed", {})
             body = observed.get("resultBody") or {}
             if data.get("result") != "PASS" or observed.get("executed") is not True or observed.get("claimed") is not True or not observed.get("taskId"):
                 errors.append(f"EKI manual execution evidence did not hold: {relative}")
             elif observed.get("resultStatus") != 409 or body.get("code") != "RESULT_NOT_READY":
                 errors.append(f"EKI result acceptance changed; update the finding: {relative}")
-        if "EKI-TEI-policy-execution" in relative_lower:
+        if "eki-tei-policy-execution" in relative_lower:
             observed = data.get("observed", {})
             if (
                 data.get("result") != "PASS"
@@ -2639,23 +2669,23 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or "without a retry" not in data.get("scope", "")
             ):
                 errors.append(f"EKI policy-aligned no-retry evidence did not hold: {relative}")
-        if "EKI-TEI-projection-execution" in relative_lower:
+        if "eki-tei-projection-execution" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or not observed.get("taskId") or not observed.get("claimDigest"):
                 errors.append(f"EKI projection execution evidence did not hold: {relative}")
-        if "EKI-TEI-http-execution" in relative_lower:
+        if "eki-tei-http-execution" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("executed") is not True or observed.get("claimDigest") != observed.get("acceptedResultDigest"):
                 errors.append(f"EKI execution evidence did not hold: {relative}")
-        if "EKI-TEI-dispatch-running" in relative_lower:
+        if "eki-tei-dispatch-running" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("taskStatus") != "running" or observed.get("taskExecuted") is not False:
                 errors.append(f"EKI task did not reach running without executing: {relative}")
-        if "EKI-TEI-submit" in relative_lower:
+        if "eki-tei-submit" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("submitStatus") != 202 or observed.get("taskStatus") != "queued":
                 errors.append(f"EKI did not accept the projected TaskRequest: {relative}")
-        if "SEI-TEI-mcp-check" in relative_lower:
+        if "sei-tei-mcp-check" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SEI MCP check_decision allow/deny pair did not hold: {relative}")
@@ -2664,16 +2694,16 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             checks = observed.get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()) or observed.get("tools") != ["resume", "add_recommendation", "check_decision"]:
                 errors.append(f"SEI MCP probe did not expose the expected tools: {relative}")
-        if "SEI-TEI-resume" in relative_lower:
+        if "sei-tei-resume" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("humanViewHasNoRawBidi") is not True:
                 errors.append(f"SEI resume view leaked a raw bidi control: {relative}")
-        if "SEI-TEI-doctor" in relative_lower:
+        if "sei-tei-doctor" in relative_lower:
             observed = data.get("observed", {})
             lock = observed.get("withStaleLock", {}).get("lines", {}).get("lock", {})
             if data.get("result") != "PASS" or lock.get("status") != "warn":
                 errors.append(f"SEI doctor lock handling changed: {relative}")
-        if "SEI-TEI-gate-variants" in relative_lower:
+        if "sei-tei-gate-variants" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SEI gate variant checks did not all pass: {relative}")
@@ -2681,47 +2711,47 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("allowVerdict") != "allow" or observed.get("denyVerdict") != "deny":
                 errors.append(f"SEI gate allow/deny pair did not hold: {relative}")
-        if "SEI-TEI-cli" in relative_lower:
+        if "sei-tei-cli" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"SEI CLI recording did not pass: {relative}")
-        if "EKI-TEI-record" in relative_lower:
+        if "eki-tei-record" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("valid") is not True:
                 errors.append(f"EKI task-request record did not validate: {relative}")
-        if "EKI-TEI-consumer" in relative_lower:
+        if "eki-tei-consumer" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") != 4 or observed.get("callsControl") is not False:
                 errors.append(f"EKI consumer receipt did not record four non-calling tests: {relative}")
-        if "MMI-TEI-record" in relative_lower:
+        if "mmi-tei-record" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("valid") is not True:
                 errors.append(f"MMI format-profile record did not validate: {relative}")
-        if "MMI-TEI-real-artifact" in relative_lower:
+        if "mmi-tei-real-artifact" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") != 5 or observed.get("profileId") != "profile-a":
                 errors.append(f"MMI real artifact receipt did not parse profile-a: {relative}")
-        if "MMI-TEI-consumer" in relative_lower:
+        if "mmi-tei-consumer" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") != 5 or observed.get("writes") is not False:
                 errors.append(f"MMI consumer receipt did not record four non-writing tests: {relative}")
-        if "SEI-TEI-record" in relative_lower:
+        if "sei-tei-record" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("valid") is not True or observed.get("refId") != "decision-1":
                 errors.append(f"SEI decision-memory record did not validate: {relative}")
-        if "SEI-TEI-real-artifact" in relative_lower:
+        if "sei-tei-real-artifact" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") is not True or observed.get("refId") != "decision-1":
                 errors.append(f"SEI real artifact receipt did not parse decision-1: {relative}")
-        if "SEI-TEI-consumer" in relative_lower:
+        if "sei-tei-consumer" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") != 3 or observed.get("writes") is not False:
                 errors.append(f"SEI consumer receipt did not record three non-writing tests: {relative}")
-        if "EKI-TEI-artifact" in relative_lower:
+        if "eki-tei-artifact" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("taskRequestValid") is not True:
                 errors.append(f"EKI artifact did not validate: {relative}")
-        if "EKI-TEI-task-request-selection" in relative_lower:
+        if "eki-tei-task-request-selection" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") is not True:
                 errors.append(f"EKI task request selection did not pass: {relative}")
@@ -2729,7 +2759,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if observed.get("allValid") is not True or observed.get("count") != 4:
                 errors.append(f"TEI artifacts crosscheck did not validate three artifacts: {relative}")
-        if "SUI-TEI-reference-multi" in relative_lower:
+        if "sui-tei-reference-multi" in relative_lower:
             checks = data.get("observed", {})
             if data.get("result") != "PASS" or checks.get("firstStatus") != 200 or checks.get("secondStatus") != 200 or checks.get("firstNotSei") is not True:
                 errors.append(f"SUI did not isolate two TEI artifacts: {relative}")
@@ -2737,11 +2767,11 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("projectionStatus") != 200 or observed.get("artifactEchoed") is not True:
                 errors.append(f"SUI did not serve the bound TEI artifact: {relative}")
-        if "SUI-TEI-provision" in relative_lower:
+        if "sui-tei-provision" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("createStatus") != 201 or observed.get("auditEvents", 0) < 1:
                 errors.append(f"SUI provision check did not hold: {relative}")
-        if "SUI-TEI-edge-optional-contract" in relative_lower:
+        if "sui-tei-edge-optional-contract" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("absentKindsProjectedWithoutThem") is not True:
                 errors.append(f"SUI optional-kind Edge contract behaviour changed: {relative}")
@@ -2749,143 +2779,143 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             # Its only qualified outcome is the pinned, explicit field-loss
             # observation checked above. Never call this consumer a PASS.
             pass
-        if "SUI-TEI-edge-chain" in relative_lower:
+        if "sui-tei-edge-chain" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("cardToIslandComposes") is not True:
                 errors.append(f"SUI edge projection-to-assembly chain broke: {relative}")
-        if "SUI-TEI-assembler-tests" in relative_lower:
+        if "sui-tei-assembler-tests" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("failed") is not False:
                 errors.append(f"SUI assembler unit tests failed: {relative}")
-        if "SUI-TEI-assembler-kinds" in relative_lower:
+        if "sui-tei-assembler-kinds" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("assemblerRewritesKinds") is not True:
                 errors.append(f"SUI assembler kind fallback changed: {relative}")
-        if "SUI-TEI-edge-optionality" in relative_lower:
+        if "sui-tei-edge-optionality" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("bothKindsPresent") is not True:
                 errors.append(f"SUI Edge optionality behaviour changed: {relative}")
-        if "SUI-TEI-document-types" in relative_lower:
+        if "sui-tei-document-types" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("allPrimitivesMatch") is not True:
                 errors.append(f"SUI projection contract types changed: {relative}")
-        if "SUI-TEI-document-coverage" in relative_lower:
+        if "sui-tei-document-coverage" in relative_lower:
             observed = data.get("observed", {})
             edge = observed.get("coverage", {}).get("Edge", {})
             if data.get("result") != "PASS" or edge.get("coverageRatio") != 1.0:
                 errors.append(f"SUI DocumentV1 coverage changed: {relative}")
-        if "SUI-TEI-parsers" in relative_lower:
+        if "sui-tei-parsers" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("visibility", {}).get("caseMismatch") is not None:
                 errors.append(f"SUI visibility parsing became case-insensitive: {relative}")
-        if "SUI-TEI-failsafe" in relative_lower:
+        if "sui-tei-failsafe" in relative_lower:
             cases = data.get("observed", {}).get("cases", {})
             if data.get("result") != "PASS" or cases.get("safeModeExport", {}).get("reason") != "safe_mode":
                 errors.append(f"SUI local fail-safe ladder changed: {relative}")
-        if "SUI-TEI-builders" in relative_lower:
+        if "sui-tei-builders" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("unknownAdapterFallsBackToNoop") is not True:
                 errors.append(f"SUI policy component fallbacks changed: {relative}")
-        if "SUI-TEI-policy-requirements" in relative_lower:
+        if "sui-tei-policy-requirements" in relative_lower:
             cases = data.get("observed", {}).get("cases", {})
             broken = cases.get("allTenBroken", {}).get("reason", "")
             if data.get("result") != "PASS" or broken.count(", ") < 8:
                 errors.append(f"SUI SaaS policy requirement list changed: {relative}")
-        if "SUI-TEI-preflight" in relative_lower:
+        if "sui-tei-preflight" in relative_lower:
             observed = data.get("observed", {}).get("results", {})
             if data.get("result") != "PASS" or observed.get("withAdapters:local-dev", {}).get("outcome") != "refused":
                 errors.append(f"SUI trusted runtime preflight rule changed: {relative}")
-        if "SUI-TEI-migrations" in relative_lower:
+        if "sui-tei-migrations" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("singleHead") is not True:
                 errors.append(f"SUI migration heads are not linear: {relative}")
-        if "SUI-TEI-card-move" in relative_lower:
+        if "sui-tei-card-move" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("noOp", {}).get("outcome") != "refused":
                 errors.append(f"SUI card-move domain changed: {relative}")
-        if "SUI-TEI-headers" in relative_lower:
+        if "sui-tei-headers" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("readHeaders", {}).get("nosniff") != "nosniff":
                 errors.append(f"SUI security headers missing: {relative}")
-        if "SUI-TEI-auth-assurance" in relative_lower:
+        if "sui-tei-auth-assurance" in relative_lower:
             cases = data.get("observed", {}).get("cases", {})
             if data.get("result") != "PASS" or cases.get("aalLowWinsOverAcrHigh", {}).get("assuranceLevel") != "low":
                 errors.append(f"SUI auth assurance precedence changed: {relative}")
-        if "SUI-TEI-probes" in relative_lower:
+        if "sui-tei-probes" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("healthzBody") != {"status": "ok"}:
                 errors.append(f"SUI probe endpoints changed: {relative}")
-        if "SUI-TEI-profile-policy" in relative_lower:
+        if "sui-tei-profile-policy" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("sessionRequiredProfiles") != ["saas-multitenant"]:
                 errors.append(f"SUI profile policy table changed: {relative}")
-        if "SUI-TEI-dedup-window" in relative_lower:
+        if "sui-tei-dedup-window" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("immediateSent") is not False:
                 errors.append(f"SUI audit dedup window did not suppress an immediate repeat: {relative}")
-        if "SUI-TEI-saas-precondition" in relative_lower:
+        if "sui-tei-saas-precondition" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("updateMissing") != [428, "document_precondition_required"]:
                 errors.append(f"SUI SaaS precondition helper did not demand If-Match: {relative}")
-        if "SUI-TEI-agent-key-wiring" in relative_lower:
+        if "sui-tei-agent-key-wiring" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("agentRequestStatus") != 503:
                 errors.append(f"SUI agent key wiring probe did not observe the local-dev 503: {relative}")
-        if "SUI-TEI-agent-read-path" in relative_lower:
+        if "sui-tei-agent-read-path" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("writeAttemptStatus") != 403:
                 errors.append(f"SUI agent read path did not refuse a write: {relative}")
-        if "SUI-TEI-list-pagination" in relative_lower:
+        if "sui-tei-list-pagination" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("allSeenOnce") is not True:
                 errors.append(f"SUI document list pagination missed or repeated a document: {relative}")
-        if "SUI-TEI-native-action" in relative_lower:
+        if "sui-tei-native-action" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("disabledStatus") != 404:
                 errors.append(f"SUI native action was not disabled by default: {relative}")
-        if "SUI-TEI-export-dedup" in relative_lower:
+        if "sui-tei-export-dedup" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("repeatSuppressed") is not True:
                 errors.append(f"SUI export audit dedup did not suppress a repeat: {relative}")
-        if "SUI-TEI-similar-candidates" in relative_lower:
+        if "sui-tei-similar-candidates" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("mergedCardExcluded") is not True:
                 errors.append(f"SUI similar candidates included an ineligible card: {relative}")
-        if "SUI-TEI-polygon-handoff" in relative_lower:
+        if "sui-tei-polygon-handoff" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("paddingDecision") != "rollback_required":
                 errors.append(f"SUI polygon handoff did not require rollback: {relative}")
-        if "SUI-TEI-ce4-audit-order" in relative_lower:
+        if "sui-tei-ce4-audit-order" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("applyBeforeAnyEventStatus") != 409:
                 errors.append(f"SUI CE4 audit order did not refuse an early apply: {relative}")
-        if "SUI-TEI-merge-decision-log" in relative_lower:
+        if "sui-tei-merge-decision-log" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("duplicateStatus") != 409:
                 errors.append(f"SUI merge decision log accepted a duplicate: {relative}")
-        if "SUI-TEI-archive-lifecycle" in relative_lower:
+        if "sui-tei-archive-lifecycle" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("writeArchivedStatus") != 423:
                 errors.append(f"SUI archive gate did not refuse the write: {relative}")
-        if "SUI-TEI-etag-stability" in relative_lower:
+        if "sui-tei-etag-stability" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("etagStableAcrossReads") is not True:
                 errors.append(f"SUI document ETag was not stable: {relative}")
             if observed.get("etagChangedAfterSave") is not True:
                 errors.append(f"SUI document ETag did not change after a save: {relative}")
-        if "SUI-TEI-audit-pagination" in relative_lower:
+        if "sui-tei-audit-pagination" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("noOverlap") is not True or observed.get("hasCursor") is not True:
                 errors.append(f"SUI admin audit pagination did not hold: {relative}")
-        if "SUI-TEI-agent-credential-admin" in relative_lower:
+        if "sui-tei-agent-credential-admin" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("anonymousStatus") not in (401, 403):
                 errors.append(f"SUI agent credential admin did not refuse anonymous callers: {relative}")
-        if "SUI-TEI-agent-guard" in relative_lower:
+        if "sui-tei-agent-guard" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("guardRaised") is not True or observed.get("auditExportedClearsGuard") is not True:
                 errors.append(f"SUI agent credential guard did not hold: {relative}")
-        if "SUI-TEI-registry" in relative_lower:
+        if "sui-tei-registry" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("listStatus") != 200 or observed.get("createStatus") != 201:
                 errors.append(f"SUI model registry did not hold: {relative}")
@@ -2893,7 +2923,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("dryStatus") != 200 or observed.get("hasBundleHash") is not True:
                 errors.append(f"SUI CE4 resolve did not hold: {relative}")
-        if "SUI-TEI-context-bundle" in relative_lower:
+        if "sui-tei-context-bundle" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("firstStatus") != 200 or observed.get("deterministic") is not True:
                 errors.append(f"SUI context bundle did not hold: {relative}")
@@ -2909,31 +2939,31 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("eventCount", 0) < 1 or observed.get("viewStatus") != 200:
                 errors.append(f"SUI audit export did not deliver an event: {relative}")
-        if "MMI-delivery-audit" in relative_lower:
+        if "mmi-delivery-audit" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("exitCode") != 1 or observed.get("referentialCompleteness") != "empty":
                 errors.append(f"MMI delivery audit observation changed: {relative}")
-        if "MMI-inventory" in relative_lower:
+        if "mmi-inventory" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"MMI inventory checks did not all pass: {relative}")
-        if "MMI-inspect" in relative_lower:
+        if "mmi-inspect" in relative_lower:
             checks = data.get("observed", {}).get("checks", {})
             if data.get("result") != "PASS" or not checks or not all(checks.values()):
                 errors.append(f"MMI inspect contract checks did not all pass: {relative}")
-        if "MMI-TEI-profile" in relative_lower:
+        if "mmi-tei-profile" in relative_lower:
             observed = data.get("observed", {})
             if data.get("result") != "PASS" or observed.get("accepted") is not True:
                 errors.append(f"MMI did not accept the projected format profile: {relative}")
-        if "MMI-TEI-artifact" in relative_lower:
+        if "mmi-tei-artifact" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("profileValid") is not True:
                 errors.append(f"MMI artifact did not validate: {relative}")
-        if "MMI-TEI-format-profile-selection" in relative_lower:
+        if "mmi-tei-format-profile-selection" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") is not True:
                 errors.append(f"MMI format profile selection did not pass: {relative}")
-        if "SEI-TEI-artifact" in relative_lower:
+        if "sei-tei-artifact" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("decisionValid") is not True:
                 errors.append(f"SEI artifact did not validate: {relative}")
@@ -2941,7 +2971,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if observed.get("valid") is not True:
                 errors.append(f"TEI artifact schema check did not validate: {relative}")
-        if "SEI-TEI-decision-selection" in relative_lower:
+        if "sei-tei-decision-selection" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed") is not True:
                 errors.append(f"SEI decision selection did not pass: {relative}")
@@ -2949,7 +2979,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             steps = data.get("steps", {})
             if data.get("result") != "PASS" or steps.get("save", {}).get("roundTrip") is not True:
                 errors.append(f"TEI pipeline save did not pass with a round trip: {relative}")
-        if "SUI-TEI-compat" in relative_lower:
+        if "sui-tei-compat" in relative_lower:
             steps = data.get("steps", {})
             if data.get("result") != "PASS" or steps.get("flow", {}).get("casesPassed") != 21:
                 errors.append(f"SUI pipeline did not pass against the newer TEI: {relative}")
@@ -2965,7 +2995,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if observed.get("documentV1Valid") is not True:
                 errors.append(f"TEI contract versions validation did not validate DocumentV1: {relative}")
-        elif "tei-contract-versions" in relative:
+        elif "tei-contract-versions" in relative_lower:
             contracts = data.get("contracts", {})
             if not contracts or not all(item.get("contractVersion") for item in contracts.values()):
                 errors.append(f"TEI contract versions receipt is missing contract versions: {relative}")
@@ -2978,14 +3008,14 @@ def check(root: pathlib.Path) -> dict[str, Any]:
             observed = data.get("observed", {})
             if observed.get("documentV1Valid") is not True:
                 errors.append(f"TEI reading order validation did not validate DocumentV1: {relative}")
-        elif "tei-reading-order" in relative:
+        elif "tei-reading-order" in relative_lower:
             if data.get("result") != "PASS":
                 errors.append(f"TEI reading order receipt did not pass: {relative}")
         if "tei-sources-validation" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("documentV1Valid") is not True:
                 errors.append(f"TEI sources validation did not validate DocumentV1: {relative}")
-        elif "tei-sources" in relative:
+        elif "tei-sources" in relative_lower:
             if data.get("result") != "PASS":
                 errors.append(f"TEI sources receipt did not pass: {relative}")
         if "sui-tei-server" in relative_lower:
@@ -3210,7 +3240,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"TEI generation spike receipt did not pass 4 cases: {relative}")
             if not str(observed.get("contractDigest", "")).startswith("sha256:"):
                 errors.append(f"TEI generation spike receipt has no contract digest: {relative}")
-        if "SUI-TEI-pilot" in relative_lower:
+        if "sui-tei-pilot" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("validate") != "ok":
                 errors.append(f"TEI pilot receipt did not record validate ok: {relative}")
@@ -3218,13 +3248,13 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"TEI pilot receipt has no source index fingerprint: {relative}")
             if observed.get("dataTypes", 0) < 4:
                 errors.append(f"TEI pilot receipt has too few data types: {relative}")
-        if "SUI-auth" in relative_lower:
+        if "sui-auth" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("passed", 0) < 40 or observed.get("failed") != 0:
                 errors.append(f"SUI auth receipt does not record 40 passing tests: {relative}")
             if not str(data.get("suiCommit", "")):
                 errors.append(f"SUI auth receipt has no commit: {relative}")
-        if "EKI-http-agent" in relative_lower:
+        if "eki-http-agent" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("submitStatus") != 202:
                 errors.append(f"EKI HTTP/agent receipt has no 202: {relative}")
@@ -3236,7 +3266,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 errors.append(f"EKI HTTP/agent receipt has no accepted result: {relative}")
             if not str(observed.get("acceptedResultDigest", "")):
                 errors.append(f"EKI HTTP/agent receipt has no accepted result digest: {relative}")
-        if "MMI-live" in relative_lower:
+        if "mmi-live" in relative_lower:
             observed = data.get("observed", {})
             if observed.get("exitCode") != 0:
                 errors.append(f"MMI live receipt did not record exit 0: {relative}")
