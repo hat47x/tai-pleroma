@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-03",
+  "date": "2026-12-08",
   "host": "Windows with Python 3.12 comparing the current-state block with live receipts",
   "command": "python integrations/tools/yic_current_state_position.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-current-state-2026-12-02.json",
   "result": "PASS",
@@ -15,7 +15,7 @@
     "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
     "statedNumbers": {
       "realReceipts": [
-        "370"
+        "397"
       ],
       "syntheticReceipts": [
         "61"
@@ -24,28 +24,38 @@
         "2"
       ],
       "analysisChecks": [
-        "110"
+        "131"
       ],
       "documentChecks": [
         "28"
       ],
       "links": [
         "199",
-        "2270"
+        "2298"
+      ],
+      "handoverBuckets": [
+        "9",
+        "5",
+        "3"
+      ],
+      "handoverTableRow": [
+        "9",
+        "5",
+        "3"
       ]
     },
     "liveNumbers": {
-      "analysisChecks": 110,
+      "analysisChecks": 131,
       "documentChecks": 28,
       "links": [
         199,
-        2270
+        2298
       ]
     },
     "comparisons": {
       "analysisChecks": {
-        "stated": 110,
-        "live": 110,
+        "stated": 131,
+        "live": 131,
         "agrees": true
       },
       "documentChecks": {
@@ -56,11 +66,24 @@
       "links": {
         "stated": [
           199,
-          2270
+          2298
         ],
         "live": [
           199,
-          2270
+          2298
+        ],
+        "agrees": true
+      },
+      "handoverSummaryMatchesTable": {
+        "summary": [
+          9,
+          5,
+          3
+        ],
+        "table": [
+          9,
+          5,
+          3
         ],
         "agrees": true
       }

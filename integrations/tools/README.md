@@ -49,9 +49,9 @@ python integrations/tools/run_suite.py \
 <!-- tool-index:begin -->
 
 以下は各ツールのdocstringの冒頭から生成した。**手で保たない。**
-生成対象: `integrations/tools` の `*.py`（253件）。
+生成対象: `integrations/tools` の `*.py`（274件）。
 
-### YIC（分析・点検）（158件）
+### YIC（分析・点検）（179件）
 
 | ツール | 目的（docstringの冒頭） |
 | --- | --- |
@@ -93,6 +93,7 @@ python integrations/tools/run_suite.py \
 | `yic_count_claim_span_check.py` | Find every receipt-count claim in the docs, not only the one a checker reads. |
 | `yic_count_conflict_survey.py` | Extract the statements in §6.1 that contradict each other. |
 | `yic_counterexample_refresh.py` | Re-measure the counterexamples in doc 53 §5, which carry dated numbers. |
+| `yic_current_state_completeness.py` | Check that the current-state block names the handover, and keep the block's date current. |
 | `yic_current_state_position.py` | Make the current-state check verify the numbers the block states against live values. |
 | `yic_date_field_batch.py` | When did the `date` field become its current value? A bulk edit and a re-run differ here. |
 | `yic_dated_counts_check.py` | Find every remaining dated count claim in doc 53 that no longer matches the tree. |
@@ -116,8 +117,22 @@ python integrations/tools/run_suite.py \
 | `yic_exhaustion_claim_check.py` | Check whether doc 53's "nothing further can be done" claim is still true. |
 | `yic_folder_index.py` | Generate a directory index for any top-level folder, from each document's heading. |
 | `yic_folder_index_check.py` | Check every top-level folder whose documents should be indexed. |
+| `yic_g1_decision_readiness.py` | One consolidated readiness verdict for the Owner: is G1's material decision-ready right now? |
+| `yic_g1_evidence_classification.py` | Verify that the G1 packet's §5 evidence classification matches the evidence receipt, and that |
+| `yic_g1_numeric_claims.py` | Verify the G1 packet's numeric claims against the receipts that record them. |
+| `yic_g1_option_premises.py` | Check that no G1 option asserts a premise that the packet's own evidence receipt refutes. |
 | `yic_g1_packet_readiness.py` | Check that the G1 packet is ready for a decision, not that it has been decided. |
 | `yic_g1_recheck.py` | Re-verify the G1 packet against the current tree. |
+| `yic_g1_recording_target.py` | Check that the post-G1 procedure's recording section (§9) can actually be filled in. |
+| `yic_g2_slots_check.py` | Check that the post-G1 procedure's tools exist under the names it gives, and that the numbers it |
+| `yic_g4_c1_doc_structure.py` | Third-way C1 measurement: which products have a danger-centered truth document? |
+| `yic_g4_c2_measurement.py` | The declaration match is unreliable, so C2 is NOT measured. |
+| `yic_g4_c2_structural.py` | Third C2 attempt: measure the lifecycle structure of danger-relevant records. |
+| `yic_g4_c3_measurement_design.py` | Third-way C3 measurement: do the danger documents define how detection is measured? |
+| `yic_g4_c4_adjacency.py` | Third-way C4 measurement: which of the 5 non-goals does each §5.1 activity touch? |
+| `yic_g4_c4_nongoal.py` | Measure C4: does creating a danger-detection product conflict with a documented non-goal? |
+| `yic_g4_evidence_kinds.py` | Check that the G4 packet states, per criterion, what kind of evidence its verdict rests on. |
+| `yic_g4_packet_counts.py` | Check that the G4 packet's danger-unit table agrees with the current measurement. |
 | `yic_gate_citation_check.py` | Check that a gate document's citations match what each receipt actually claims. |
 | `yic_gate_evidence_check.py` | Re-verify the five gates' cited evidence against the current tree. |
 | `yic_gate_prose_check.py` | Check that the gate-status prose matches the receipts it cites. |
@@ -126,6 +141,7 @@ python integrations/tools/run_suite.py \
 | `yic_h_conditions_parser_check.py` | Check whether the harness adapter can observe H's two conditions. |
 | `yic_handoff_conditions_check.py` | Check that the handoff-condition document keeps the distinction it was written to make. |
 | `yic_handoff_stage_mapping.py` | Run SHO's cross-product handoff with and without a TEI checkout, and map the result onto I/R/P/T/C/H. |
+| `yic_handover_verified.py` | Record §6.1.77: the handover was verified, claim by claim. |
 | `yic_harness_evidence_check.py` | Check that the harness-adapter's evidence files are honest about what they ran. |
 | `yic_inert_remainder_check.py` | Check whether the two remaining inert selectors name a receipt that exists elsewhere. |
 | `yic_inert_selector_check.py` | Check that the seven selectors that reach nothing are dead, or missing a receipt. |
@@ -154,7 +170,9 @@ python integrations/tools/run_suite.py \
 | `yic_pdp_payload_probe.py` | Measure what the external PDP request body actually carries. |
 | `yic_per_contract_claims_check.py` | Check that the proposal document states per-contract differences, not one blanket claim. |
 | `yic_preflight_disclosure_boundary.py` | Check what the nearest thing to a P step can and cannot decide. |
+| `yic_procedure_citation_claim.py` | Check that the post-G1 procedure's §5.3 verification command actually verifies what §5.3 says. |
 | `yic_procedure_executable_check.py` | Verify that the post-G1 procedure can actually be executed. |
+| `yic_procedure_quoted.py` | Verify every measurement the post-G1 procedure quotes. |
 | `yic_proposal_boundary_check.py` | Check that a design proposal names who may decide it, and that TAI did not. |
 | `yic_qh_field_13_probe.py` | Confirm that a whole Record keeps its fields while an explicit projection drops the rest. |
 | `yic_qh_resolve_09_probe.py` | Confirm that "ambiguous" and "absent" are not distinguished, as QH-RESOLVE-09 claims. |
@@ -188,9 +206,11 @@ python integrations/tools/run_suite.py \
 | `yic_share_guard_probe.py` | Check what SUI does when the action is `share`: the closest thing it has to disclosure. |
 | `yic_sibling_declaration_check.py` | Which analysis checks can run on a host with no sibling checkouts, measured by running them. |
 | `yic_sibling_dependency_check.py` | Find, per analysis check, which sibling repository it needs. |
+| `yic_six_no_sibling.py` | Record §6.1.66: docIntegrity genuinely needs the sibling; my earlier conclusion was wrong. |
 | `yic_skip_disclosure_check.py` | Check that receipts reporting test runs do not hide a skip behind a pass. |
 | `yic_status_line_check.py` | Check that every YI document states what it is, in a predictable place. |
 | `yic_step_review.py` | Ask Step 3.7 (architect role) whether the YI work has an honest stopping point. |
+| `yic_stop_conditions_check.py` | Check whether each of the procedure's four stop conditions can actually be evaluated. |
 | `yic_subsection_numbering_check.py` | Check that a document's numbered subsections ascend without gaps or stray suffixes. |
 | `yic_subsection_renumber.py` | Renumber doc 53's §6.1 so the order matches the reading order. |
 | `yic_sui_r2_gate_hosts.py` | Compare one SUI gate test suite on Windows and on linux, and record why. |
@@ -206,6 +226,7 @@ python integrations/tools/run_suite.py \
 | `yic_tei_readonly_cli_baseline.py` | Run the TEI read-only CLI baseline the YIC ticket lists as an unexecuted example. |
 | `yic_tei_rooted_source.py` | Run the rooted-source boundary tests on both hosts and record the difference. |
 | `yic_tei_selfbuild_observations.py` | Run the linux-pinned self-build observation tests on an actual linux host. |
+| `yic_terminal_state.py` | Record §6.1.76: the terminal state — what TAI has completed and what awaits whose decision. |
 | `yic_tool_index.py` | Generate a tool index from each tool's own docstring, and check it stays complete. |
 | `yic_tool_index_freshness.py` | Check that the generated block in the README matches the tools on disk. |
 | `yic_tool_routing_check.py` | Record which YI tools need a product checkout, so a reader knows what a suite run covers. |

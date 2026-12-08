@@ -1,0 +1,68 @@
+{
+  "schema": "tai.reference.yic-g4-c3-measurement-design/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-07",
+  "host": "Windows with Python 3.12 reading the danger documents' measurement design",
+  "command": "python integrations/tools/yic_g4_c3_measurement_design.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g4-c3-measurement-design-2026-12-07.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "documents": [
+      {
+        "product": "SUI",
+        "document": "sui-sensemaking\\THREAT_MODEL.md",
+        "exists": true,
+        "namesADetectionMetric": [],
+        "namesASlo": [],
+        "namesDetectionPractices": [
+          "回帰テスト",
+          "検証と運用",
+          "脆弱性の報告"
+        ],
+        "howToIsDesigned": true,
+        "howMuchIsDesigned": false
+      },
+      {
+        "product": "TEI",
+        "document": "tei-platform\\docs\\security.md",
+        "exists": true,
+        "namesADetectionMetric": [],
+        "namesASlo": [],
+        "namesDetectionPractices": [],
+        "howToIsDesigned": false,
+        "howMuchIsDesigned": false
+      },
+      {
+        "product": "EKI-THREAT",
+        "document": "eki-fabric\\requirements\\THREAT_MODEL.md",
+        "exists": true,
+        "namesADetectionMetric": [],
+        "namesASlo": [],
+        "namesDetectionPractices": [],
+        "howToIsDesigned": false,
+        "howMuchIsDesigned": false
+      },
+      {
+        "product": "EKI-ASSURANCE",
+        "document": "eki-fabric\\requirements\\ASSURANCE_MODEL.md",
+        "exists": true,
+        "namesADetectionMetric": [],
+        "namesASlo": [],
+        "namesDetectionPractices": [],
+        "howToIsDesigned": false,
+        "howMuchIsDesigned": false
+      }
+    ],
+    "productsWithDetectionPractices": [
+      "SUI"
+    ],
+    "productsWithDetectionMetricsOrSlos": [],
+    "finding": "**C3の測定（測定設計の有無）**：正本を自称する4つの危険文書を読み、**検知のやり方（手法・運用・テスト義務）を設計しているもの1件（SUI）、検知の量（指標・SLO）を設計しているもの0件。**C3の「測り方が未設計」は、やり方ではなく量について成り立つ（または成り立たない）。****両者を分けないと、設計の有無が一語に潰れる。**"
+  },
+  "scope": "Reads the four truth-claiming danger documents and checks each for detection metrics, service-level objectives, and detection practices. Does not measure whether the practices are followed or whether a metric exists outside these documents."
+}

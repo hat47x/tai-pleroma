@@ -1,0 +1,81 @@
+{
+  "schema": "tai.reference.yic-g2-slots/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-06",
+  "host": "Windows with Python 3.12 checking the post-G1 procedure against the current tree",
+  "command": "python integrations/tools/yic_g2_slots_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g2-slots-2026-12-06.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "procedure": "docs/yi-constellation/analysis/52-G1後の手順.md",
+    "scriptsNamed": [
+      {
+        "script": "yi_citation_check.py",
+        "exists": true
+      },
+      {
+        "script": "yi_g1_status_check.py",
+        "exists": true
+      },
+      {
+        "script": "yi_g2_landing_check.py",
+        "exists": true
+      }
+    ],
+    "missingScripts": [],
+    "statedFreeSlots": {
+      "SEI": 24,
+      "TEI": 38,
+      "EKI": 65,
+      "SUI": 13,
+      "MMI": 32
+    },
+    "liveFreeSlots": {
+      "SEI": 24,
+      "TEI": 38,
+      "EKI": 65,
+      "SUI": 13,
+      "MMI": 32
+    },
+    "slotComparison": [
+      {
+        "product": "SEI",
+        "stated": 24,
+        "live": 24,
+        "agrees": true
+      },
+      {
+        "product": "TEI",
+        "stated": 38,
+        "live": 38,
+        "agrees": true
+      },
+      {
+        "product": "EKI",
+        "stated": 65,
+        "live": 65,
+        "agrees": true
+      },
+      {
+        "product": "SUI",
+        "stated": 13,
+        "live": 13,
+        "agrees": true
+      },
+      {
+        "product": "MMI",
+        "stated": 32,
+        "live": 32,
+        "agrees": true
+      }
+    ],
+    "slotsThatMoved": [],
+    "finding": "G1後の手順書が名指しする道具3件のうち、**見つからないもの0件**。**手順書が書く空き番号（{'SEI': 24, 'TEI': 38, 'EKI': 65, 'SUI': 13, 'MMI': 32}）と実測の食い違い0件**。**判断が来た瞬間に手順が走らないなら、その時になって初めて分かる。****判断が来る前に確かめる。**"
+  },
+  "scope": "Checks the scripts the procedure names and the landing slot numbers it states. It does not verify the procedure's logic, only that the commands and numbers it gives are current."
+}

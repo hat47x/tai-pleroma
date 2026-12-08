@@ -398,6 +398,27 @@ REAL_RECORDS = (
     "evaluations/records/YIC-wsl-host-2026-12-02.json",
     "evaluations/records/YIC-disputed-dependencies-2026-12-02.json",
     "evaluations/records/YIC-disputed-dependencies-named-2026-12-02.json",
+    "evaluations/records/YIC-six-no-sibling-2026-12-04.json",
+    "evaluations/records/YIC-g4-counts-2026-12-04.json",
+    "evaluations/records/YIC-g4-c2-2026-12-04.json",
+    "evaluations/records/YIC-g4-c4-2026-12-05.json",
+    "evaluations/records/YIC-g4-evidence-kinds-2026-12-05.json",
+    "evaluations/records/YIC-g1-option-premises-2026-12-05.json",
+    "evaluations/records/YIC-g1-evidence-classification-2026-12-05.json",
+    "evaluations/records/YIC-g1-numeric-claims-2026-12-05.json",
+    "evaluations/records/YIC-g1-decision-ready-2026-12-05.json",
+    "evaluations/records/YIC-current-state-completeness-2026-12-05.json",
+    "evaluations/records/YIC-terminal-state-2026-12-05.json",
+    "evaluations/records/YIC-handover-verified-2026-12-05.json",
+    "evaluations/records/YIC-g2-slots-2026-12-06.json",
+    "evaluations/records/YIC-g1-recording-target-2026-12-06.json",
+    "evaluations/records/YIC-stop-conditions-2026-12-06.json",
+    "evaluations/records/YIC-procedure-quoted-2026-12-06.json",
+    "evaluations/records/YIC-procedure-citation-claim-2026-12-06.json",
+    "evaluations/records/YIC-g4-c2-structural-2026-12-06.json",
+    "evaluations/records/YIC-g4-c1-doc-structure-2026-12-07.json",
+    "evaluations/records/YIC-g4-c3-measurement-design-2026-12-07.json",
+    "evaluations/records/YIC-g4-c4-adjacency-2026-12-08.json",
     "evaluations/records/YIC-annotation-readiness-2026-11-28.json",
     "evaluations/records/YIC-annotation-digest-2026-11-28.json",
     "evaluations/records/YIC-note-truthfulness-2026-11-28.json",
@@ -865,7 +886,7 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 data.get("result") != "PASS"
                 or observed.get("everyAnalysisCheckRan") is not True
                 or observed.get("everyAnalysisCheckPassed") is not True
-                or observed.get("checksRun") != 110
+                or observed.get("checksRun") != 131
             ):
                 errors.append(f"a YI analysis check was skipped or failed: {relative}")
         if "YIC-audience-field-reading" in relative_lower:
@@ -1493,6 +1514,191 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("coreOnlyRan") is None
             ):
                 errors.append(f"the core-only probe lost its measurement: {relative}")
+        if "YIC-procedure-citation-claim" in relative_lower:
+            observed = data.get("observed", {})
+            # §5.3's verification command must still cover what it promises.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("coversPromised") is not True
+            ):
+                errors.append(f"the procedure's citation claim no longer holds: {relative}")
+        if "YIC-g4-c4-adjacency" in relative_lower:
+            observed = data.get("observed", {})
+            # The C4 adjacency probe must read all three activities and five non-goals,
+            # and must state that the conflict itself stays NOT RUN.
+            if (
+                data.get("result") != "PASS"
+                or len(observed.get("activities") or []) != 3
+                or len(observed.get("nonGoals") or []) != 5
+                or "NOT RUN" not in (data.get("scope") or "")
+            ):
+                errors.append(f"the C4 adjacency probe did not measure: {relative}")
+        if "YIC-g4-c3-measurement-design" in relative_lower:
+            observed = data.get("observed", {})
+            # The C3 probe must have read all four documents and separated how-to from how-much.
+            if (
+                data.get("result") != "PASS"
+                or len(observed.get("documents") or []) != 4
+                or "Does not" not in (data.get("scope") or "")
+            ):
+                errors.append(f"the C3 measurement-design probe did not measure: {relative}")
+        if "YIC-g4-c1-doc-structure" in relative_lower:
+            observed = data.get("observed", {})
+            # The C1 document probe must have scanned the six products and stated its scope.
+            if (
+                data.get("result") != "PASS"
+                or len(observed.get("products") or []) != 6
+                or "Not measured" not in (data.get("scope") or "")
+            ):
+                errors.append(f"the C1 document probe did not measure: {relative}")
+        if "YIC-g4-c2-structural" in relative_lower:
+            observed = data.get("observed", {})
+            # The structural C2 probe must have measured (a product set was read) and must
+            # state its scope honestly.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("productsWithVersionedDanger") is None
+                or "migration" not in (data.get("scope") or "")
+            ):
+                errors.append(f"the structural C2 probe did not measure: {relative}")
+        if "YIC-procedure-quoted" in relative_lower:
+            observed = data.get("observed", {})
+            # Every measurement the procedure quotes must still match its measurement.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("measurementsThatMoved")
+            ):
+                errors.append(f"the procedure quotes a measurement that moved: {relative}")
+        if "YIC-stop-conditions" in relative_lower:
+            observed = data.get("observed", {})
+            # Every stop condition must be written and have a way to be evaluated.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("unevaluableConditions")
+            ):
+                errors.append(f"a stop condition cannot be evaluated: {relative}")
+        if "YIC-g1-recording-target" in relative_lower:
+            observed = data.get("observed", {})
+            # Where the decision gets recorded must exist, with the fields it asks for.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("recordingIsPossible") is not True
+                or observed.get("missingFields")
+            ):
+                errors.append(f"the G1 decision has nowhere to be recorded: {relative}")
+        if "YIC-g2-slots" in relative_lower:
+            observed = data.get("observed", {})
+            # The procedure's tools and slot numbers must still be current.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("missingScripts")
+                or observed.get("slotsThatMoved")
+            ):
+                errors.append(f"the post-G1 procedure is stale: {relative}")
+        if "YIC-handover-verified" in relative_lower:
+            observed = data.get("observed", {})
+            # Every claim in the handover must still hold when re-run.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("claimsThatDoNotHold")
+                or observed.get("claimsChecked", 0) < 7
+            ):
+                errors.append(f"a handover claim no longer holds: {relative}")
+        if "YIC-terminal-state" in relative_lower:
+            observed = data.get("observed", {})
+            # The handover must keep saying what is decided and what is NOT RUN.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("taiCanAdvanceAlone") is not False
+                or not observed.get("notVerified")
+            ):
+                errors.append(f"the handover lost its not-verified list: {relative}")
+        if "YIC-current-state-completeness" in relative_lower:
+            observed = data.get("observed", {})
+            # The section that promises 'read only this' must carry the actionable fact.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("statesWhetherG1IsDecisionReady") is not True
+                or observed.get("withinTolerance") is not True
+            ):
+                errors.append(f"the current-state block lost its actionable fact: {relative}")
+        if "YIC-g1-decision-ready" in relative_lower:
+            observed = data.get("observed", {})
+            # The consolidated verdict must stay decision-ready, with nothing failing.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("decisionReady") is not True
+                or observed.get("failingChecks")
+                or observed.get("unverifiedChecks")
+            ):
+                errors.append(f"the G1 readiness verdict is not PASS: {relative}")
+        if "YIC-g1-numeric-claims" in relative_lower:
+            observed = data.get("observed", {})
+            # The packet's checkable numbers must match the receipts that record them.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("disagreements")
+            ):
+                errors.append(f"a G1 packet number disagrees with its receipt: {relative}")
+        if "YIC-g1-evidence-classification" in relative_lower:
+            observed = data.get("observed", {})
+            # The summary must agree with the receipt's per-decision observation flags.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("proseDisagreements")
+                or observed.get("citedEvidenceMissing")
+            ):
+                errors.append(f"the G1 evidence summary disagrees with its receipt: {relative}")
+        if "YIC-g1-option-premises" in relative_lower:
+            observed = data.get("observed", {})
+            # An option must not assert a premise its own receipt refutes.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("premisesStillAsserted")
+                or not all((observed.get("selfTest") or {}).values())
+            ):
+                errors.append(f"a G1 option asserts a refuted premise: {relative}")
+        if "YIC-g4-evidence-kinds" in relative_lower:
+            observed = data.get("observed", {})
+            # The packet must show which verdicts are measured and which are prose.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("criteriaMissing")
+                or observed.get("distinguishesMeasuredFromProse") is not True
+            ):
+                errors.append(f"the G4 packet hides its evidence kinds: {relative}")
+        if "YIC-g4-c4" in relative_lower:
+            observed = data.get("observed", {})
+            if (
+                data.get("result") != "PASS"
+                or observed.get("c4HasADocumentedConstraint") is not True
+            ):
+                errors.append(f"the C4 non-goal is no longer documented: {relative}")
+        if "YIC-g4-c2" in relative_lower:
+            observed = data.get("observed", {})
+            # C2 was not measurable here; the receipt must keep saying so.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("c2IsMeasured") is not False
+            ):
+                errors.append(f"the C2 receipt claims a measurement it does not have: {relative}")
+        if "YIC-g4-counts" in relative_lower:
+            observed = data.get("observed", {})
+            # The packet the Owner decides from must not quote stale danger counts.
+            if (
+                data.get("result") != "PASS"
+                or observed.get("everyUnitAgrees") is not True
+            ):
+                errors.append(f"the G4 packet's danger counts drifted: {relative}")
+        if "YIC-six-no-sibling" in relative_lower:
+            observed = data.get("observed", {})
+            # docIntegrity genuinely needs the sibling; five others do not.
+            if (
+                data.get("result") != "PASS"
+                or len(observed.get("runWithNoSiblingPresent") or []) < 5
+                or "docIntegrity" not in (observed.get("blockedWithNoSiblingPresent") or [])
+            ):
+                errors.append(f"the no-sibling measurement is incomplete: {relative}")
         if "YIC-disputed-dependencies-named" in relative_lower:
             observed = data.get("observed", {})
             # Seven of the eight disputed checks run without a sibling; one declares it.

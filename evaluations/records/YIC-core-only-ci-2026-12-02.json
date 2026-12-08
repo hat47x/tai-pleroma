@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-02",
+  "date": "2026-12-06",
   "host": "Windows with Python 3.12 running the core subset with siblings absent",
   "command": "python integrations/tools/yic_core_only_ci_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-core-only-ci-2026-12-02.json",
   "result": "PASS",

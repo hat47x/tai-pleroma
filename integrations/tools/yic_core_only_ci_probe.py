@@ -39,11 +39,26 @@ def main():
 
     # Copy the repository without siblings: they are parents, not children, so a plain copy
     # already excludes them.
-    shutil.copytree(
-        root, destination,
-        ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__", ".venv"),
-        symlinks=True,
-    )
+    # Copy only the directories the core run reads. A full copy drags in several thousand
+    # receipt and document files and can exceed the timeout on a loaded host.
+    for relative in (
+        "integrations/tools",
+        "evaluations",
+        "docs",
+        "scenarios",
+    ):
+        source = root / relative
+        if not source.is_dir():
+            continue
+        shutil.copytree(
+            source, destination / relative,
+            ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__", ".venv"),
+            symlinks=True,
+        )
+    for marker in ("README.md", "AGENTS.md"):
+        markerSource = root / marker
+        if markerSource.is_file():
+            shutil.copy2(markerSource, destination / marker)
 
     try:
         completed = subprocess.run(

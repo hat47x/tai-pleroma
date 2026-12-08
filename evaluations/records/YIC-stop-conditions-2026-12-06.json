@@ -1,0 +1,67 @@
+{
+  "schema": "tai.reference.yic-stop-conditions/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-06",
+  "host": "Windows with Python 3.12 checking the post-G1 procedure's stop conditions",
+  "command": "python integrations/tools/yic_stop_conditions_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-stop-conditions-2026-12-06.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "procedure": "docs/yi-constellation/analysis/52-G1後の手順.md",
+    "conditions": [
+      {
+        "stage": "D5",
+        "wording": "選んだ案の役割が、選んだ製品の文書に無い",
+        "statedInTheProcedure": true,
+        "toolsThatCouldEvaluateIt": [
+          "yi_acceptance_authority_check.py",
+          "yi_g1_status_check.py"
+        ],
+        "canBeEvaluated": true
+      },
+      {
+        "stage": "D6",
+        "wording": "SHOを製品とする場合、要求文書とOwnerが実在しない",
+        "statedInTheProcedure": true,
+        "toolsThatCouldEvaluateIt": [
+          "yi_sho_actual_check.py",
+          "yi_g2_landing_check.py"
+        ],
+        "canBeEvaluated": true
+      },
+      {
+        "stage": "G2",
+        "wording": "製品が候補を受ける用意（要求ID体系・レビュー）が無い",
+        "statedInTheProcedure": true,
+        "toolsThatCouldEvaluateIt": [
+          "yi_g2_landing_check.py"
+        ],
+        "canBeEvaluated": true
+      },
+      {
+        "stage": "G5",
+        "wording": "分析が受理されていない",
+        "statedInTheProcedure": true,
+        "toolsThatCouldEvaluateIt": [
+          "yi_g1_status_check.py"
+        ],
+        "canBeEvaluated": true
+      }
+    ],
+    "unevaluableConditions": [],
+    "productsWithARequirementsDocument": {
+      "sui-sensemaking": 36,
+      "tei-platform": 9,
+      "sei-cognition": 10,
+      "eki-fabric": 10,
+      "sho-composer": 0
+    },
+    "finding": "手順書§7の停止条件は**4件**。**手順書に書かれている条件4件**、**機械で判定できる条件4件**、**判定できない条件0件**。**停止条件は、判断の後に作業を進めるか止めるかを決める境界である。****判定できない境界は、境界ではない。**"
+  },
+  "scope": "Checks that each stop condition is written in the procedure and that a tool exists that could evaluate it. It does not evaluate the conditions themselves, and a tool existing does not prove it can decide the condition."
+}

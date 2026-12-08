@@ -1,0 +1,26 @@
+{
+  "schema": "tai.reference.yic-current-state-completeness/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-08",
+  "host": "Windows with Python 3.12 checking the current-state block's completeness and age",
+  "command": "python integrations/tools/yic_current_state_completeness.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-current-state-completeness-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "blockPresent": true,
+    "blockDate": "2026-12-08",
+    "ageDays": 0,
+    "withinTolerance": true,
+    "statesWhetherG1IsDecisionReady": true,
+    "namesTheHandover": true,
+    "namesTheHandoverBuckets": true,
+    "finding": "先頭の「現在の状態」の節が、**Ownerが最も必要とするもの**を載めているか。**G1の判断可能性: True**、**引き渡しへの言及: True**、**引き渡しの3分類: True**、**節の日付は2026-12-08で、0日**（許容7日）。**「ここだけ読めば分かる」という約束は、最も必要な事実がそこにあるときだけ果たされる。**"
+  },
+  "scope": "Checks that the block states the G1 readiness verdict, names the handover with its three buckets, and is dated within seven days. It does not check every claim inside the block."
+}

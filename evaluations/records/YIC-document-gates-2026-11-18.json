@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-12-03",
+  "date": "2026-12-08",
   "host": "Windows with Python 3.12 running the document checks together",
   "command": "python integrations/tools/yic_document_gates.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-document-gates-2026-11-18.json",
   "result": "PASS",
@@ -33,7 +33,7 @@
         "question": "every relative link resolves",
         "exit": 0,
         "passed": true,
-        "tail": "{\"directories\": [\"docs\", \"analysis\", \"evaluations\", \"scenarios\", \"integrations\"], \"documents\": 199, \"linksChecked\": 2270, \"broken\": [], \"brokenCount\": 0, \"crossRepoCount\": 4, \"passed\": true}"
+        "tail": "{\"directories\": [\"docs\", \"analysis\", \"evaluations\", \"scenarios\", \"integrations\"], \"documents\": 199, \"linksChecked\": 2298, \"broken\": [], \"brokenCount\": 0, \"crossRepoCount\": 4, \"passed\": true}"
       },
       "sectionSequence": {
         "ran": true,
@@ -68,7 +68,7 @@
         "question": "every gate is cited and non-PASS citations are caveated",
         "exit": 0,
         "passed": true,
-        "tail": "{\"citations\": 109, \"distinct\": 95, \"nonPass\": 0, \"uncaveated\": [], \"uncoveredGates\": [], \"passed\": true}"
+        "tail": "{\"citations\": 127, \"distinct\": 110, \"nonPass\": 0, \"uncaveated\": [], \"uncoveredGates\": [], \"passed\": true}"
       },
       "g1Packet": {
         "ran": true,
@@ -89,14 +89,14 @@
         "question": "Product-declared limits are not dropped",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receipts\": 163, \"withLimits\": 2, \"distinctLimits\": 17, \"productResultsWithoutLimits\": [], \"passed\": true}"
+        "tail": "{\"receipts\": 187, \"withLimits\": 2, \"distinctLimits\": 17, \"productResultsWithoutLimits\": [], \"passed\": true}"
       },
       "skipDisclosure": {
         "ran": true,
         "question": "a skip is visible rather than folded into a pass",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receipts\": 162, \"withVerdicts\": 5, \"missingHost\": [], \"hidingSkip\": [], \"passed\": true}"
+        "tail": "{\"receipts\": 186, \"withVerdicts\": 5, \"missingHost\": [], \"hidingSkip\": [], \"passed\": true}"
       },
       "reachTable": {
         "ran": true,
@@ -117,7 +117,7 @@
         "question": "a universal claim states its population",
         "exit": 0,
         "passed": true,
-        "tail": "{\"receiptsWithUniversalClaims\": 74, \"withoutCount\": 0, \"passed\": true}"
+        "tail": "{\"receiptsWithUniversalClaims\": 77, \"withoutCount\": 0, \"passed\": true}"
       },
       "sectionOrder": {
         "ran": true,
@@ -152,7 +152,7 @@
         "question": "a dated 'nothing further can be done' claim acknowledges later work",
         "exit": 0,
         "passed": true,
-        "tail": "{\"later\": 174, \"listed\": 86, \"notNamedIndividually\": 88, \"passed\": true}"
+        "tail": "{\"later\": 199, \"listed\": 101, \"notNamedIndividually\": 98, \"passed\": true}"
       },
       "harnessEvidence": {
         "ran": true,
@@ -173,7 +173,7 @@
         "question": "a document's numbered subsections ascend without gaps or letter suffixes",
         "exit": 0,
         "passed": true,
-        "tail": "{\"headings\": 192, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
+        "tail": "{\"headings\": 267, \"outOfOrder\": 0, \"gaps\": 0, \"suffixed\": 0, \"passed\": true}"
       },
       "numberingSpan": {
         "ran": true,
@@ -187,7 +187,7 @@
         "question": "no current-tense receipt-count claim disagrees with the live count",
         "exit": 0,
         "passed": true,
-        "tail": "{\"live\": 376, \"claims\": 4, \"disagreeing\": 0, \"passed\": true}"
+        "tail": "{\"live\": 397, \"claims\": 7, \"disagreeing\": 0, \"passed\": true}"
       },
       "numberingAfterRepair": {
         "ran": true,
@@ -201,7 +201,7 @@
         "question": "the directory README lists every tool it sits beside",
         "exit": 0,
         "passed": true,
-        "tail": "{\"tools\": 253, \"listed\": 253, \"count\": 253, \"passed\": true}"
+        "tail": "{\"tools\": 274, \"listed\": 274, \"count\": 274, \"passed\": true}"
       },
       "docsIndexFreshness": {
         "ran": true,
