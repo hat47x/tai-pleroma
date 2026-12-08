@@ -22,6 +22,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"runtime"
 	"strings"
 	"time"
 
@@ -73,7 +74,7 @@ func main() {
 	defer cancel()
 
 	selected := splitList(*names)
-	env, err := selectedEnvironment(*replaceEnv, *passEnv, selected, os.LookupEnv)
+	env, err := selectedEnvironment(*replaceEnv, *passEnv, selected, runtime.GOOS, os.LookupEnv)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "harness-adapter:", err)
 		os.Exit(2)
@@ -170,7 +171,7 @@ func splitList(v string) []string {
 
 // selectedEnvironment resolves names once in the parent. Neither values nor
 // the requested names are written into errors or the pilot report by this helper.
-func selectedEnvironment(replace bool, names string, adapters []string, lookup func(string) (string, bool)) ([]string, error) {
+func selectedEnvironment(replace bool, names string, adapters []string, goos string, lookup func(string) (string, bool)) ([]string, error) {
 	if !replace {
 		if names != "" {
 			return nil, fmt.Errorf("-pass-env requires -replace-env")
@@ -190,10 +191,14 @@ func selectedEnvironment(replace bool, names string, adapters []string, lookup f
 		if name == "" || strings.ContainsAny(name, "=\x00") {
 			return nil, fmt.Errorf("invalid environment variable name")
 		}
-		if seen[name] {
+		key := name
+		if goos == "windows" {
+			key = strings.ToLower(name)
+		}
+		if seen[key] {
 			return nil, fmt.Errorf("duplicate environment variable name")
 		}
-		seen[name] = true
+		seen[key] = true
 		value, ok := lookup(name)
 		if !ok {
 			return nil, fmt.Errorf("a requested environment variable is not set")
