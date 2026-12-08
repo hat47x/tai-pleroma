@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"reflect"
 	"runtime"
 	"strings"
 	"time"
@@ -192,6 +193,7 @@ func (a *CodexExecAdapter) Run(ctx context.Context, t Task, session *SessionRef)
 	res.Observations["tool-items-unfinished"] = fmt.Sprint(stream.UnfinishedTools)
 	res.Observations["tool-results-missing"] = fmt.Sprint(stream.MissingToolBodies)
 	res.Observations["command-exits-missing"] = fmt.Sprint(stream.MissingCommandExits)
+	res.Observations["tool-inputs-unpaired"] = fmt.Sprint(stream.UnpairedToolInputs)
 	res.Observations["file-change-events"] = fmt.Sprint(stream.FileChangeEvents)
 	res.Observations["model-reroute-events"] = fmt.Sprint(stream.ModelReroutes)
 	// Each marker is an observation, never a Product permission or effect verdict.
@@ -202,6 +204,10 @@ func (a *CodexExecAdapter) Run(ctx context.Context, t Task, session *SessionRef)
 	if stream.ModelReroutes > 0 {
 		res.Diagnostics = append(res.Diagnostics, Diagnostic{Severity: "warning",
 			Code: "codex-exec-model-rerouted", Source: a.Name()})
+	}
+	if stream.UnpairedToolInputs > 0 {
+		res.Diagnostics = append(res.Diagnostics, Diagnostic{Severity: "warning",
+			Code: "codex-exec-tool-input-pair-unobserved", Source: a.Name()})
 	}
 	if stream.MissingToolBodies > 0 || stream.MissingCommandExits > 0 {
 		res.Diagnostics = append(res.Diagnostics, Diagnostic{Severity: "warning",
@@ -244,6 +250,7 @@ type CodexExecStream struct {
 	UnfinishedTools      int
 	MissingToolBodies    int
 	MissingCommandExits  int
+	UnpairedToolInputs   int
 	FileChangeEvents     int
 	ModelReroutes        int
 }
@@ -259,6 +266,8 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 	// start, turn boundary or final reply for a completed-only tool item.
 	type toolStart struct {
 		kind, server, tool, command string
+		arguments                  json.RawMessage
+		initialInputObserved       bool
 	}
 	pending := map[string]toolStart{}
 	seenToolIDs := map[string]bool{}
@@ -276,7 +285,7 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 				Text             string          `json:"text"`
 				Message          string          `json:"message"`
 				Command          string          `json:"command"`
-				AggregatedOutput string          `json:"aggregated_output"`
+				AggregatedOutput *string         `json:"aggregated_output"`
 				ExitCode         *int            `json:"exit_code"`
 				Status           string          `json:"status"`
 				Server           string          `json:"server"`
@@ -326,6 +335,7 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 				seenToolIDs[ev.Item.ID] = true
 				pending[ev.Item.ID] = toolStart{
 					kind: ev.Item.Type, server: ev.Item.Server, tool: ev.Item.Tool, command: ev.Item.Command,
+					arguments: ev.Item.Arguments, initialInputObserved: (ev.Item.Type == "mcp_tool_call" && codexJSONPresent(ev.Item.Arguments)) || (ev.Item.Type == "command_execution" && ev.Item.Command != ""),
 				}
 			}
 		case "item.updated":
@@ -336,6 +346,15 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 					(start.kind == "command_execution" && start.command != "" && ev.Item.Command != "" && start.command != ev.Item.Command) {
 					return result, fmt.Errorf("line %d updates a tool without matching start and identity", line)
 				}
+				if start.kind == "mcp_tool_call" && codexJSONPresent(ev.Item.Arguments) {
+					if codexJSONPresent(start.arguments) && !codexJSONEqual(start.arguments, ev.Item.Arguments) {
+						return result, fmt.Errorf("line %d changes MCP arguments during tool lifecycle", line)
+					}
+					start.arguments = ev.Item.Arguments
+				} else if start.kind == "command_execution" && ev.Item.Command != "" {
+					start.command = ev.Item.Command
+				}
+				pending[ev.Item.ID] = start
 			}
 		case "item.completed":
 			if !result.TurnStarted {
@@ -360,6 +379,12 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 					(ev.Item.Type == "command_execution" && start.command != "" && ev.Item.Command != "" && start.command != ev.Item.Command) {
 					return result, fmt.Errorf("line %d changes tool identity between start and completion", line)
 				}
+				if ev.Item.Type == "mcp_tool_call" && codexJSONPresent(start.arguments) && codexJSONPresent(ev.Item.Arguments) && !codexJSONEqual(start.arguments, ev.Item.Arguments) {
+					return result, fmt.Errorf("line %d changes MCP arguments between observed events", line)
+				}
+				if !start.initialInputObserved || (ev.Item.Type == "mcp_tool_call" && !codexJSONPresent(ev.Item.Arguments)) || (ev.Item.Type == "command_execution" && ev.Item.Command == "") {
+					result.UnpairedToolInputs++
+				}
 				delete(pending, ev.Item.ID)
 				if ev.Item.Type == "mcp_tool_call" {
 					if ev.Item.Status != "completed" && ev.Item.Status != "failed" {
@@ -368,14 +393,14 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 					call := ToolCallRecord{CallID: ev.Item.ID, Tool: MCPToolName(ev.Item.Server, ev.Item.Tool),
 						InputJSON: string(ev.Item.Arguments), HarnessStatus: ev.Item.Status}
 					if ev.Item.Status == "completed" {
-						if len(ev.Item.Result) == 0 || string(ev.Item.Result) == "null" {
+						if !codexMCPResultObserved(ev.Item.Result) {
 							call.Note = "result-body-not-observed"
 							result.MissingToolBodies++
 						} else {
 							call.ResultText = string(ev.Item.Result)
 							call.ResultBytes = int64(len(ev.Item.Result))
 						}
-					} else if len(ev.Item.Error) == 0 || string(ev.Item.Error) == "null" {
+					} else if !codexMCPErrorObserved(ev.Item.Error) {
 						call.Note = "failure-body-not-observed"
 						result.MissingToolBodies++
 					} else {
@@ -388,8 +413,14 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 						return result, fmt.Errorf("line %d completes a command without a terminal status", line)
 					}
 					call := ToolCallRecord{CallID: ev.Item.ID, Tool: "run_command",
-						HarnessStatus: ev.Item.Status, ResultText: ev.Item.AggregatedOutput,
-						ResultBytes: int64(len(ev.Item.AggregatedOutput)), ExitCode: ev.Item.ExitCode}
+						HarnessStatus: ev.Item.Status, ExitCode: ev.Item.ExitCode}
+					if ev.Item.AggregatedOutput != nil {
+						call.ResultText = *ev.Item.AggregatedOutput
+						call.ResultBytes = int64(len(*ev.Item.AggregatedOutput))
+					} else if ev.Item.Status == "completed" {
+						call.Note = "command-output-not-observed"
+						result.MissingToolBodies++
+					}
 					if ev.Item.Status == "completed" && ev.Item.ExitCode == nil {
 						call.Note = "command-exit-not-observed"
 						result.MissingCommandExits++
@@ -419,4 +450,35 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 	}
 	result.UnfinishedTools = len(pending)
 	return result, nil
+}
+
+// Missing/null arguments are unobserved, not evidence of equality. Compare
+// observed JSON values without object key order or float64 rounding. Number
+// spellings are kept conservative; this is not a general canonical JSON format.
+func codexJSONPresent(raw json.RawMessage) bool {
+	return len(raw) > 0 && !bytes.Equal(bytes.TrimSpace(raw), []byte("null"))
+}
+
+func codexJSONEqual(a, b json.RawMessage) bool {
+	da, db := json.NewDecoder(bytes.NewReader(a)), json.NewDecoder(bytes.NewReader(b))
+	da.UseNumber()
+	db.UseNumber()
+	var x, y any
+	return da.Decode(&x) == nil && db.Decode(&y) == nil && reflect.DeepEqual(x, y)
+}
+
+// These checks recognize the pinned exec_events.rs envelope, not complete
+// MCP semantics or receipt by an independent consumer.
+func codexMCPResultObserved(raw json.RawMessage) bool {
+	var result struct {
+		Content []json.RawMessage `json:"content"`
+	}
+	return json.Unmarshal(raw, &result) == nil && result.Content != nil
+}
+
+func codexMCPErrorObserved(raw json.RawMessage) bool {
+	var result struct {
+		Message *string `json:"message"`
+	}
+	return json.Unmarshal(raw, &result) == nil && result.Message != nil
 }
