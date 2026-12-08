@@ -1640,13 +1640,19 @@ def check(root: pathlib.Path) -> dict[str, Any]:
                 or observed.get("disagreements")
             ):
                 errors.append(f"a G1 packet number disagrees with its receipt: {relative}")
-        if "YIC-g1-evidence-classification" in relative_lower:
+        if "yic-g1-evidence-classification" in relative_lower:
             observed = data.get("observed", {})
-            # The summary must agree with the receipt's per-decision observation flags.
+            # The summary must agree with the receipt's per-decision observation flags,
+            # and each decision's section must cite the measurement that belongs to it.
             if (
                 data.get("result") != "PASS"
                 or observed.get("proseDisagreements")
                 or observed.get("citedEvidenceMissing")
+                or observed.get("citationPlacementErrors")
+                or observed.get("decisionsWithoutACitation")
+                or observed.get("missingDecisions")
+                or observed.get("requiredReceiptsMissing")
+                or observed.get("brokenCitationLinks")
             ):
                 errors.append(f"the G1 evidence summary disagrees with its receipt: {relative}")
         if "YIC-g1-option-premises" in relative_lower:
