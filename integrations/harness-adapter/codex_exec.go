@@ -266,8 +266,8 @@ func ParseCodexExecJSONL(raw []byte) (CodexExecStream, error) {
 	// start, turn boundary or final reply for a completed-only tool item.
 	type toolStart struct {
 		kind, server, tool, command string
-		arguments                  json.RawMessage
-		initialInputObserved       bool
+		arguments                   json.RawMessage
+		initialInputObserved        bool
 	}
 	pending := map[string]toolStart{}
 	seenToolIDs := map[string]bool{}
