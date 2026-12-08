@@ -166,7 +166,7 @@ func TestApplyRootProbeSetsVerifiedOnlyOnRefusal(t *testing.T) {
 	if !pins.Roots[0].Verified {
 		t.Fatal("a refused probe did not update the pin")
 	}
-	if !strings.Contains(pins.Roots[0].Note, "refused") {
+	if !strings.Contains(pins.Roots[0].Note, "refusal") {
 		t.Fatalf("pin note = %q", pins.Roots[0].Note)
 	}
 
