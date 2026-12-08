@@ -86,6 +86,8 @@ JSONLに未知のThread／Turn／Item**制御イベント**が追加されたと
 
 **C1 JSONLの完全性検査（2026-11-18追加）：** 開始／完了のTool IDを照合し、欠落・重複・別Toolへの変化があればTurnの完了通知を成功へ昇格しない。完了したMCP Toolの結果本文とCommandの終了コードを別々に確認する。失敗したToolの状態はHarness観測のまま記録する。読み取り専用の宣言と矛盾する`file_change`や、固定Source版で`model rerouted:`と報告されたモデル切替も`Run=unknown`に留める。いずれも**合成JSONLの契約試験**であり、実OS／Provider／Product操作の証明ではない。詳細は[Codex接続実行票](../../docs/yi-constellation/codex-source-integration-decision-2026-11-17.md)を参照する。
 
+開始・更新・完了で明示されたMCP引数の不一致を検出する（objectのキー順は無視、数値の表記差は保守的に不一致）。開始または完了の引数/commandが欠落する場合は `tool-inputs-unpaired` として記録し、Native Turnの終端と区別する。固定版のMCP resultにはcontent配列、errorにはmessage文字列が必要。Commandの完了時の出力欄欠落/nullと明示空文字を区別し、本文未観測は完了判定をunknownとする。この検査はJSONL上の観測であり、実際のMCP受領、Providerの完全送出、独立Consumerのreceiptを保証しない。
+
 ## 4. Product Tool投影
 
 `TEIReadOnlyTool` はTEI CLIの**既存**read-onlyカタログ（`tei commands`、
