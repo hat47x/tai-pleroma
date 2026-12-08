@@ -22,6 +22,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
@@ -78,6 +79,12 @@ func main() {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "harness-adapter:", err)
 		os.Exit(2)
+	}
+	if *replaceEnv {
+		if err := validateExplicitExecutables(selected[0], *dshCLI, *codexCLI, *ccCLI, task); err != nil {
+			fmt.Fprintln(os.Stderr, "harness-adapter:", err)
+			os.Exit(2)
+		}
 	}
 	runner := harnessadapter.ProcessRunner{Environment: env}
 	reg := harnessadapter.NewRegistry()
@@ -206,4 +213,34 @@ func selectedEnvironment(replace bool, names string, adapters []string, goos str
 		env = append(env, name+"="+value)
 	}
 	return env, nil
+}
+
+// Validate before Probe, so a bare executable name cannot trigger a probe
+// through the parent's PATH. Product CLI commands are checked before any
+// direct-control tool runs. Absolute paths do not attest binary identity.
+func validateExplicitExecutables(adapter, dsh, codex, claude string, task harnessadapter.Task) error {
+	switch adapter {
+	case "direct-control":
+		for _, tool := range task.Tools {
+			if len(tool.Command) > 0 && !filepath.IsAbs(tool.Command[0]) {
+				return fmt.Errorf("explicit environment requires absolute product executable paths")
+			}
+		}
+		return nil
+	case "dsh-headless":
+		if filepath.IsAbs(dsh) {
+			return nil
+		}
+	case "codex-exec":
+		if filepath.IsAbs(codex) {
+			return nil
+		}
+	case "claude-code":
+		if filepath.IsAbs(claude) {
+			return nil
+		}
+	default:
+		return fmt.Errorf("unknown adapter in explicit environment mode")
+	}
+	return fmt.Errorf("explicit environment requires an absolute harness executable path")
 }
