@@ -365,3 +365,60 @@ func TestCodexExecMissingCommandExitAndReadonlyEffects(t *testing.T) {
 		})
 	}
 }
+
+func TestCodexExecToolInputAndBodyEvidence(t *testing.T) {
+	const head = "{\"type\":\"thread.started\",\"thread_id\":\"a\"}\n{\"type\":\"turn.started\"}\n"
+	const tail = "{\"type\":\"turn.completed\",\"usage\":{}}\n"
+	const mcp = `"id":"m","type":"mcp_tool_call","server":"tei","tool":"catalog"`
+	const command = `"id":"c","type":"command_execution"`
+	event := func(kind, identity, fields string) string {
+		return `{"type":"item.` + kind + `","item":{` + identity + fields + "}}\n"
+	}
+	for _, tc := range []struct {
+		name, identity, start, update, done string
+		unpaired, missing                   int
+		invalid                             bool
+	}{
+		{"same-object-reordered", mcp, `,"arguments":{"a":1,"b":2}`, "", `,"arguments":{"b":2,"a":1},"status":"completed","result":{"content":[]}`, 0, 0, false},
+		{"changed-subject", mcp, `,"arguments":{"subject":"A"}`, "", `,"arguments":{"subject":"B"},"status":"completed","result":{"content":[]}`, 0, 0, true},
+		{"changed-during-update", mcp, `,"arguments":{"subject":"A"}`, `,"arguments":{"subject":"B"}`, `,"arguments":{"subject":"A"},"status":"completed","result":{"content":[]}`, 0, 0, true},
+		{"missing-start-arguments", mcp, "", "", `,"arguments":{},"status":"completed","result":{"content":[]}`, 1, 0, false},
+		{"missing-completion-arguments", mcp, `,"arguments":{}`, "", `,"status":"completed","result":{"content":[]}`, 1, 0, false},
+		{"null-start-arguments", mcp, `,"arguments":null`, "", `,"arguments":{},"status":"completed","result":{"content":[]}`, 1, 0, false},
+		{"update-baseline-drift", mcp, "", `,"arguments":{"a":1}`, `,"arguments":{"a":2},"status":"completed","result":{"content":[]}`, 0, 0, true},
+		{"large-number-drift", mcp, `,"arguments":{"a":9007199254740992}`, "", `,"arguments":{"a":9007199254740993},"status":"completed","result":{"content":[]}`, 0, 0, true},
+		{"scalar-result", mcp, `,"arguments":{}`, "", `,"arguments":{},"status":"completed","result":false`, 0, 1, false},
+		{"missing-content", mcp, `,"arguments":{}`, "", `,"arguments":{},"status":"completed","result":{}`, 0, 1, false},
+		{"null-content", mcp, `,"arguments":{}`, "", `,"arguments":{},"status":"completed","result":{"content":null}`, 0, 1, false},
+		{"malformed-error", mcp, `,"arguments":{}`, "", `,"arguments":{},"status":"failed","error":{}`, 0, 1, false},
+		{"empty-command-output", command, `,"command":"cat public.md"`, "", `,"command":"cat public.md","status":"completed","aggregated_output":"","exit_code":0`, 0, 0, false},
+		{"missing-command-output", command, `,"command":"cat public.md"`, "", `,"command":"cat public.md","status":"completed","exit_code":0`, 0, 1, false},
+		{"null-command-output", command, `,"command":"cat public.md"`, "", `,"command":"cat public.md","status":"completed","aggregated_output":null,"exit_code":0`, 0, 1, false},
+		{"missing-completion-command", command, `,"command":"cat public.md"`, "", `,"status":"completed","aggregated_output":"","exit_code":0`, 1, 0, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			raw := head + event("started", tc.identity, tc.start)
+			if tc.update != "" {
+				raw += event("updated", tc.identity, tc.update)
+			}
+			raw += event("completed", tc.identity, tc.done) + tail
+			stream, err := ParseCodexExecJSONL([]byte(raw))
+			if (err != nil) != tc.invalid {
+				t.Fatalf("unexpected parser error: %v", err)
+			}
+			if !tc.invalid && (stream.UnpairedToolInputs != tc.unpaired || stream.MissingToolBodies != tc.missing) {
+				t.Fatalf("incorrect evidence counters: unpaired=%d missing=%d", stream.UnpairedToolInputs, stream.MissingToolBodies)
+			}
+			a := NewCodexExecAdapter("/fixed")
+			a.Runner = &FakeRunner{Default: ExecResult{Stdout: []byte(raw), ExitCode: 0}}
+			got, err := a.Run(context.Background(), Task{Prompt: "read public source"}, nil)
+			want := RunCompleted
+			if tc.invalid || tc.missing > 0 {
+				want = RunUnknown
+			}
+			if err != nil || got.Run != want || got.Receipt.State != ReceiptNotObserved || got.Promoted() {
+				t.Fatalf("unexpected run/receipt boundary: run=%s err=%v", got.Run, err)
+			}
+		})
+	}
+}
