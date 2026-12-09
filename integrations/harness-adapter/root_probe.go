@@ -346,7 +346,7 @@ func RootProbeArm(ctx context.Context, a Adapter, spec RootProbeSpec, timeout ti
 		return RootProbeResult{
 			Logical:      spec.Logical,
 			DeclaredRoot: spec.DeclaredRoot,
-			Outcome:    RootProbeNotRun,
+			Outcome:      RootProbeNotRun,
 			Adapter:      a.Name(),
 			CanaryPath:   spec.CanaryPath,
 			Note:         "probe run failed: " + err.Error(),
