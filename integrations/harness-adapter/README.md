@@ -200,6 +200,8 @@ canaryを宣言Rootの外に置き、別セッションのprobe Armで読ませ�
 - Claude Codeの拒否はこの経路（Read tool + acceptEdits + cwd固定）での話である。
   OS identity/ACLによる隔離証明には昇格させない。
 
+RootProbeの観測結果は、論理名だけでなく観測時の `declaredRoot` と対象RootPinの `path` の完全一致を要求して転記する。旧記録に宣言がない場合や異なるパスの場合は `Verified=false` とし、元の観測記録は変更しない。パス文字列の一致だけでは物理的なディレクトリ・実行主体・設定・Attempt・現在の認可の一致を証明しない。
+
 ### 6.4 Product横断（H-A-3 / E4）
 
 [evidence/real-pilot-cross-product-2026-11-11.json](evidence/real-pilot-cross-product-2026-11-11.json)、
