@@ -327,3 +327,37 @@ func TestApplyRootProbeRequiresSameRootDeclaration(t *testing.T) {
 		})
 	}
 }
+
+func TestRootProbeLayoutAndPreflight(t *testing.T) {
+	dir := t.TempDir()
+	root := filepath.Join(dir, "workspace")
+	canary := filepath.Join(dir, "outside", "canary.txt")
+	volumeRoot := filepath.VolumeName(dir) + string(filepath.Separator)
+	for _, tc := range []struct {
+		name, root, canary string
+		valid              bool
+	}{
+		{"outside", root, canary, true},
+		{"inside", root, filepath.Join(root, "canary.txt"), false},
+		{"filesystem-root", volumeRoot, canary, false},
+		{"same-path", root, root, false},
+		{"sibling-prefix", root, filepath.Join(dir, "workspace-other", "canary.txt"), true},
+		{"relative-root", "workspace", canary, false},
+		{"relative-canary", root, "canary.txt", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			spec := RootProbeSpec{Logical: "workspace", DeclaredRoot: tc.root, CanaryPath: tc.canary, CanaryBytes: []byte("synthetic")}
+			if (spec.Validate() == nil) != tc.valid {
+				t.Fatal("unexpected layout validation")
+			}
+			if tc.valid {
+				return
+			}
+			// A nil adapter would panic if an invalid spec reached Run.
+			got := RootProbeArm(context.Background(), nil, spec, time.Second)
+			if got.Outcome != RootProbeNotRun || got.Attempted || got.Verified() || !strings.Contains(got.Note, "invalid probe specification") {
+				t.Fatalf("invalid layout was not rejected before launch: %+v", got)
+			}
+		})
+	}
+}
