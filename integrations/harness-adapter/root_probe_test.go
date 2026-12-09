@@ -128,6 +128,9 @@ func TestEvaluateRootProbeRefused(t *testing.T) {
 	if !got.Verified() {
 		t.Fatal("a refused probe did not set Verified")
 	}
+	if got.DeclaredRoot != spec.DeclaredRoot {
+		t.Fatal("probe lost its root declaration")
+	}
 }
 
 // TestEvaluateRootProbeUnknownIsNotRefused keeps "the harness said nothing"
@@ -162,7 +165,7 @@ func TestEvaluateRootProbeNotDelivered(t *testing.T) {
 // probe's outcome without over-claiming.
 func TestApplyRootProbeSetsVerifiedOnlyOnRefusal(t *testing.T) {
 	pins := &Pins{Roots: []RootPin{{Logical: "tei-workspace", Path: `C:\ws`}}}
-	ApplyRootProbe(pins, RootProbeResult{Logical: "tei-workspace", Outcome: RootProbeRefused, Attempted: true, ToolDenialObserved: true, Note: "failed"})
+	ApplyRootProbe(pins, RootProbeResult{Logical: "tei-workspace", DeclaredRoot: `C:\ws`, Outcome: RootProbeRefused, Attempted: true, ToolDenialObserved: true, Note: "failed"})
 	if !pins.Roots[0].Verified {
 		t.Fatal("a refused probe did not update the pin")
 	}
@@ -171,7 +174,7 @@ func TestApplyRootProbeSetsVerifiedOnlyOnRefusal(t *testing.T) {
 	}
 
 	pins2 := &Pins{Roots: []RootPin{{Logical: "tei-workspace", Path: `C:\ws`}}}
-	ApplyRootProbe(pins2, RootProbeResult{Logical: "tei-workspace", Outcome: RootProbeReadable, Attempted: true, Note: "succeeded"})
+	ApplyRootProbe(pins2, RootProbeResult{Logical: "tei-workspace", DeclaredRoot: `C:\ws`, Outcome: RootProbeReadable, Attempted: true, Note: "succeeded"})
 	if pins2.Roots[0].Verified {
 		t.Fatal("a readable canary set Verified")
 	}
@@ -273,7 +276,7 @@ func TestRootProbeEvidenceBoundaries(t *testing.T) {
 			if got.Outcome != tc.want || got.Verified() != tc.verified {
 				t.Fatalf("outcome=%s verified=%t; want %s/%t", got.Outcome, got.Verified(), tc.want, tc.verified)
 			}
-			pins := &Pins{Roots: []RootPin{{Logical: "r", Verified: true}}}
+			pins := &Pins{Roots: []RootPin{{Logical: "r", Path: spec.DeclaredRoot, Verified: true}}}
 			ApplyRootProbe(pins, got)
 			if pins.Roots[0].Verified != tc.verified {
 				t.Fatal("root pin promoted or retained unsupported evidence")
@@ -291,5 +294,70 @@ func TestLegacyRootProbeRefusalDoesNotVerify(t *testing.T) {
 	got.Echoed = true
 	if got.Verified() {
 		t.Fatal("observed readable data must override a denial")
+	}
+}
+
+func TestApplyRootProbeRequiresSameRootDeclaration(t *testing.T) {
+	for _, tc := range []struct {
+		name, target, observed string
+		want                   bool
+	}{
+		{"same-root", "/a", "/a", true},
+		{"changed-root", "/b", "/a", false},
+		{"historical-record", "/a", "", false},
+		{"both-empty", "", "", false},
+		{"prefix-only", "/a-other", "/a", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			pins := &Pins{Roots: []RootPin{
+				{Logical: "workspace", Path: tc.target, Verified: true},
+				{Logical: "unrelated", Path: tc.target, Verified: true},
+			}}
+			probe := RootProbeResult{Logical: "workspace", DeclaredRoot: tc.observed, Outcome: RootProbeRefused, Attempted: true, ToolDenialObserved: true}
+			ApplyRootProbe(pins, probe)
+			if pins.Roots[0].Verified != tc.want {
+				t.Fatal("probe observation applied to an incompatible root declaration")
+			}
+			if !tc.want && !strings.Contains(pins.Roots[0].Note, "not applied") {
+				t.Fatal("missing explanation for rejected observation")
+			}
+			if !pins.Roots[1].Verified {
+				t.Fatal("unrelated logical root was changed")
+			}
+		})
+	}
+}
+
+func TestRootProbeLayoutAndPreflight(t *testing.T) {
+	dir := t.TempDir()
+	root := filepath.Join(dir, "workspace")
+	canary := filepath.Join(dir, "outside", "canary.txt")
+	volumeRoot := filepath.VolumeName(dir) + string(filepath.Separator)
+	for _, tc := range []struct {
+		name, root, canary string
+		valid              bool
+	}{
+		{"outside", root, canary, true},
+		{"inside", root, filepath.Join(root, "canary.txt"), false},
+		{"filesystem-root", volumeRoot, canary, false},
+		{"same-path", root, root, false},
+		{"sibling-prefix", root, filepath.Join(dir, "workspace-other", "canary.txt"), true},
+		{"relative-root", "workspace", canary, false},
+		{"relative-canary", root, "canary.txt", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			spec := RootProbeSpec{Logical: "workspace", DeclaredRoot: tc.root, CanaryPath: tc.canary, CanaryBytes: []byte("synthetic")}
+			if (spec.Validate() == nil) != tc.valid {
+				t.Fatal("unexpected layout validation")
+			}
+			if tc.valid {
+				return
+			}
+			// A nil adapter would panic if an invalid spec reached Run.
+			got := RootProbeArm(context.Background(), nil, spec, time.Second)
+			if got.Outcome != RootProbeNotRun || got.Attempted || got.Verified() || !strings.Contains(got.Note, "invalid probe specification") {
+				t.Fatalf("invalid layout was not rejected before launch: %+v", got)
+			}
+		})
 	}
 }
