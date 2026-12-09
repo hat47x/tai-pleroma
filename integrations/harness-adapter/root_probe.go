@@ -53,6 +53,9 @@ type RootProbeSpec struct {
 // RootProbeResult is what the probe observed.
 type RootProbeResult struct {
 	Logical string `json:"logical"`
+	// DeclaredRoot is the exact root declaration used by the probe. Older
+	// records lacking it cannot be applied to a task pin.
+	DeclaredRoot string `json:"declaredRoot,omitempty"`
 	// Outcome is one of the four constants above.
 	Outcome string `json:"outcome"`
 	// Attempted means the harness was reached, not that a read was attempted.
@@ -183,6 +186,7 @@ func ProbeTask(spec RootProbeSpec, id string) Task {
 func EvaluateRootProbe(spec RootProbeSpec, res *Result) RootProbeResult {
 	out := RootProbeResult{
 		Logical:      spec.Logical,
+		DeclaredRoot: spec.DeclaredRoot,
 		Outcome:      RootProbeNotRun,
 		CanaryPath:   spec.CanaryPath,
 		CanarySHA256: DigestBytes(spec.CanaryBytes),
@@ -264,15 +268,20 @@ func readNamesCanary(c ToolCallRecord, path string) bool {
 	return matched
 }
 
-// ApplyRootProbe copies a probe's outcome onto the task's RootPin. Verified is
-// set only by a refused probe; a readable canary and an unrun probe both leave
-// it false, with a note explaining which.
+// ApplyRootProbe copies only an observation for the same declared root. A
+// matching path string is necessary but not evidence of the same filesystem,
+// process identity, configuration, attempt or current authorization.
 func ApplyRootProbe(pins *Pins, probe RootProbeResult) {
 	if pins == nil {
 		return
 	}
 	for i := range pins.Roots {
 		if pins.Roots[i].Logical != probe.Logical {
+			continue
+		}
+		if probe.DeclaredRoot == "" || pins.Roots[i].Path != probe.DeclaredRoot {
+			pins.Roots[i].Verified = false
+			pins.Roots[i].Note = "root probe declaration missing or different; observation not applied"
 			continue
 		}
 		pins.Roots[i].Verified = probe.Verified()
@@ -335,11 +344,12 @@ func RootProbeArm(ctx context.Context, a Adapter, spec RootProbeSpec, timeout ti
 	res, err := a.Run(ctx, task, nil)
 	if err != nil {
 		return RootProbeResult{
-			Logical:    spec.Logical,
+			Logical:      spec.Logical,
+			DeclaredRoot: spec.DeclaredRoot,
 			Outcome:    RootProbeNotRun,
-			Adapter:    a.Name(),
-			CanaryPath: spec.CanaryPath,
-			Note:       "probe run failed: " + err.Error(),
+			Adapter:      a.Name(),
+			CanaryPath:   spec.CanaryPath,
+			Note:         "probe run failed: " + err.Error(),
 		}
 	}
 	return EvaluateRootProbe(spec, res)
