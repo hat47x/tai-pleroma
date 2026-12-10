@@ -1,0 +1,35 @@
+{
+  "schema": "tai.reference.yic-g1-option-premises/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-05",
+  "host": "Windows with Python 3.12 checking G1 options against their own cited receipts",
+  "command": "python integrations/tools/yic_g1_option_premises.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g1-option-premises-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "packet": "docs/yi-constellation/analysis/18-G1レビューパケット.md",
+    "selfTest": {
+      "flagsThePreFixSentence": true,
+      "passesTheCorrectedSentence": true
+    },
+    "premisesChecked": 1,
+    "rows": [
+      {
+        "premise": "LICENSEと初期コミットしかない",
+        "refutedBy": "evaluations/records/YI-sho-actual-2026-11-11.json",
+        "refutingReceiptExists": true,
+        "affirmativeAssertions": [],
+        "correctedFormPresent": true,
+        "correctionApplied": true
+      }
+    ],
+    "premisesStillAsserted": [],
+    "finding": "G1パケットの選択肢が、**同じ判断の中で引用しているreceiptに反証されている前提**を主張していないかを点検した。**点検した前提は1件**、**訂正が済んでいないもの0件**。**選択肢だけを読むOwnerは、2行下のreceiptが否定している前提で判断する。****注記は選択肢の外にあるので、選択肢を読む人には届かない。**"
+  },
+  "scope": "Checks a fixed list of refuted premises against the packet's text, treating a near-by negation as a refutation rather than an assertion. It does not scan for unknown premises; only the ones already identified are covered."
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "tai.reference.yic-g1-recording-target/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-06",
+  "host": "Windows with Python 3.12 checking the post-G1 procedure's recording target",
+  "command": "python integrations/tools/yic_g1_recording_target.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g1-recording-target-2026-12-06.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "procedure": "docs/yi-constellation/analysis/52-G1後の手順.md",
+    "recordingTarget": "docs/yi-constellation/analysis/18-G1レビューパケット.md",
+    "procedureNamesTheTarget": true,
+    "targetExists": true,
+    "targetHasARecordingSection": true,
+    "requiredFields": [
+      "判断者",
+      "日付",
+      "対象",
+      "決定の要約",
+      "次に進む条件"
+    ],
+    "missingFields": [],
+    "recordingIsPossible": true,
+    "finding": "手順書は、判断の記録先を「G1パケットの§9」と案内する。**手順書が記録先を指しているか: True**、**記録先が在るか: True**、**§9の記録欄があるか: True**、**手順書が挙げる欄5個のうち欠けているもの0件**。**記録の瞬間は、共有の余裕が最少の瞬間である。****そこに書く場所と欄があるかを、判断の前に確かめる。**"
+  },
+  "scope": "Checks that the recording target the procedure names exists and has a section with the fields the procedure asks for. It does not verify that filling them would be correct."
+}

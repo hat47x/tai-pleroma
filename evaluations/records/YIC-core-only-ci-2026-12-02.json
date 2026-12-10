@@ -1,0 +1,35 @@
+{
+  "schema": "tai.reference.yic-core-only-ci-probe/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-06",
+  "host": "Windows with Python 3.12 running the core subset with siblings absent",
+  "command": "python integrations/tools/yic_core_only_ci_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-core-only-ci-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "coreOnlyRan": 10,
+    "coreOnlyFailed": [],
+    "coreOnlyNotRun": [
+      "acceptanceAuthority",
+      "citation",
+      "docIntegrity",
+      "g2Landing",
+      "landingPaths",
+      "shoActual"
+    ],
+    "exit": 0,
+    "siblingsPresentOnThisHost": [
+      "sho-composer",
+      "sui-sensemaking",
+      "tei-platform"
+    ],
+    "finding": "兄弟repoを持たない複製で**`--core-only`を実行した**。**10項目が走り、失敗0件、走らなかったもの6件**。**CIで走らせられるかは、議論ではなく、兄弟repoの無い環境で実行して確かめるべきである。**"
+  },
+  "scope": "Copies the repository to a scratch directory (siblings are excluded by construction) and runs the aggregate with --core-only there. It reproduces the missing-sibling condition, not CI's Linux and Go toolchain."
+}

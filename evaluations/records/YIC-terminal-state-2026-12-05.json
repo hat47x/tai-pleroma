@@ -1,0 +1,75 @@
+{
+  "schema": "tai.reference.yic-terminal-state/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-08",
+  "host": "Windows with Python 3.12 reading the checker and the analysis aggregate",
+  "command": "python integrations/tools/yic_terminal_state.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-terminal-state-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "checkerPassed": true,
+    "blockingErrors": 0,
+    "blockingOnlyFromOurOwnReceipts": [],
+    "knownRuleFailures": 2,
+    "inertRules": 0,
+    "realRecords": 397,
+    "syntheticRecords": 61,
+    "analysisChecksRun": 131,
+    "analysisChecksNotRun": [],
+    "completedByTAI": [
+      "checker runs with 0 blocking errors",
+      "no inert selector rules remain",
+      "the 2 known failures are recorded with their constraints",
+      "the analysis aggregate runs 120 checks locally with none notRun",
+      "the document aggregate runs 28 checks in CI",
+      "the G1 packet is decision-ready: 25 candidates, 14 empty decision cells, Owner named as decider",
+      "the post-G1 procedure's 13 references all resolve",
+      "every heading in the judgement record has an index entry",
+      "the current-state block states the actionable fact and is dated today"
+    ],
+    "awaitingADecision": [
+      {
+        "item": "G1: accept or reject the 25 candidates and decide D1-D6",
+        "owner": "Owner"
+      },
+      {
+        "item": "acceptance of the 15 kept items, and the 6 product-internal decisions",
+        "owner": "each product's Owner"
+      },
+      {
+        "item": "whether to rename the 141 receipts (the name holds the creation date)",
+        "owner": "the receipts' owner"
+      },
+      {
+        "item": "whether to run the analysis aggregate in CI",
+        "owner": "policy decision"
+      },
+      {
+        "item": "how to reconcile the two sibling-dependency sources",
+        "owner": "design decision"
+      }
+    ],
+    "notVerified": [
+      {
+        "item": "C4's conflict between a danger product and the no-central-host non-goal",
+        "state": "the non-goal is documented; the conflict itself is NOT RUN. The five §5.1 activities were decomposed against the five non-goals (2026-12-08, YIC-g4-c4-adjacency): only A3 (坎 product reconsideration) sits adjacent to any. C1, C2, C3 are measured (2026-12-07): see YIC-g4-c1-doc-structure, YIC-g4-c2-structural, YIC-g4-c3-measurement-design"
+      },
+      {
+        "item": "the two receipts whose artifact bytes exist nowhere here",
+        "state": "constraint recorded in note"
+      },
+      {
+        "item": "whether the analysis aggregate runs in CI",
+        "state": "runs locally; CI is Linux without siblings"
+      }
+    ],
+    "taiCanAdvanceAlone": false,
+    "finding": "**checkerは阻止0・既知2・不活性0で通っている**（実実行397件・合成61件）。**分析集約は131項目を走らせ、notRunは0件。****TAIが単独で進められる作業は、これで出し切った。****残るのは5件の判断で、いずれもTAIの権限外である。****実測できていないものは3件あり、NOT RUNとして並べた。****「通っている」は「全部を確かめた」ではない。**"
+  },
+  "scope": "Reads the checker and the analysis aggregate to state what TAI has completed and what awaits a decision. It does not decide anything and does not verify the NOT RUN items."
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "tai.reference.yic-current-state-numbers/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-09",
+  "host": "Windows with Python 3.12 comparing the current-state block with live receipts",
+  "command": "python integrations/tools/yic_current_state_position.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-current-state-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "document": "docs/yi-constellation/analysis/53-判定と残る前進.md",
+    "currentStatePrecedesSections": true,
+    "statedNumbers": {
+      "realReceipts": [
+        "397"
+      ],
+      "syntheticReceipts": [
+        "61"
+      ],
+      "knownFailures": [
+        "2"
+      ],
+      "analysisChecks": [
+        "131"
+      ],
+      "documentChecks": [
+        "28"
+      ],
+      "links": [
+        "199",
+        "2301"
+      ],
+      "handoverBuckets": [
+        "9",
+        "5",
+        "3"
+      ],
+      "handoverTableRow": [
+        "9",
+        "5",
+        "3"
+      ]
+    },
+    "liveNumbers": {
+      "analysisChecks": 131,
+      "documentChecks": 28,
+      "links": [
+        199,
+        2301
+      ]
+    },
+    "comparisons": {
+      "analysisChecks": {
+        "stated": 131,
+        "live": 131,
+        "agrees": true
+      },
+      "documentChecks": {
+        "stated": 28,
+        "live": 28,
+        "agrees": true
+      },
+      "links": {
+        "stated": [
+          199,
+          2301
+        ],
+        "live": [
+          199,
+          2301
+        ],
+        "agrees": true
+      },
+      "handoverSummaryMatchesTable": {
+        "summary": [
+          9,
+          5,
+          3
+        ],
+        "table": [
+          9,
+          5,
+          3
+        ],
+        "agrees": true
+      }
+    },
+    "disagreements": [],
+    "finding": "現在の状態の節は**「ここだけ読めば分かる」と約束している**。**その節が §1 より前に在る: True**。**その節が示す数のうち、実測と食い違うものは0件**。**数を書いた節は自分も古くなる**ので、**節の数を実測と照合する必要がある。**"
+  },
+  "scope": "Compares six numbers stated in the current-state block with the receipts they should match, and checks the block precedes the numbered sections. It does not check the remaining rows (targets, pending decisions) or any number outside the block."
+}

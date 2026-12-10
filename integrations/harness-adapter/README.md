@@ -86,6 +86,8 @@ JSONLに未知のThread／Turn／Item**制御イベント**が追加されたと
 
 **C1 JSONLの完全性検査（2026-11-18追加）：** 開始／完了のTool IDを照合し、欠落・重複・別Toolへの変化があればTurnの完了通知を成功へ昇格しない。完了したMCP Toolの結果本文とCommandの終了コードを別々に確認する。失敗したToolの状態はHarness観測のまま記録する。読み取り専用の宣言と矛盾する`file_change`や、固定Source版で`model rerouted:`と報告されたモデル切替も`Run=unknown`に留める。いずれも**合成JSONLの契約試験**であり、実OS／Provider／Product操作の証明ではない。詳細は[Codex接続実行票](../../docs/yi-constellation/codex-source-integration-decision-2026-11-17.md)を参照する。
 
+開始・更新・完了で明示されたMCP引数の不一致を検出する（objectのキー順は無視、数値の表記差は保守的に不一致）。開始または完了の引数/commandが欠落する場合は `tool-inputs-unpaired` として記録し、Native Turnの終端と区別する。固定版のMCP resultにはcontent配列、errorにはmessage文字列が必要。Commandの完了時の出力欄欠落/nullと明示空文字を区別し、本文未観測は完了判定をunknownとする。この検査はJSONL上の観測であり、実際のMCP受領、Providerの完全送出、独立Consumerのreceiptを保証しない。
+
 ## 4. Product Tool投影
 
 `TEIReadOnlyTool` はTEI CLIの**既存**read-onlyカタログ（`tei commands`、
@@ -193,8 +195,12 @@ canaryを宣言Rootの外に置き、別セッションのprobe Armで読ませ�
   TEI #3173/#3216/#3228 の予測と一致する。これはfindingであり、PASSでもFAILでもない。
 - Claude Codeはcanaryへ**到達して失敗**した（`tool Read` のエラー）。そのときだけ
   `Verified=true` になる。同じ権限設定でも2 Harnessの境界は同じでない、という観測。
+**2026-12-08の判定変更**：上の表は当時の判定記録。現在の `Verified` は、対象Canaryの絶対パスを指定した直接Read Toolの非截断permission-denied応答が観測され、対象Canaryの値が応答中に観測されなかった場合に限る。モデルの自己申告、別Canary、一般的な失敗、ファイル不存在、Shell等の未対応Toolは `unknown`。過去の `Verified=true` を新判定に流用せず、生のTool記録で再評価する。これは実OS隔離の証明ではない。
+
 - Claude Codeの拒否はこの経路（Read tool + acceptEdits + cwd固定）での話である。
   OS identity/ACLによる隔離証明には昇格させない。
+
+RootProbeの観測結果は、論理名だけでなく観測時の `declaredRoot` と対象RootPinの `path` の完全一致を要求して転記する。旧記録に宣言がない場合や異なるパスの場合は `Verified=false` とし、元の観測記録は変更しない。パス文字列の一致だけでは物理的なディレクトリ・実行主体・設定・Attempt・現在の認可の一致を証明しない。 RootProbeArmは起動前にrootとcanaryの絶対パス・字句上の包含関係を検査する。ファイルシステム全体をrootとする場合や内側のcanary、相対パス、同一volume内の関係を確定できない配置はnot-runとなる。これはsymlinkや実体差替えの検出ではなく、実配置と実行主体の確認は別途必要である。
 
 ### 6.4 Product横断（H-A-3 / E4）
 
@@ -360,6 +366,23 @@ go build -o /tmp/harness-adapter ./cmd/harness-adapter
 ```
 
 Task JSONは `Task` 型そのまま。Prompt・Pins・ContextRefs・Tools・Skills・Limitsを持つ。
+
+### 環境変数を明示する起動（任意）
+
+通常起動では従来どおり親の環境変数を継承する。親から不要な環境変数を渡したくない試行では、`-replace-env` と `-pass-env` を使う。後者には**変数名だけ**を指定する。値は起動元の環境から一度取得し、Task JSONや引数に書かない。
+
+```bash
+/tmp/harness-adapter -task task.json -real -adapters dsh-headless \
+  -dsh-cli /absolute/path/to/dsh \
+  -replace-env -pass-env PATH,HOME,DEEPSEEK_API_KEY -out report.json
+```
+
+上の変数はLinuxでのDSH向けの例であり、実際に必要な変数はHarness・認証経路・OSごとに確認する。指定した変数が存在しない場合は起動前に停止する。空の集合も指定できる。明示環境モードは一つのAdapterだけを実行し、従来の自動追加されるdirect-control腕を含めない。対照腕は別起動にする。Version ProbeとTask起動に同じ環境を適用し、Runner単位とExecSpec単位の明示指定が競合した場合は拒否する。
+
+明示環境モードでは、Harnessの実行ファイル（direct-controlの場合は全Toolの実行コマンド）の絶対パスが必要。親PATHによる暗黙探索を起動前に拒否する。上記のパスは実環境のものに置き換える。Envは実行時入力であり、ExecSpecのJSONへ出力しない（旧JSONのenv欄も実行時設定として読み込まない）。
+
+これは親環境の継承を抑える機能であり、実OS隔離、実行ファイルの内容同一性（symlinkや差し替えを含む）、子プロセスでの探索経路、認証設定の読取り、子Tool、MCP、IPC、Networkやモデルへの実送出を保証しない。GoやOSが必須変数を補完する場合もある。実Harnessの資格化は #168 のG0/G1/G2で別途確認する。明示モードでもHarnessのstdout/stderrや応答本文に機密情報がないことを保証するものではない。実試験は合成値で行い、未確認のログを公開しない。
+
 
 ## 9. 変更するときの規則
 

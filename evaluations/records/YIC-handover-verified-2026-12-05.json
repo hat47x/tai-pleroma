@@ -1,0 +1,74 @@
+{
+  "schema": "tai.reference.yic-handover-verified/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-08",
+  "host": "Windows with Python 3.12 re-running every claim in the handover",
+  "command": "python integrations/tools/yic_handover_verified.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-handover-verified-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "claimsChecked": 7,
+    "rows": [
+      {
+        "claim": "checkerHasNoBlockingErrors",
+        "script": "tools/check-synthetic-receipts/check.py",
+        "exit": 0,
+        "result": "PASS",
+        "holds": true,
+        "genuineBlocking": []
+      },
+      {
+        "claim": "noInertRules",
+        "script": "tools/check-synthetic-receipts/check.py",
+        "exit": 0,
+        "result": "PASS",
+        "holds": true,
+        "genuineBlocking": []
+      },
+      {
+        "claim": "g1IsDecisionReady",
+        "script": "integrations/tools/yic_g1_decision_readiness.py",
+        "exit": 0,
+        "result": "PASS",
+        "holds": true
+      },
+      {
+        "claim": "theProcedureIsExecutable",
+        "script": "integrations/tools/yic_procedure_executable_check.py",
+        "exit": 0,
+        "result": "PASS",
+        "holds": true
+      },
+      {
+        "claim": "theJudgementIndexIsComplete",
+        "script": "integrations/tools/yic_section_index.py",
+        "exit": 0,
+        "result": "PASS",
+        "holds": true
+      },
+      {
+        "claim": "theCurrentStateIsComplete",
+        "script": "integrations/tools/yic_current_state_completeness.py",
+        "exit": 0,
+        "result": "PASS",
+        "holds": true
+      },
+      {
+        "claim": "theHandoverIsRecorded",
+        "script": "integrations/tools/yic_terminal_state.py",
+        "exit": 0,
+        "result": "PASS",
+        "holds": true
+      }
+    ],
+    "claimsThatDoNotHold": [],
+    "everyClaimHolds": true,
+    "finding": "引き渡し（§6.1.76）の**7項目を、1つずつ実行して確かめた**。**成り立たない項目は0件**。**引き渡しは、TAIが思うことを並べた一覧ではない。****各行に測定が付いており、書いた時点で再確認されている。**"
+  },
+  "scope": "Re-runs the checks behind each handover claim and records whether each still holds. It verifies the claims, not their wording; a claim stated in other words is not compared."
+}

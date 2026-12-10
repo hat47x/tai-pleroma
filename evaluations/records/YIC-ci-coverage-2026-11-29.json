@@ -1,0 +1,63 @@
+{
+  "schema": "tai.reference.yic-ci-coverage/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 reading the workflows and the aggregates' check lists",
+  "command": "python integrations/tools/yic_ci_coverage_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-ci-coverage-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "workflows": [
+      "rq7-public-prepilot.yml",
+      "tai-example-skill-package-check.yml",
+      "tai-reference.yml",
+      "tai-sk02-synthetic-pair-check.yml",
+      "tai-tei-s1-real-public-cli.yml"
+    ],
+    "aggregateScripts": 95,
+    "aggregatesReferencedByCI": {
+      "documentGates": true,
+      "analysisGates": false
+    },
+    "analysisAggregateCannotRunInCI": "49 of its 65 checks read sibling checkouts that CI does not have; even the 16 'core' checks read them, so it is not wired into CI.",
+    "scriptsReachedDirectlyByName": 0,
+    "scriptsReachedThroughAnAggregate": 29,
+    "scriptsRunByCI": 29,
+    "scriptsNeverRunByCI": 66,
+    "neverRunSample": [
+      "yi_acceptance_authority_check.py",
+      "yi_candidate_fields_check.py",
+      "yi_centre_key_options.py",
+      "yi_citation_check.py",
+      "yi_context_handoff_probe.py",
+      "yi_csw_return_check.py",
+      "yi_danger_units_check.py",
+      "yi_deck_proposal_figures_check.py",
+      "yi_doc_integrity_check.py",
+      "yi_eki_measurement_probe.py",
+      "yi_fold_with_dissent_probe.py",
+      "yi_g1_evidence_check.py",
+      "yi_g1_status_check.py",
+      "yi_g2_landing_check.py",
+      "yi_landing_paths_check.py",
+      "yi_naming_blast_radius.py",
+      "yi_publication_refusal_probe.py",
+      "yi_sho_actual_check.py",
+      "yi_stage3_inventory.py",
+      "yi_state_classification.py"
+    ],
+    "directChecksInCI": [
+      "check-synthetic-receipts",
+      "doc_consistency_check.py",
+      "poc_evaluation_template_check.py",
+      "skill_selection_check.py"
+    ],
+    "finding": "2つの点検集約が呼ぶ95本のscriptのうち、**workflowが名前で直接呼ぶもの0本**、**集約経由で到達するもの29本**、**一度も実行されないもの66本**。集約自体がCIから参照されているか: 文書=True、分析=False。**文書集約はCIで全項目が走る。****分析集約はCIで走らせられない**（兄弟repoを要する項目があり、『core』と呼んだ16項目も実際には兄弟repoを読む）。**『名前が出ているか』ではなく『CIで実際に走って通るか』で数える。**"
+  },
+  "scope": "Reads the workflow files and the aggregates' script lists to see which checks CI references by name. It measures name-level reach; a script could also be reached through another script it imports, which this does not follow."
+}

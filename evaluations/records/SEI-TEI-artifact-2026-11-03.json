@@ -8,8 +8,9 @@
   "command": "python integrations/pilot-sei-decision/build_artifact.py --tei-repo D:\\GIT\\hat47x\\tei-wt-cur --out D:\\GIT\\hat47x\\tai-wt-sea\\evaluations\\artifacts\\sei-decision-projection.json",
   "result": "PASS",
   "artifact": {
-    "path": "D:\\GIT\\hat47x\\tai-wt-sea\\evaluations\\artifacts\\sei-decision-projection.json",
-    "digest": "sha256:e0ed3caccce9f7d7b74c36bc84e8bde41bc1bd99f4c2d0dd533a445da52f245c"
+    "path": "evaluations/artifacts/sei-decision-projection.json",
+    "digest": "sha256:e0ed3caccce9f7d7b74c36bc84e8bde41bc1bd99f4c2d0dd533a445da52f245c",
+    "schema": "tai.reference.tei-sei-decision-projection/v0"
   },
   "observed": {
     "decisionValid": true,

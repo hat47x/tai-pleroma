@@ -1,0 +1,26 @@
+{
+  "schema": "tai.reference.yic-no-new-evidence-claim/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 counting receipts produced after the 2026-11-11 claim",
+  "command": "python integrations/tools/yic_no_new_evidence_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-no-new-evidence-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "claimDate": "2026-11-11",
+    "claimStillPresent": true,
+    "receiptsDatedOnOrBeforeTheClaim": 230,
+    "receiptsDatedAfterTheClaim": 159,
+    "ofThoseByYicMeasurement": 148,
+    "ofThoseByYiResearch": 7,
+    "unreadable": 0,
+    "claimIsFalsified": true,
+    "finding": "§6は**「これ以上TAIが単独で進めても、新しい証拠は増えない」**と結論している。**2026-11-11より後の日付を持つreceiptは159件**あり、**うち148件が`YIC-`（TAI自身の測定）**、7件が`YI-`（上流要求の研究）。**結論は成り立っていない。****「材料を出し切った」は、その時点で思いついた材料を出し切ったという意味であって、材料が尽きたという意味ではない。**"
+  },
+  "scope": "Counts receipts whose recorded date is after the claim and splits them by name prefix. It reads the recorded date field, which the receipt itself supplies; it does not judge whether the later work was worthwhile."
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "tai.reference.yic-dependency-sources-compared/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing every declared dependency with the aggregate",
+  "command": "python integrations/tools/yic_dependency_sources.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-dependency-sources-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "declarationReceipt": "evaluations/records/YIC-sibling-dependency-2026-11-29.json",
+    "declaredChecks": 66,
+    "hardcodedChecks": 8,
+    "disagreements": [
+      {
+        "check": "claimCeiling",
+        "kind": "differentSiblings",
+        "declared": [],
+        "hardcoded": [
+          "sho-composer"
+        ]
+      },
+      {
+        "check": "audienceInstrument",
+        "kind": "differentSiblings",
+        "declared": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "hardcoded": [
+          "sui-sensemaking"
+        ]
+      },
+      {
+        "check": "shareGuard",
+        "kind": "differentSiblings",
+        "declared": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "hardcoded": [
+          "sui-sensemaking"
+        ]
+      },
+      {
+        "check": "pdpPayload",
+        "kind": "differentSiblings",
+        "declared": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "hardcoded": [
+          "sui-sensemaking"
+        ]
+      },
+      {
+        "check": "recipientSearch",
+        "kind": "differentSiblings",
+        "declared": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "hardcoded": [
+          "sui-sensemaking"
+        ]
+      },
+      {
+        "check": "auditRecipient",
+        "kind": "differentSiblings",
+        "declared": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "hardcoded": [
+          "sui-sensemaking"
+        ]
+      },
+      {
+        "check": "docIntegrity",
+        "kind": "differentSiblings",
+        "declared": [],
+        "hardcoded": [
+          "sui-sensemaking"
+        ]
+      },
+      {
+        "check": "regenerationProbe",
+        "kind": "hardcodedButNotDeclared",
+        "hardcoded": [
+          "tei-platform"
+        ]
+      }
+    ],
+    "disagreementCount": 8,
+    "finding": "依存の宣言は**66項目**、集約のハードコードは**8項目**。**食い違うのは8件**（claimCeiling, audienceInstrument, shareGuard, pdpPayload, recipientSearch, auditRecipient, docIntegrity, regenerationProbe）。**集約は両者の和を取るので、食い違うと宣言より広く止まる。****どちらが正かは、各点検を実際に走らせて決める必要がある。**"
+  },
+  "scope": "Compares the two sources of sibling-dependency information for every check name they mention. It reads text and does not run each check to decide which source is right."
+}

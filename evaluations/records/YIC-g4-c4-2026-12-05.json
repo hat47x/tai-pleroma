@@ -1,0 +1,82 @@
+{
+  "schema": "tai.reference.yic-g4-c4-nongoal/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-05",
+  "host": "Windows with Python 3.12 searching for a documented no-central-monitoring non-goal",
+  "command": "python integrations/tools/yic_g4_c4_nongoal.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g4-c4-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "sourcesWithANonGoalAboutCentralisation": 8,
+    "inThisRepository": 4,
+    "rows": [
+      {
+        "source": "docs\\yi-constellation\\analysis\\05-要件候補.md",
+        "kind": "thisRepository",
+        "lines": [
+          "- 非目標: 新しい中央台帳を作らない。製品間の呼び出し回数や接続数を、通の指標にしない。成功の記録だけを集めない。",
+          "- 非目標: ハーネスを製品にしない。中央の実行基盤を作らない。各製品の接続口を、一つの共通契約に統一しない。"
+        ]
+      },
+      {
+        "source": "docs\\yi-constellation\\analysis\\18-G1レビューパケット.md",
+        "kind": "thisRepository",
+        "lines": [
+          "推奨は案Aです。ただし、中央監視やSIEMの置き換えを非目標にし、危険の最小単位の確認だけで止めます。"
+        ]
+      },
+      {
+        "source": "docs\\yi-constellation\\analysis\\20-製品と卦の対応レビュー.md",
+        "kind": "thisRepository",
+        "lines": [
+          "- 要求の対応: 非目標の「特定の中央Hostを前提にしない」、接続と検証の要求。"
+        ]
+      },
+      {
+        "source": "docs\\yi-constellation\\analysis\\50-G4レビューパケット.md",
+        "kind": "thisRepository",
+        "lines": [
+          "| C4 中央Hostの不要 | 中央の監視基盤を要しないか | 製品にすると**中央監視に傾く**（11の非目標と衝突） | **△** |",
+          "- **C4が弱い。** 製品にすると中央監視に傾き、11の非目標と衝突します。",
+          "- 危険: 横断で見る者がいない状態が続く。ただし、それは**中央監視を作らない**という非目標の帰結であり、欠陥ではない。"
+        ]
+      },
+      {
+        "source": "tei-platform\\plan\\design\\PROCESS_LIFECYCLE_TRIGGER_OPERATION_SEMANTICS_2026-11.md",
+        "kind": "tei-platform",
+        "lines": [
+          "- **非目標**：TEI独自Host、全Target共通のEvent Loop、第二のWorkflow/StateMachine/Dispatcher、中央Authority/Registry、別のScenario Runnerは作らない"
+        ]
+      },
+      {
+        "source": "sui-sensemaking\\01_Plans\\hybrid_outline_canvas_layout_plan.md",
+        "kind": "sui-sensemaking",
+        "lines": [
+          "**Owner/工程**：SUI Item/CanvasとReaderはHybrid計画/§17・#3400、異種Sourceは#3401、外部投影は#3368/#3391/#3392、SHOのWriterはSHO #4/#19/#20、TEI Evidence Store/Private Catalog/ProviderはTEI #4307/#4481/#4493/#4494、意図・取得・開示は#4503/#2516/#2515、Ha"
+        ]
+      },
+      {
+        "source": "sei-cognition\\plan\\issue\\ISSUE-000084-connect-enterprise-governance-adoption-value-to-requirements.md",
+        "kind": "sei-cognition",
+        "lines": [
+          "2. 「統合された意思決定主体」という考え方を、SEIの非目標(中央のAI、実行基盤の囲い込み)と矛盾させずに製品へ置く方法。"
+        ]
+      },
+      {
+        "source": "sho-composer\\plan\\design\\SHO_G2_NEXT_EXECUTION_TICKETS_2026-11.md",
+        "kind": "sho-composer",
+        "lines": [
+          "- **非目標**：共通Registry・中央IDサービス。"
+        ]
+      }
+    ],
+    "c4HasADocumentedConstraint": true,
+    "finding": "C4（製品にすると中央監視に傾き、非目標と衝突する）を、**非目標が文書化されているか**で測った。**非目標と中央監視が同じ行にある箇所は8件**（このリポジトリ4件）。**文書化された制約が見つからなければ、C4は散文であり、NOT RUNである。****『衝突する』と書くには、衝突する制約が存在することを示す必要がある。**"
+  },
+  "scope": "Searches this repository and the siblings for a line that pairs a non-goal phrase with a centralisation phrase. It finds wording, not the normative force of the constraint; a non-goal stated in other words would be missed."
+}

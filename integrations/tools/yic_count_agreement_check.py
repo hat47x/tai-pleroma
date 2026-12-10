@@ -47,8 +47,20 @@ def count_entries(source_text, tuple_name):
 
 
 def expected_in_checker(checker_text, rule_key):
-    """Read the `!= N` that follows the rule keyed on this receipt name."""
-    index = checker_text.find(f'if "{rule_key}" in relative:')
+    """Read the `!= N` that follows the rule keyed on this receipt name.
+
+    The checker selects against `relative_lower` for per-file rules and against the
+    original-case `relative` for a few raw-path branches. After the selectors were
+    lower-cased, the lower-cased key is the one that appears in the checker.
+    """
+    index = -1
+    for key in (rule_key, rule_key.lower()):
+        for comparison in ("relative", "relative_lower"):
+            index = checker_text.find(f'if "{key}" in {comparison}:')
+            if index >= 0:
+                break
+        if index >= 0:
+            break
     if index < 0:
         return None
     window = checker_text[index:index + 900]

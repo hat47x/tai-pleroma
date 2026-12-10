@@ -1,0 +1,1255 @@
+{
+  "schema": "tai.reference.yic-sibling-dependency/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-04",
+  "host": "Windows with Python 3.12 reading each analysis check's source for sibling names",
+  "command": "python integrations/tools/yic_sibling_dependency_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-sibling-dependency-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "analysisAggregate": "integrations/tools/yic_analysis_gates.py",
+    "checksParsed": 111,
+    "checksNeedingASibling": 23,
+    "checksNotNeedingASibling": 88,
+    "siblingNamesInUse": [
+      "sho-composer",
+      "sui-",
+      "sui-sensemaking",
+      "tei-platform"
+    ],
+    "siblingDirectoriesPresentHere": {
+      "sui-sensemaking": true,
+      "sho-composer": true,
+      "tei-platform": true
+    },
+    "rows": [
+      {
+        "check": "acceptanceAuthority",
+        "script": "yi_acceptance_authority_check.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "annotationDigest",
+        "script": "yic_annotation_digest_impact.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "annotationReadiness",
+        "script": "yic_annotation_readiness_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "anyProjectionProbe",
+        "script": "yic_any_projection_probe.py",
+        "exists": true,
+        "siblings": [
+          "mmi-format"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "artifactHistory",
+        "script": "yic_artifact_history_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "artifactSchemaBaseline",
+        "script": "yic_artifact_schema_baseline.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "artifactScopeProbe",
+        "script": "yic_artifact_scope_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "assertionAgreement",
+        "script": "yic_assertion_agreement_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "assertionLocate",
+        "script": "yic_assertion_locate.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "assertionSiblings",
+        "script": "yic_assertion_sibling_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "audienceConsumer",
+        "script": "yic_audience_consumer_probe.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "audienceExecution",
+        "script": "yic_audience_execution_probe.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "audienceFieldReading",
+        "script": "yic_audience_declaration_check.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "audienceInstrument",
+        "script": "yic_audience_instrument_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "auditRecipient",
+        "script": "yic_audit_recipient_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "baselineClassify",
+        "script": "yic_baseline_classify.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "baselineClassifyEffect",
+        "script": "yic_baseline_classify_effect.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "candidateFields",
+        "script": "yi_candidate_fields_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "centreKeyOptions",
+        "script": "yi_centre_key_options.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "ciCoverage",
+        "script": "yic_ci_coverage_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "ciPortableSubset",
+        "script": "yic_ci_portable_subset.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "citation",
+        "script": "yi_citation_check.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "citationDates",
+        "script": "yic_citation_date_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "citationForm",
+        "script": "yic_citation_form_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "citationRefresh",
+        "script": "yic_citation_refresh.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "citationShapes",
+        "script": "yic_citation_shapes_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "citedPath",
+        "script": "yic_cited_path_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "claimCeiling",
+        "script": "yic_claim_ceiling_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "commitField",
+        "script": "yic_commit_field_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "consumerCount",
+        "script": "yic_consumer_count_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "contextHandoffProbe",
+        "script": "yi_context_handoff_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "coreOnlyAccuracy",
+        "script": "yic_core_only_accuracy.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "coreOnlyCiProbe",
+        "script": "yic_core_only_ci_probe.py",
+        "exists": true,
+        "siblings": [
+          "sei-knowledge",
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "coreSixInputs",
+        "script": "yic_core_six_inputs.py",
+        "exists": true,
+        "siblings": [
+          "eki-control",
+          "sei-knowledge",
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "countAgreement",
+        "script": "yic_count_agreement_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "counterexampleRefresh",
+        "script": "yic_counterexample_refresh.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "cswReturn",
+        "script": "yi_csw_return_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "currentState",
+        "script": "yic_current_state_position.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "dangerUnits",
+        "script": "yi_danger_units_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "dateFieldBatch",
+        "script": "yic_date_field_batch.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "datedCounts",
+        "script": "yic_dated_counts_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "deadRuleFields",
+        "script": "yic_dead_rule_fields_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "deadRuleImpact",
+        "script": "yic_dead_rule_impact_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "deckFigures",
+        "script": "yi_deck_proposal_figures_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "dependencyDisagreement",
+        "script": "yic_dependency_disagreement.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "dependencySources",
+        "script": "yic_dependency_sources.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "digestSearch",
+        "script": "yic_digest_search_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "digestSearchWide",
+        "script": "yic_digest_search_wide.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "disputedDependencies",
+        "script": "yic_disputed_dependencies_run.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "disputedDependenciesNamed",
+        "script": "yic_disputed_dependencies_named.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "docIntegrity",
+        "script": "yi_doc_integrity_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": true,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "ekiMeasurement",
+        "script": "yi_eki_measurement_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "ekiRecipient",
+        "script": "yic_eki_recipient_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "etagAuthScope",
+        "script": "yic_etag_auth_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "foldWithDissentProbe",
+        "script": "yi_fold_with_dissent_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "g1Evidence",
+        "script": "yi_g1_evidence_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "g1Recheck",
+        "script": "yic_g1_recheck.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "g1Status",
+        "script": "yi_g1_status_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "g2Landing",
+        "script": "yi_g2_landing_check.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "gateEvidence",
+        "script": "yic_gate_evidence_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "growthWatch",
+        "script": "yic_growth_watch_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "hConditionsParser",
+        "script": "yic_h_conditions_parser_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "handoffConditions",
+        "script": "yic_handoff_conditions_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "inertRemainder",
+        "script": "yic_inert_remainder_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "inertSelectorRename",
+        "script": "yic_inert_selector_rename_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "inertSelectorShape",
+        "script": "yic_inert_selector_shape.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "landingPaths",
+        "script": "yi_landing_paths_check.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "missingDigestClassify",
+        "script": "yic_missing_digest_classify.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "nameCommitDirection",
+        "script": "yic_name_commit_direction.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "nameDateDirection",
+        "script": "yic_name_date_direction.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "nameDateVerdict",
+        "script": "yic_name_date_verdict.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "namingBlastRadius",
+        "script": "yi_naming_blast_radius.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "noNewEvidence",
+        "script": "yic_no_new_evidence_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "noteAptness",
+        "script": "yic_note_aptness_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "noteCorrectionEffect",
+        "script": "yic_note_correction_effect_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "noteCoverageGap",
+        "script": "yic_note_coverage_gap.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "noteGapAnnotation",
+        "script": "yic_note_gap_annotation.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "noteTruthfulness",
+        "script": "yic_note_truthfulness_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "pathPortability",
+        "script": "yic_artifact_path_portability.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "pathResolution",
+        "script": "yic_path_resolution_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "pdpPayload",
+        "script": "yic_pdp_payload_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "perContractClaims",
+        "script": "yic_per_contract_claims_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "procedureExecutable",
+        "script": "yic_procedure_executable_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "publicationRefusalProbe",
+        "script": "yi_publication_refusal_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "receiptReview",
+        "script": "yic_receipt_review_probe.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "recipientSearch",
+        "script": "yic_recipient_search_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "regenerationProbe",
+        "script": "yic_regeneration_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "renameCitationShape",
+        "script": "yic_rename_citation_shape.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "renameCost",
+        "script": "yic_rename_cost_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "renameDependency",
+        "script": "yic_rename_dependency_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "ruleLiveness",
+        "script": "yic_rule_liveness_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "ruleTwins",
+        "script": "yic_rule_twins_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "savePlanFields",
+        "script": "yic_save_plan_fields.py",
+        "exists": true,
+        "siblings": [
+          "sui-"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "savePlanScopeProbe",
+        "script": "yic_save_plan_scope_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "schemaFieldEvidence",
+        "script": "yic_schema_field_evidence.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "schemaResolvable",
+        "script": "yic_schema_resolvable_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "scopeClaimRefresh",
+        "script": "yic_scope_claim_refresh.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "scopeCoverage",
+        "script": "yic_scope_coverage_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "sectionIndex",
+        "script": "yic_section_index.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "sectionProperties",
+        "script": "yic_section_properties_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "shareGuard",
+        "script": "yic_share_guard_probe.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "shoActual",
+        "script": "yi_sho_actual_check.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "siblingDeclaration",
+        "script": "yic_sibling_declaration_check.py",
+        "exists": true,
+        "siblings": [
+          "eki-control",
+          "sei-knowledge",
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "siblingDependency",
+        "script": "yic_sibling_dependency_check.py",
+        "exists": true,
+        "siblings": [
+          "eki-control",
+          "mmi-format",
+          "sei-knowledge",
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking",
+          "tai-wer",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": true,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "sixNoSibling",
+        "script": "yic_six_no_sibling.py",
+        "exists": true,
+        "siblings": [
+          "sho-composer",
+          "sui-",
+          "sui-sensemaking",
+          "tei-platform"
+        ],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": true,
+        "needsASibling": false,
+        "subjectIsTheDependency": true
+      },
+      {
+        "check": "stage3Inventory",
+        "script": "yi_stage3_inventory.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "stateClassification",
+        "script": "yi_state_classification.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "targetAssemblerScope",
+        "script": "yic_target_assembler_probe.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "unreachableDisclosure",
+        "script": "yic_unreachable_disclosure_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "verdictComputation",
+        "script": "yic_verdict_computation_check.py",
+        "exists": true,
+        "siblings": [],
+        "walksUpOneLevel": false,
+        "linksToASiblingInItsData": false,
+        "needsASibling": false,
+        "subjectIsTheDependency": false
+      },
+      {
+        "check": "wslHost",
+        "script": "yic_wsl_host_check.py",
+        "exists": true,
+        "siblings": [
+          "sui-",
+          "sui-sensemaking"
+        ],
+        "walksUpOneLevel": true,
+        "linksToASiblingInItsData": false,
+        "needsASibling": true,
+        "subjectIsTheDependency": false
+      }
+    ],
+    "finding": "分析集約の111項目を、**各checkのsourceが兄弟repoの名前を書いているか**で分類した。**兄弟を要するもの23項目**、要さないもの88項目。**集約のtupleは依存を宣言していないので、sourceを読むしかない。****入力が無いcheckは『失敗』ではなく『実行できなかった』と記録すべきである。**"
+  },
+  "scope": "Reads each analysis check's source text for sibling repository names and for one-level upward path walks. It infers a dependency from text; a check could reach a sibling through a shared helper this does not parse."
+}

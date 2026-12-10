@@ -13,5 +13,6 @@
     "path": "D:\\GIT\\hat47x\\tai-wt-rev\\evaluations\\artifacts\\documentv1-projection.json",
     "digest": "sha256:c4c77cafca936e76c201bba8d30b4d32bb63dc881b3989a079c145555b3158c5"
   },
-  "scope": "Structural validation of the artifact envelope and element shapes. It does not validate meaning against SUI's DocumentV1 model."
+  "scope": "Structural validation of the artifact envelope and element shapes. It does not validate meaning against SUI's DocumentV1 model.",
+  "note": "この実行の証拠は再検できない。artifactの記録digest（c4c77caf…）と一致するバイトが、現在の木にもgit履歴20commit分にも無い（YIC-artifact-history-2026-12-02）。同じ名前の`documentv1-projection.json`は追跡下に在るが、digestが一致しないため別の内容である。したがってresult PASSは当時の実行に対する記録であり、いま再現できる範囲ではない。"
 }

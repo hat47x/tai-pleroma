@@ -1,0 +1,23 @@
+{
+  "schema": "tai.reference.yic-name-date-direction-2/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing name dates with first-add commits",
+  "command": "python integrations/tools/yic_name_commit_direction.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-name-commit-direction-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "mismatchedReceipts": 141,
+    "nameDateBeforeFirstCommit": 87,
+    "nameDateSameAsFirstCommit": 54,
+    "nameDateAfterFirstCommit": 0,
+    "afterExamples": [],
+    "finding": "食い違う141件について、**名前の日付と、そのファイルを最初に追加したcommit日**を比べた。**名前が先87件・同日54件・名前が後0件**。**名前の日付は、commitより前か同日である。****名前は「測った日」を、`date`は「最後に実行した日」を記録している可能性が高い。****改名は前者を後者で置き換えることであり、情報を失う。**"
+  },
+  "scope": "Compares the name date with the first-add commit date for every mismatched receipt. It reads git history; it does not prove the author's intent, and commit dates can be rewritten by rebase."
+}

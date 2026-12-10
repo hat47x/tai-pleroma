@@ -1,0 +1,56 @@
+{
+  "schema": "tai.reference.yic-disputed-dependencies-named/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-03",
+  "host": "Windows with Python 3.12 re-running three disputed checks with named arguments",
+  "command": "python integrations/tools/yic_disputed_dependencies_named.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-disputed-dependencies-named-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "rows": [
+      {
+        "check": "docIntegrity",
+        "script": "yi_doc_integrity_check.py",
+        "exit": 0,
+        "seconds": 1.4,
+        "result": "PASS",
+        "needsASiblingArgument": false,
+        "runsWithoutASiblingArgument": true
+      },
+      {
+        "check": "regenerationProbe",
+        "script": "yic_regeneration_probe.py",
+        "exit": 0,
+        "seconds": 161.7,
+        "result": "PASS",
+        "needsASiblingArgument": false,
+        "runsWithoutASiblingArgument": true
+      },
+      {
+        "check": "claimCeiling",
+        "script": "yic_claim_ceiling_check.py",
+        "exit": 0,
+        "seconds": 1.0,
+        "result": "PASS",
+        "needsASiblingArgument": true,
+        "runsWithoutASiblingArgument": false
+      }
+    ],
+    "runsWithoutASibling": [
+      "docIntegrity",
+      "regenerationProbe"
+    ],
+    "declaresASiblingArgument": [
+      "claimCeiling"
+    ],
+    "correction": "first pass used positional arguments for every script; the newer tools take --artifact/--out, and exit 2 for that reason",
+    "finding": "最初の測定は**すべての点検に位置引数を渡していた**。**新しい道具は`--artifact`/`--out`を取るので、3件が終了コード2で落ちた。** **それは『兄弟repoが要る』ではなく『呼び方が違う』である。****名前付き引数で呼び直すと、2件は兄弟repo無しで走る。****`claimCeiling`だけが`--sho-repo`を必須と宣言しており、実際に要る。****『走らなかった』を『依存が要る』と読むのは誤りである。**"
+  },
+  "scope": "Re-runs three checks with the argument shape each declares, showing that two need no sibling and one declares and uses a sibling argument. It does not re-run the other five."
+}

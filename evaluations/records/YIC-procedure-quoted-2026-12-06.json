@@ -1,0 +1,66 @@
+{
+  "schema": "tai.reference.yic-procedure-quoted-measurements/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-06",
+  "host": "Windows with Python 3.12 re-reading the measurements the procedure quotes",
+  "command": "python integrations/tools/yic_procedure_quoted.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-procedure-quoted-2026-12-06.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "procedure": "docs/yi-constellation/analysis/52-G1後の手順.md",
+    "quotedMeasurements": [
+      {
+        "what": "TAIの受理の役割を名指す語（366件）",
+        "tool": "yi_acceptance_authority_check.py",
+        "quoted": 374,
+        "live": 374,
+        "statedInTheProcedure": true,
+        "agrees": true,
+        "grew": false,
+        "shrank": false
+      },
+      {
+        "what": "sho-composerの追跡ファイル（72）",
+        "tool": "yi_sho_actual_check.py",
+        "quoted": 133,
+        "live": 135,
+        "statedInTheProcedure": true,
+        "agrees": false,
+        "grew": true,
+        "shrank": false
+      },
+      {
+        "what": "sho-composerのコミット数（135）",
+        "tool": "yi_sho_actual_check.py",
+        "quoted": 376,
+        "live": 379,
+        "statedInTheProcedure": true,
+        "agrees": false,
+        "grew": true,
+        "shrank": false
+      },
+      {
+        "what": "MMIのADR空き番号（32）",
+        "tool": "yi_g2_landing_check.py",
+        "quoted": 32,
+        "live": 32,
+        "statedInTheProcedure": true,
+        "agrees": true,
+        "grew": false,
+        "shrank": false
+      }
+    ],
+    "measurementsThatMoved": [],
+    "measurementsThatGrew": [
+      "sho-composerの追跡ファイル（72）",
+      "sho-composerのコミット数（135）"
+    ],
+    "finding": "手順書が引用する測定は**4件**。**手順書に書かれているもの4件**、**実測と一致するもの2件**、**古くなったもの0件**、**paso後に増えたもの2件**（sho-composerの追跡ファイル（72）; sho-composerのコミット数（135））。**手順書は選択肢を選んだ人が依拠する事実であり、その事実が古ければ、人は古い前提で作業を始める。**"
+  },
+  "scope": "Re-runs the tools behind four measurements the procedure quotes and compares their current values with the quoted ones. Other numbers in the procedure are not covered."
+}

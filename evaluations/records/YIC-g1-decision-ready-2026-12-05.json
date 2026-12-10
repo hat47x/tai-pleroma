@@ -1,0 +1,51 @@
+{
+  "schema": "tai.reference.yic-g1-decision-ready/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-05",
+  "host": "Windows with Python 3.12 running the G1 readiness checks together",
+  "command": "python integrations/tools/yic_g1_decision_readiness.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g1-decision-ready-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "individualChecks": {
+      "g1Recheck": {
+        "scriptExists": true,
+        "exit": 0,
+        "result": "PASS",
+        "passed": true
+      },
+      "g1OptionPremises": {
+        "scriptExists": true,
+        "exit": 0,
+        "result": "PASS",
+        "passed": true
+      },
+      "g1EvidenceClassification": {
+        "scriptExists": true,
+        "exit": 0,
+        "result": "PASS",
+        "passed": true
+      },
+      "g1NumericClaims": {
+        "scriptExists": true,
+        "exit": 0,
+        "result": "PASS",
+        "passed": true
+      }
+    },
+    "candidateRows": 25,
+    "emptyDecisionCells": 14,
+    "packetNamesTheOwnerAsDecider": true,
+    "failingChecks": [],
+    "unverifiedChecks": [],
+    "decisionReady": true,
+    "whatThisDoesNotSay": "材料が整い、判断が未記入であることを言う。判断の内容が正しいことは言わない。TAIは判断しない。",
+    "finding": "G1の材料について**4件の点検**をまとめて走らせた。**失敗0件・未検証0件**。**候補25行・空の判断セル14箇所・Ownerが決めると書いてある: True**。**判断可能な状態か: True。****Ownerに渡す答えは1つでよい。** **それを支える点検は、このreceiptに並べてある。**"
+  },
+  "scope": "Runs four G1 checks and reads the packet's candidate rows, empty cells and authority line, then reports one readiness verdict. Readiness means the material is intact and undecided; it says nothing about whether any option is right."
+}

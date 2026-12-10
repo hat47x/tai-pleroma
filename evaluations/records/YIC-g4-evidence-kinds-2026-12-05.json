@@ -1,0 +1,51 @@
+{
+  "schema": "tai.reference.yic-g4-evidence-kinds/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-05",
+  "host": "Windows with Python 3.12 checking the G4 packet's evidence-kind table",
+  "command": "python integrations/tools/yic_g4_evidence_kinds.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-g4-evidence-kinds-2026-12-05.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "packet": "docs/yi-constellation/analysis/50-G4レビューパケット.md",
+    "evidenceSectionPresent": true,
+    "criteriaListed": [
+      {
+        "criterion": "C1",
+        "listedInTheEvidenceTable": true
+      },
+      {
+        "criterion": "C2",
+        "listedInTheEvidenceTable": true
+      },
+      {
+        "criterion": "C3",
+        "listedInTheEvidenceTable": true
+      },
+      {
+        "criterion": "C4",
+        "listedInTheEvidenceTable": true
+      },
+      {
+        "criterion": "C5",
+        "listedInTheEvidenceTable": true
+      }
+    ],
+    "criteriaMissing": [],
+    "evidenceKindsNamed": [
+      "実測",
+      "散文",
+      "NOT RUN",
+      "文書化済み"
+    ],
+    "distinguishesMeasuredFromProse": true,
+    "marksC2AsNotRun": true,
+    "finding": "G4パケットは**5基準に同じ形で評価を付けている**ので、読者には根拠の強さが同じに見える。**根拠の種類を書いた節がある: True**、**5基準すべてが表にある: True**、**根拠の種類として名指しされている語: 実測, 散文, NOT RUN, 文書化済み**。**評価の記号（○×△◎）は根拠の強さを表していない。****Ownerが重みを付ける前に、どれが実測でどれが散文かを見えるようにする必要がある。**"
+  },
+  "scope": "Checks that the packet has a section naming each criterion's evidence kind and that it separates measured from prose. It does not verify that the kinds assigned are correct."
+}

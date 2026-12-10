@@ -8,8 +8,9 @@
   "command": "python integrations/pilot-mmi-format-profile/build_artifact.py --tei-repo D:\\GIT\\hat47x\\tei-wt-latest --out D:\\GIT\\hat47x\\tai-wt-sxj\\evaluations\\artifacts\\mmi-format-profile-projection.json",
   "result": "PASS",
   "artifact": {
-    "path": "D:\\GIT\\hat47x\\tai-wt-sxj\\evaluations\\artifacts\\mmi-format-profile-projection.json",
-    "digest": "sha256:0743e38b06c5a7f6322821512237d0c2765a5adf0a1198822ae3ad09229d150c"
+    "path": "evaluations/artifacts/mmi-format-profile-projection.json",
+    "digest": "sha256:0743e38b06c5a7f6322821512237d0c2765a5adf0a1198822ae3ad09229d150c",
+    "schema": "tai.reference.tei-mmi-format-profile-projection/v0"
   },
   "observed": {
     "profileValid": true,

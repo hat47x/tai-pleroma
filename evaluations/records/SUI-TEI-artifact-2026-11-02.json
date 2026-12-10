@@ -51,5 +51,6 @@
     "digest": "sha256:e0ef3090a726f40585b4cbc93ea205639bc9929cddce1beb51c1f6b450f07c4f",
     "schema": "tai.reference.tei-documentv1-projection/v0"
   },
-  "scope": "Generated candidates are executed on this host and their present-case outputs are composed in-process. It does not generate SUI code, use a real target, or show human acceptance."
+  "scope": "Generated candidates are executed on this host and their present-case outputs are composed in-process. It does not generate SUI code, use a real target, or show human acceptance.",
+  "note": "この実行の証拠は再検できない。artifactの記録digest（e0ef3090…）と一致するバイトが、現在の木にもgit履歴20commit分にも無い（YIC-artifact-history-2026-12-02）。生成器`integration_flow.py`は現存し、現在のTEIチェックアウトで実行すると24ケースが通るが、生成されるartifactのdigestはc912dfd6…で記録と一致しない（YIC-regeneration-2026-12-02）。したがってresult PASSは当時の実行に対する記録であり、いま再現できる範囲ではない。"
 }

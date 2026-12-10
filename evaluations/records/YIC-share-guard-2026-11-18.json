@@ -3,7 +3,7 @@
   "synthetic": false,
   "evidenceKind": "real-execution",
   "publicationAllowed": false,
-  "date": "2026-11-18",
+  "date": "2026-12-02",
   "host": "Windows host running WSL Ubuntu-24.04, driving SUI's share action",
   "command": "python integrations/tools/yic_share_guard_probe.py <artifact> <out> <sui-repo>",
   "result": "PASS",

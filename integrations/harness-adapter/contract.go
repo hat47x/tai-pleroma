@@ -114,8 +114,8 @@ type ToolSchemaPin struct {
 }
 
 // RootPin binds a claim to one allowed root. Declaring a root and the harness
-// actually being confined to it are different facts; Verified is only set by an
-// independent probe that attempted a read outside the root.
+// actually being confined to it are different facts. Verified records a
+// limited tool-level denial observation from a separate probe, not OS isolation.
 type RootPin struct {
 	// Logical is the product-side name (e.g. "tei-reference-workspace").
 	Logical string `json:"logical"`
@@ -123,7 +123,8 @@ type RootPin struct {
 	Path string `json:"path"`
 	// Access is the access mode the harness was configured with.
 	Access string `json:"access,omitempty"`
-	// Verified records that an out-of-root read was attempted and refused.
+	// Verified records a matching read tool's reported permission denial, not
+	// independent OS enforcement or proof of non-disclosure.
 	Verified bool `json:"verified"`
 	// Note records the probe result when Verified is false.
 	Note string `json:"note,omitempty"`

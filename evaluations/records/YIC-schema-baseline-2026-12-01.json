@@ -1,0 +1,203 @@
+{
+  "schema": "tai.reference.yic-artifact-schema-baseline/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-01",
+  "host": "Windows with Python 3.12 reading the eight receipts that fail the schema rule",
+  "command": "python integrations/tools/yic_artifact_schema_baseline.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-schema-baseline-2026-12-01.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "failingReceipts": 8,
+    "hasAnArtifactObject": 5,
+    "hasNoArtifactObject": 3,
+    "rows": [
+      {
+        "receipt": "SUI-TEI-artifact-validation-2026-11-02.json",
+        "hasArtifactObject": true,
+        "artifactSchema": null,
+        "artifactKeys": [
+          "digest",
+          "path"
+        ],
+        "topLevelKeys": [
+          "artifact",
+          "command",
+          "date",
+          "errors",
+          "evidenceKind",
+          "host",
+          "note",
+          "passed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      },
+      {
+        "receipt": "SUI-TEI-artifact-schema-2026-11-03.json",
+        "hasArtifactObject": true,
+        "artifactSchema": null,
+        "artifactKeys": [
+          "digest",
+          "path"
+        ],
+        "topLevelKeys": [
+          "artifact",
+          "command",
+          "date",
+          "evidenceKind",
+          "host",
+          "note",
+          "observed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "schemaFile",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      },
+      {
+        "receipt": "SEI-TEI-artifact-2026-11-03.json",
+        "hasArtifactObject": true,
+        "artifactSchema": null,
+        "artifactKeys": [
+          "digest",
+          "path"
+        ],
+        "topLevelKeys": [
+          "artifact",
+          "command",
+          "date",
+          "evidenceKind",
+          "host",
+          "note",
+          "observed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      },
+      {
+        "receipt": "MMI-TEI-artifact-2026-11-03.json",
+        "hasArtifactObject": true,
+        "artifactSchema": null,
+        "artifactKeys": [
+          "digest",
+          "path"
+        ],
+        "topLevelKeys": [
+          "artifact",
+          "command",
+          "date",
+          "evidenceKind",
+          "host",
+          "note",
+          "observed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      },
+      {
+        "receipt": "TEI-artifacts-crosscheck-2026-11-03.json",
+        "hasArtifactObject": false,
+        "artifactSchema": null,
+        "artifactKeys": [],
+        "topLevelKeys": [
+          "command",
+          "date",
+          "evidenceKind",
+          "host",
+          "observed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      },
+      {
+        "receipt": "EKI-TEI-artifact-2026-11-03.json",
+        "hasArtifactObject": true,
+        "artifactSchema": null,
+        "artifactKeys": [
+          "digest",
+          "path"
+        ],
+        "topLevelKeys": [
+          "artifact",
+          "command",
+          "date",
+          "evidenceKind",
+          "host",
+          "note",
+          "observed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      },
+      {
+        "receipt": "TEI-artifact-digests-2026-11-03.json",
+        "hasArtifactObject": false,
+        "artifactSchema": null,
+        "artifactKeys": [],
+        "topLevelKeys": [
+          "command",
+          "date",
+          "evidenceKind",
+          "host",
+          "observed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      },
+      {
+        "receipt": "TEI-artifacts-determinism-2026-11-03.json",
+        "hasArtifactObject": false,
+        "artifactSchema": null,
+        "artifactKeys": [],
+        "topLevelKeys": [
+          "command",
+          "date",
+          "evidenceKind",
+          "host",
+          "observed",
+          "publicationAllowed",
+          "result",
+          "schema",
+          "scope",
+          "synthetic"
+        ],
+        "result": "PASS"
+      }
+    ],
+    "receiptsWithNoArtifactButOtherFields": 0,
+    "finding": "「projection schemaが無い」で落ちる8件を読んだ。**`artifact`がオブジェクトのもの5件**、**`artifact`を持たないもの3件**。**`artifact`を持たないreceiptに『artifactのschemaが無い』と課すのは、receiptの形に合わない規則である可能性が高い。****規則とreceiptのどちらを直すかは決めていない。**"
+  },
+  "scope": "Reads the eight receipts in the largest baseline group and records whether each has an artifact object and what else it carries. It shows the rule does not fit some receipts; it does not decide whether to narrow the rule or to change the receipts."
+}

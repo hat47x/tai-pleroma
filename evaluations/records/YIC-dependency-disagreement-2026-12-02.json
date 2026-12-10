@@ -1,0 +1,33 @@
+{
+  "schema": "tai.reference.yic-dependency-disagreement/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 comparing the dependency declaration with the aggregate",
+  "command": "python integrations/tools/yic_dependency_disagreement.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-dependency-disagreement-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "declarationReceipt": "evaluations/records/YIC-sibling-dependency-2026-11-29.json",
+    "declaredNeedsASibling": false,
+    "declaredSiblings": [],
+    "hardcodedInAggregate": [
+      "sui-sensemaking",
+      ""
+    ],
+    "theTwoSourcesDisagree": true,
+    "runsStandaloneWithoutASibling": true,
+    "standaloneResult": {
+      "files": null,
+      "links": 738,
+      "broken": null
+    },
+    "finding": "依存の宣言と集約のハードコードが**同じ点検について食い違っている**。**宣言は`needsASibling: False`・`siblings: []`**、**集約は`['sui-sensemaking', '']`**。**単独では兄弟repo無しで走り、終了コード0**（Noneファイル・738リンク・壊れNone）。**集約は両者の和を取るので、宣言が不要と言っている点検が走らない。****どちらが正かは記録し、判断はしていない。**"
+  },
+  "scope": "Compares one check's sibling declaration with the aggregate's hardcoded entry and runs that check standalone. It covers docIntegrity only; other disagreements between the two sources are not examined."
+}

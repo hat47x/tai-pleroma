@@ -62,6 +62,20 @@ CHECKS = (
      "every harness evidence file records what it did not establish"),
     ("reachForwardRefs", "yic_reach_forward_refs_check.py",
      "a corrected section points forward to its correction"),
+    ("subsectionNumbering", "yic_subsection_numbering_check.py",
+     "a document's numbered subsections ascend without gaps or letter suffixes"),
+    ("numberingSpan", "yic_numbering_span_check.py",
+     "no YI document numbers its subsections out of order or with letter suffixes"),
+    ("countClaimSpan", "yic_count_claim_span_check.py",
+     "no current-tense receipt-count claim disagrees with the live count"),
+    ("numberingAfterRepair", "yic_numbering_after_repair.py",
+     "both numbering repairs hold across all YI documents"),
+    ("toolIndexFreshness", "yic_tool_index_freshness.py",
+     "the directory README lists every tool it sits beside"),
+    ("docsIndexFreshness", "yic_docs_index_freshness.py",
+     "the docs README lists every top-level document"),
+    ("folderIndex", "yic_folder_index_check.py",
+     "every document folder's README lists its top-level documents"),
 )
 
 # Deliberately excluded: `yic_gate_reproducibility` re-runs the receipt gates and rewrites

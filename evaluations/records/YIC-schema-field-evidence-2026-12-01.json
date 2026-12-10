@@ -1,0 +1,66 @@
+{
+  "schema": "tai.reference.yic-schema-field-evidence/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-01",
+  "host": "Windows with Python 3.12 reading the cited artifact files' own schema fields",
+  "command": "python integrations/tools/yic_schema_field_evidence.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-schema-field-evidence-2026-12-01.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "singleArtifactReceipts": 6,
+    "receiptsThatIncludeTheSchema": 1,
+    "artifactFilesFound": 6,
+    "receiptAndFileAgree": 1,
+    "rows": [
+      {
+        "receipt": "SUI-TEI-artifact-validation-2026-11-02.json",
+        "receiptSchema": null,
+        "artifactFileFound": true,
+        "artifactFileSchema": "tai.reference.tei-documentv1-projection/v0",
+        "control": false
+      },
+      {
+        "receipt": "SUI-TEI-artifact-schema-2026-11-03.json",
+        "receiptSchema": null,
+        "artifactFileFound": true,
+        "artifactFileSchema": "tai.reference.tei-documentv1-projection/v0",
+        "control": false
+      },
+      {
+        "receipt": "SEI-TEI-artifact-2026-11-03.json",
+        "receiptSchema": null,
+        "artifactFileFound": true,
+        "artifactFileSchema": "tai.reference.tei-sei-decision-projection/v0",
+        "control": false
+      },
+      {
+        "receipt": "MMI-TEI-artifact-2026-11-03.json",
+        "receiptSchema": null,
+        "artifactFileFound": true,
+        "artifactFileSchema": "tai.reference.tei-mmi-format-profile-projection/v0",
+        "control": false
+      },
+      {
+        "receipt": "EKI-TEI-artifact-2026-11-03.json",
+        "receiptSchema": null,
+        "artifactFileFound": true,
+        "artifactFileSchema": "tai.reference.tei-eki-task-request-projection/v0",
+        "control": false
+      },
+      {
+        "receipt": "SUI-TEI-artifact-2026-11-02.json",
+        "receiptSchema": "tai.reference.tei-documentv1-projection/v0",
+        "artifactFileFound": true,
+        "artifactFileSchema": "tai.reference.tei-documentv1-projection/v0",
+        "control": true
+      }
+    ],
+    "finding": "単一artifactを引く6件（対照1件を含む）を調べた。**receiptが`artifact.schema`を持つもの1件**、**引用先の実ファイルが`schema`を持つもの6件**、**両者が一致するもの1件**。**対照のreceiptはschemaを持ち、引用先のファイルも持つ。****同種のreceiptが欄を持っているのだから、欄の無い5件はreceipt側の不足である。****ただし集約receipt3件は形が違うので、同じ処置にはできない。**"
+  },
+  "scope": "Reads the artifact files the five failing receipts cite, plus one passing control, and compares their `schema` fields with the receipts' own. It shows a sibling of the same kind carries the field; it does not edit the five receipts."
+}

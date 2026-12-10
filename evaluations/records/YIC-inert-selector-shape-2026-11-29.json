@@ -1,0 +1,30 @@
+{
+  "schema": "tai.reference.yic-inert-selector-shape/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-01",
+  "host": "Windows with Python 3.12 searching receipts for the inert rules' expected shapes",
+  "command": "python integrations/tools/yic_inert_selector_shape.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-inert-selector-shape-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "inertSelectors": [
+      "tei-comparison",
+      "tei-text-selection"
+    ],
+    "receiptsMatchingTheComparisonShape": 1,
+    "comparisonReceipts": [
+      "SUI-TEI-compare-2026-11-02.json"
+    ],
+    "receiptsMatchingTheSelectionShape": 1,
+    "selectionReceipts": [
+      "SUI-TEI-selection-2026-11-01.json"
+    ],
+    "finding": "`tei-comparison`と`tei-text-selection`は**登録済みreceiptの名前**に一度も現れないため、assertionが発火しない。**しかし、その規則が要求する形を持つreceiptは実在する。**比較の形（`evaluationSet.cases`=4・両方PASS）を持つreceipt**1件**、選択の形（`observed.cases`=4・`text-identity`をqualify）を持つreceipt**1件**。**規則の内容ではなく、セレクタの語がreceiptの命名と噛み合っていない。****『当たらない』の原因を、規則の側と名前の側に分けて考える必要がある。**"
+  },
+  "scope": "Measures whether any receipt's fields satisfy the two inert rules' assertions, regardless of file name. It does not decide whether to rename the selector or leave the rules inert, and a receipt could satisfy the shape incidentally."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "tai.reference.yic-etag-auth-scope/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 running a patched copy of the checker",
+  "command": "python integrations/tools/yic_etag_auth_probe.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-etag-auth-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "patchedExit": 1,
+    "patchedPassed": false,
+    "knownBefore": 10,
+    "knownAfter": 7,
+    "resolvedAfter": 0,
+    "resolvedNames": [],
+    "unrelatedBlocking": [],
+    "finding": "ETag・authの規則を**『その欄を記録しているreceiptだけに課す』**よう狭めた複製でcheckerを走らせた。**既知失敗7件（10→）・解決済み0件**。解決したのは[]。**欄を持つreceipt（`SUI-TEI-etag`・`SUI-TEI-auth`）は既に通っており、欄を持たない別の問いのreceiptに課していたのが誤りだった。**",
+    "narrowingIsApplied": true,
+    "authEntriesAreGone": true
+  },
+  "scope": "Patches a copy so the ETag and auth rules apply only to receipts that record the fields they assert, then reads the baseline effect. It does not modify the repository; a pass means the receipts with those fields already satisfy them."
+}

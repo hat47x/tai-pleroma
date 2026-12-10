@@ -71,6 +71,15 @@ def main():
                     "line": line,
                     "target": target,
                 })
+            elif not inside:
+                # A link that leaves this checkout cannot be verified here: the target is
+                # another repository, present or not. Classify it before asking whether the
+                # file happens to exist on this machine.
+                cross_repo.append({
+                    "source": str(source.relative_to(root)).replace("\\", "/"),
+                    "line": line,
+                    "target": target,
+                })
             elif not exists:
                 broken.append({
                     "source": str(source.relative_to(root)).replace("\\", "/"),
@@ -99,9 +108,10 @@ def main():
         "declaredExternalCount": len(external_declared),
         "everyRelativeLinkResolves": not broken,
         "note": (
-            "crossRepoLinks are references into sibling checkouts. They resolve only when "
-            "those repositories are present in the same workspace, so they are reported "
-            "separately rather than counted as broken."
+            "crossRepoLinks are references into sibling checkouts. They are classified by "
+            "location, not by whether the sibling happens to be present: a target outside this "
+            "checkout cannot be verified here, so it is reported separately rather than "
+            "counted as broken."
         ),
         "finding": (
             "docs配下の相対Markdownリンクを、そのリンクを含むファイルの位置から解決し、"

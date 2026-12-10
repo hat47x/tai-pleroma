@@ -1,0 +1,41 @@
+{
+  "schema": "tai.reference.yic-unreachable-artifact-disclosure/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-02",
+  "host": "Windows with Python 3.12 reading the two remaining receipts' scope text",
+  "command": "python integrations/tools/yic_unreachable_disclosure_check.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-unreachable-disclosure-2026-12-02.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "receipts": [
+      {
+        "receipt": "SUI-TEI-artifact-2026-11-02.json",
+        "result": "PASS",
+        "artifactResolvable": false,
+        "scopeStatements": 463,
+        "hasNote": true,
+        "scopeMentionsTheMissingArtifact": true,
+        "scopeExcerpt": "Generated candidates are executed on this host and their present-case outputs are composed in-process. It does not generate SUI code, use a real target, or show human acceptance. この実行の証拠は再検できない。artifactの記録digest（e0ef3090"
+      },
+      {
+        "receipt": "SUI-TEI-artifact-validation-2026-11-02.json",
+        "result": "PASS",
+        "artifactResolvable": false,
+        "scopeStatements": 349,
+        "hasNote": true,
+        "scopeMentionsTheMissingArtifact": true,
+        "scopeExcerpt": "Structural validation of the artifact envelope and element shapes. It does not validate meaning against SUI's DocumentV1 model. この実行の証拠は再検できない。artifactの記録digest（c4c77caf…）と一致するバイトが、現在の木にもgit履歴20commit分にも無い（YIC-artifact-h"
+      }
+    ],
+    "receiptsWhoseArtifactIsUnreachable": 2,
+    "thoseThatDoNotDiscloseIt": 0,
+    "undisclosedNames": [],
+    "finding": "残る2件はどちらも`result: PASS`で、引用したartifactのバイトが**どこにも無い**。**scopeにそのことを書いていないreceiptは0件**。**`PASS`と書いてあって、再検できないことに触れていないなら、読者は検証可能と誤解する。****receiptの欄を書き換える権限はTAIに無いので、事実だけを記録する。**"
+  },
+  "scope": "Reads the two receipts' scope text and asks whether it discloses that their cited artifact is unreachable. It does not edit those receipts; a pass means the measurement ran, not that the disclosure is adequate."
+}

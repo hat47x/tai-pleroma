@@ -1,0 +1,81 @@
+{
+  "schema": "tai.reference.yic-six-with-no-sibling/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-12-04",
+  "host": "Windows with Python 3.12 running six checks in a copy with no siblings",
+  "command": "python integrations/tools/yic_six_no_sibling.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-six-no-sibling-2026-12-04.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "aggregate": "integrations/tools/yic_analysis_gates.py",
+    "siblingsPresentInTheCopy": [],
+    "rows": [
+      {
+        "check": "acceptanceAuthority",
+        "exit": 0,
+        "result": "PASS",
+        "runsWithoutASibling": true,
+        "falseAssertions": [
+          "allProductsNameAnAuthority"
+        ]
+      },
+      {
+        "check": "citation",
+        "exit": 0,
+        "result": "PASS",
+        "runsWithoutASibling": true,
+        "falseAssertions": []
+      },
+      {
+        "check": "docIntegrity",
+        "exit": 1,
+        "result": "FAIL",
+        "runsWithoutASibling": false,
+        "falseAssertions": [
+          "everyLinkResolves"
+        ]
+      },
+      {
+        "check": "g2Landing",
+        "exit": 0,
+        "result": "PASS",
+        "runsWithoutASibling": true,
+        "falseAssertions": []
+      },
+      {
+        "check": "landingPaths",
+        "exit": 0,
+        "result": "PASS",
+        "runsWithoutASibling": true,
+        "falseAssertions": []
+      },
+      {
+        "check": "shoActual",
+        "exit": 0,
+        "result": "PASS",
+        "runsWithoutASibling": true,
+        "falseAssertions": [
+          "doc21PremiseHolds"
+        ]
+      }
+    ],
+    "runWithNoSiblingPresent": [
+      "acceptanceAuthority",
+      "citation",
+      "g2Landing",
+      "landingPaths",
+      "shoActual"
+    ],
+    "blockedWithNoSiblingPresent": [
+      "docIntegrity"
+    ],
+    "correction": "earlier I measured docIntegrity standalone ON THIS HOST and concluded it needs no sibling; the host has siblings, so that conclusion was wrong",
+    "finding": "兄弟repoの無い複製で、coreの6項目を直接走らせた。**走ったのは5件**、**止まったのは1件**。止まったのは['docIntegrity']。**`docIntegrity`は走って失敗する**——`55-受信者の欄.md`が`../../../../sui-sensemaking/THREAT_MODEL.md`へリンクしており、兄弟repoが無いと`everyLinkResolves`が偽になる。**したがって集約のハードコードは正しく、宣言が誤りである。****「このホストで走る」は「兄弟repo無しで走る」ではない。**"
+  },
+  "scope": "Runs the six core checks directly in a copy whose parent has no sibling directories. It reproduces the missing-sibling condition, not CI's Linux and Go toolchain."
+}

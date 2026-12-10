@@ -1,0 +1,288 @@
+{
+  "schema": "tai.reference.yic-date-field-batch/v0",
+  "synthetic": false,
+  "evidenceKind": "real-execution",
+  "publicationAllowed": false,
+  "date": "2026-11-29",
+  "host": "Windows with Python 3.12 inspecting the commits that changed each date field",
+  "command": "python integrations/tools/yic_date_field_batch.py --artifact evaluations/artifacts/scn-003-document.json --out evaluations/records/YIC-date-field-batch-2026-11-29.json",
+  "result": "PASS",
+  "artifact": {
+    "path": "evaluations/artifacts/scn-003-document.json",
+    "digest": "sha256:4d688e78aa72c4c55336266d4587c337b564f8672934af23db0ad387131f68de"
+  },
+  "observed": {
+    "sampled": 40,
+    "distinctCommits": 37,
+    "largestBatch": {
+      "commit": "73dd47af 2026-11-03",
+      "receipts": 3
+    },
+    "batches": [
+      {
+        "commit": "73dd47af 2026-11-03",
+        "receipts": 3
+      },
+      {
+        "commit": "06ec1043 2026-11-06",
+        "receipts": 2
+      },
+      {
+        "commit": "f6a8aae1 2026-11-06",
+        "receipts": 1
+      },
+      {
+        "commit": "88de02c4 2026-11-06",
+        "receipts": 1
+      },
+      {
+        "commit": "8bbb2d72 2026-11-05",
+        "receipts": 1
+      }
+    ],
+    "rows": [
+      {
+        "receipt": "EKI-TEI-budget-aligned-artifact-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-06",
+        "lastTouchOfTheDateField": "06ec1043 2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-manual-execution-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "f6a8aae1 2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-multi-worker-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-06",
+        "lastTouchOfTheDateField": "88de02c4 2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-policy-execution-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "06ec1043 2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-projection-execution-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-06",
+        "lastTouchOfTheDateField": "8bbb2d72 2026-11-05"
+      },
+      {
+        "receipt": "EKI-TEI-revoked-agent-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "a4e9895a 2026-11-06"
+      },
+      {
+        "receipt": "EKI-TEI-submit-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "b1ba548e 2026-11-03"
+      },
+      {
+        "receipt": "EKI-TEI-worker-revoke-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "ff9704c0 2026-11-06"
+      },
+      {
+        "receipt": "MMI-delivery-audit-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "a38a517c 2026-11-05"
+      },
+      {
+        "receipt": "MMI-inspect-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "a15f3b06 2026-11-04"
+      },
+      {
+        "receipt": "MMI-inventory-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "e2e4f186 2026-11-05"
+      },
+      {
+        "receipt": "MMI-TEI-profile-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "94c80625 2026-11-03"
+      },
+      {
+        "receipt": "SCN-003-artifact-links-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "73dd47af 2026-11-03"
+      },
+      {
+        "receipt": "SCN-003-compose-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "73dd47af 2026-11-03"
+      },
+      {
+        "receipt": "SCN-003-compose-2026-11-03.validate.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "73dd47af 2026-11-03"
+      },
+      {
+        "receipt": "SEI-TEI-cli-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "404b2838 2026-11-03"
+      },
+      {
+        "receipt": "SEI-TEI-doctor-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "6be1d828 2026-11-07"
+      },
+      {
+        "receipt": "SEI-TEI-gate-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "2da6c187 2026-11-03"
+      },
+      {
+        "receipt": "SEI-TEI-gate-variants-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "0bc160ad 2026-11-05"
+      },
+      {
+        "receipt": "SEI-TEI-mcp-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "98423cc1 2026-11-03"
+      },
+      {
+        "receipt": "SEI-TEI-mcp-check-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "5e04db1c 2026-11-03"
+      },
+      {
+        "receipt": "SEI-TEI-resume-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "47a71bb9 2026-11-07"
+      },
+      {
+        "receipt": "SUI-auth-flow-tests-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "6ec64ffc 2026-11-03"
+      },
+      {
+        "receipt": "SUI-consumer-mapping-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "d826a7a6 2026-11-09"
+      },
+      {
+        "receipt": "SUI-docs-tests-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "4517672c 2026-11-03"
+      },
+      {
+        "receipt": "SUI-readonly-enforcement-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "5dd81bfe 2026-11-10"
+      },
+      {
+        "receipt": "SUI-saas-adapter-contract-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "e054fd9c 2026-11-03"
+      },
+      {
+        "receipt": "SUI-saas-callback-contract-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "6710dc69 2026-11-03"
+      },
+      {
+        "receipt": "SUI-saas-identity-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "b3e60ab4 2026-11-03"
+      },
+      {
+        "receipt": "SUI-saas-login-contract-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "2bec4798 2026-11-03"
+      },
+      {
+        "receipt": "SUI-saas-oauth-contract-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "f633ba0a 2026-11-03"
+      },
+      {
+        "receipt": "SUI-saas-tests-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "28b1622f 2026-11-03"
+      },
+      {
+        "receipt": "SUI-session-tests-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "1e75005e 2026-11-03"
+      },
+      {
+        "receipt": "SUI-TEI-admin-2026-11-03.json",
+        "nameDate": "2026-11-03",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "acd89eb4 2026-11-04"
+      },
+      {
+        "receipt": "SUI-TEI-agent-credential-admin-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "45062704 2026-11-06"
+      },
+      {
+        "receipt": "SUI-TEI-agent-guard-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "783b33ba 2026-11-06"
+      },
+      {
+        "receipt": "SUI-TEI-agent-key-wiring-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "d29ecfe1 2026-11-07"
+      },
+      {
+        "receipt": "SUI-TEI-agent-read-path-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "d78dbbda 2026-11-07"
+      },
+      {
+        "receipt": "SUI-TEI-archive-lifecycle-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "49d16c1f 2026-11-07"
+      },
+      {
+        "receipt": "SUI-TEI-assembler-kinds-2026-11-06.json",
+        "nameDate": "2026-11-06",
+        "fieldDate": "2026-11-11",
+        "lastTouchOfTheDateField": "5626c453 2026-11-07"
+      }
+    ],
+    "finding": "食い違い141件のうち40件について、**`date`欄を最後に変えたcommit**を調べた。**別々のcommitは37個**。**最大のまとまりは3件を1commitで変えている。****1件だけを変えるcommitは『再実行』、多数を同時に変えるcommitは『一括修正』である。****commitの日付だけでは区別できなかったが、commitの大きさなら区別できる。**"
+  },
+  "scope": "Uses `git log -S` per receipt to find the commit that last changed the date field, sampled to forty receipts, and groups them by commit to recognise batch edits. It does not prove intent: a squash or a rebase can merge separate edits."
+}
